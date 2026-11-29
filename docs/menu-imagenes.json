@@ -1,0 +1,105 @@
+{
+  "metodo": "Generación con la herramienta integrada image_gen. Imágenes ilustrativas, no fotografías de productos reales.",
+  "imagenes": [
+    {
+      "slug": "espresso",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-13696662-157a-496d-bf82-db525f188104.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Subject: a single espresso, very short dark coffee with golden crema in a small ivory ceramic demitasse on a matching saucer. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, neutral sand linen and warm stone tabletop, hints of terracotta and muted olive in the background. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage."
+    },
+    {
+      "slug": "americano",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-6f62989d-0e4d-46f6-8d56-fa486437969a.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: black Americano coffee, without milk, in a large ivory ceramic cup on a saucer."
+    },
+    {
+      "slug": "capuchino",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-3b8cd9d6-57f7-42cb-a7e8-2fa23ed40bdc.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a cappuccino with thick velvety microfoam in an ivory ceramic cup, a little cocoa dust on the white foam."
+    },
+    {
+      "slug": "latte",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-5d65c49a-7bcb-42d5-b80c-a0fed5d7101b.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a cafe latte in an ivory ceramic cup with delicate rosetta latte art on a large milky coffee."
+    },
+    {
+      "slug": "moka",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-dfffd898-fecf-4bfd-8492-ef99a65eeba0.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a mocha coffee in a ceramic mug, chocolate milk coffee with a small swirl of whipped cream and shaved dark chocolate."
+    },
+    {
+      "slug": "cold-brew",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-7962bfc1-dff7-457b-a22e-172a4eafe396.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a clear tumbler of dark cold brew coffee with several large ice cubes, condensation, no milk."
+    },
+    {
+      "slug": "matcha",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-9d6a66f2-44ba-419f-a55a-1013b4ec65b5.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: an iced matcha latte in a clear glass, white milk below and rich green matcha above, ice cubes."
+    },
+    {
+      "slug": "chai",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-c521242a-c1a0-4b58-a019-4b85076e74e1.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a warm chai latte in an ivory cup, beige creamy tea with a light dusting of cinnamon, star anise and a cinnamon stick beside the saucer."
+    },
+    {
+      "slug": "chocolate",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-4edf9002-5fcf-43cf-8aa3-1e26c6b25544.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a mug of rich hot chocolate, a little cinnamon dust and a cinnamon stick resting beside the ivory ceramic mug."
+    },
+    {
+      "slug": "limonada",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-a87240c9-df7b-4238-9ebd-f5b20b91ffa2.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a tall clear glass of vibrant red berry lemonade with ice, visible raspberries, lemon slices and a mint sprig."
+    },
+    {
+      "slug": "croissant",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-206487a7-a6f6-4ced-b19f-b6812b442952.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a flaky golden croissant sliced open and filled with pink ham and melted cheese on an ivory ceramic plate."
+    },
+    {
+      "slug": "aguacate",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-fe07d9a4-fbf0-42c3-ae72-7b4103df6ead.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a rustic slice of sourdough toast covered in fanned avocado slices and cherry tomato halves, lemon wedge beside it on a ceramic plate."
+    },
+    {
+      "slug": "sandwich",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-ce807cbb-aeca-4340-a70c-5fcc334c62fe.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a sliced sandwich on rustic bread, visibly filled with grilled chicken breast, green basil pesto, cheese and fresh leafy greens on an ivory ceramic plate."
+    },
+    {
+      "slug": "panini",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-4fa3d67c-47da-4609-93ca-594698b9cadd.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a grilled caprese panini sandwich cut diagonally, filled with fresh mozzarella, juicy red tomato and fresh basil, visible grill lines on the bread, ceramic plate."
+    },
+    {
+      "slug": "bagel",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-8a95d0bf-6d58-4c8b-978e-b19526b0e56c.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a golden sesame bagel sandwich filled with fluffy scrambled eggs and melted yellow cheese, cut in half on a ceramic plate."
+    },
+    {
+      "slug": "pan-dia",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-9a7b65a0-ab3e-4d42-ac8d-65fa62d0b5c4.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a golden Mexican concha sweet bread with a delicate white vanilla sugar shell pattern on an ivory ceramic plate."
+    },
+    {
+      "slug": "postre-temporada",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-e95e68e7-6d2f-4383-a611-8862664b89f5.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a small individual strawberry tart with golden pastry crust, pale vanilla custard and fresh sliced strawberries on a ceramic plate."
+    },
+    {
+      "slug": "cheesecake",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-d550103e-dc1b-4b78-be3a-54d33bc91b4c.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: a slice of creamy cheesecake with a biscuit base, red berry sauce and fresh raspberries and blueberries on an ivory plate."
+    },
+    {
+      "slug": "brownie",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-a7d283e4-bbaa-4dc4-9f77-653906bf097a.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: two thick square dark chocolate brownies with crackly shiny tops and fudgy centers, one cut edge clearly visible, on an ivory ceramic plate."
+    },
+    {
+      "slug": "galleta",
+      "source": "C:\\Users\\criti\\.codex\\generated_images\\01a2246f-4a75-7211-a2ac-c70552156f40\\exec-02d1fca0-2737-4780-b92e-0cf60f0ca233.png",
+      "prompt": "Use case: product-mockup. Asset type: single café menu product photograph for Norela. Style: elegant editorial food photography, photorealistic, warm natural side light, subtle grain, sand linen and warm stone tabletop, hints of terracotta and muted olive. Composition: square, entire product centered, close-up at a 45-degree angle, generous margins, shallow depth of field. No text, no logos, no watermark, no collage. Subject: two golden chocolate chip cookies with generous dark chocolate chunks, one slightly broken to show a soft center, on an ivory ceramic plate."
+    }
+  ]
+}

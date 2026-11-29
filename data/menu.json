@@ -1,0 +1,376 @@
+{
+  "nota": "Carta transcrita de MARCA/menu.pdf. Los precios están expresados en MXN. Sweet Bread no tiene precio indicado en el PDF.",
+  "fuente": "MARCA/menu.pdf",
+  "categorias": [
+    {
+      "id": "entradas",
+      "nombre": "Para empezar",
+      "nota": "Pequeños antojos para compartir.",
+      "productos": [
+        {
+          "nombre": "Norela Fries",
+          "precio": 125,
+          "descripcion": "Papas con trozos de queso manchego, aceitunas y jamón serrano.",
+          "imagen": "assets/img/marca/norela fries.jpeg"
+        },
+        {
+          "nombre": "Beso Picante",
+          "precio": 85,
+          "descripcion": "Queso crema con mermelada de chabacano y chipotle, acompañado de galletas habanero crujientes."
+        },
+        {
+          "nombre": "Panini de Ajo",
+          "precio": 85,
+          "descripcion": "Paninis sazonados con ajo y espolvoreados con un toque de quesos."
+        }
+      ]
+    },
+    {
+      "id": "salados",
+      "nombre": "Sabores de Norela",
+      "nota": "Elige tu pan: baguette artesanal o chapata.",
+      "productos": [
+        {
+          "nombre": "Milano",
+          "precio": 95,
+          "descripcion": "Pepperoni, salami, quesos y aderezo italiano."
+        },
+        {
+          "nombre": "Pollino",
+          "precio": 95,
+          "descripcion": "Pollo al grill marinado a las finas hierbas, con quesos y vegetales frescos del campo."
+        },
+        {
+          "nombre": "Classic Ham",
+          "precio": 85,
+          "descripcion": "Jamón ahumado con quesos fundidos y vegetales frescos del campo."
+        },
+        {
+          "nombre": "Solrano",
+          "precio": 139,
+          "descripcion": "Jamón serrano, queso de cabra y un toque mediterráneo."
+        },
+        {
+          "nombre": "Chorini",
+          "precio": 135,
+          "descripcion": "Chorizo argentino con cebolla caramelizada y pimentón."
+        }
+      ]
+    },
+    {
+      "id": "temporada",
+      "nombre": "Por tiempo limitado",
+      "nota": "Sabores que merecen su propio momento.",
+      "productos": [
+        {
+          "nombre": "Elvira",
+          "precio": 145,
+          "descripcion": "Cochinita pibil con la receta de la abuela, cama de frijoles y cebolla encurtida en hierbas finas.",
+          "disponibilidad": "De viernes a domingo"
+        },
+        {
+          "nombre": "Rostello",
+          "precio": 150,
+          "descripcion": "Roast beef al grill marinado a las finas hierbas, quesos gratinados y cebolla caramelizada."
+        },
+        {
+          "nombre": "Brumado",
+          "precio": 135,
+          "descripcion": "Salchicha ahumada con cebolla caramelizada, quesos fundidos y vegetales frescos del campo."
+        },
+        {
+          "nombre": "Antonello",
+          "precio": 135,
+          "descripcion": "Pasta cremosa acompañada de boneless crujientes bañados en salsa."
+        },
+        {
+          "nombre": "Pork BBQ",
+          "precio": 135,
+          "descripcion": "Carne BBQ con quesos fundidos y cebolla caramelizada.",
+          "disponibilidad": "Próximamente"
+        }
+      ]
+    },
+    {
+      "id": "pastas",
+      "nombre": "Pastas",
+      "nota": "Incluyen una porción de pan.",
+      "productos": [
+        {
+          "nombre": "Salvatore Cheese",
+          "precio": 150,
+          "descripcion": "Pasta a las finas hierbas en salsa de crema y quesos. Elige pollo al grill o salami ahumado."
+        },
+        {
+          "nombre": "Tomato",
+          "precio": 150,
+          "descripcion": "Pasta en salsa de tomate de la casa, aceite de olivo y finas hierbas. Elige pollo al grill, mix de quesos o salami ahumado."
+        }
+      ]
+    },
+    {
+      "id": "bambinos",
+      "nombre": "Para los bambinos",
+      "nota": "Un menú pensado para los más pequeños.",
+      "productos": [
+        {
+          "nombre": "Mini Pizza Pizza",
+          "precio": 95,
+          "descripcion": "Mini pizzas horneadas, papitas y juguito."
+        },
+        {
+          "nombre": "Norelita Feliz",
+          "precio": 95,
+          "descripcion": "Suave bollo con pollo o jamón a elegir, papitas y juguito."
+        },
+        {
+          "nombre": "Croissantín",
+          "precio": 85,
+          "descripcion": "Croissant con jamón, vegetales del campo y quesos, acompañado de papas."
+        }
+      ]
+    },
+    {
+      "id": "acompanar",
+      "nombre": "El lado dulce",
+      "nota": "Para cerrar con algo bonito.",
+      "productos": [
+        {
+          "nombre": "La Vida es Bella",
+          "precio": 100,
+          "descripcion": "Croissant horneado con Nutella, helado de vainilla, paleta Magnum y mantequilla flameada."
+        },
+        {
+          "nombre": "Balala",
+          "precio": 139,
+          "descripcion": "Banana gourmet con helado, almendra fileteada, galleta de Nutella y un delicado shot de café espresso."
+        },
+        {
+          "nombre": "Affogato Italiano",
+          "precio": 69,
+          "descripcion": "Helado de vainilla ahogado en café espresso, con un toque de espuma cremosa.",
+          "imagen": "assets/img/marca/affogato italiano.jpeg"
+        },
+        {
+          "nombre": "Soul Cup",
+          "precio": 85,
+          "descripcion": "Copa de helado de temporada bañada con mermelada frutal."
+        },
+        {
+          "nombre": "Pastel Signature",
+          "precio": 89,
+          "descripcion": "Pregunta por el sabor disponible del día."
+        },
+        {
+          "nombre": "Sweet Bread",
+          "precio": null,
+          "descripcion": "Pan dulce de temporada, suave y lleno de sabor.",
+          "imagen": "assets/img/marca/croasan y pan.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Mocktails de la casa",
+      "nota": "Frescos, frutales y llenos de personalidad.",
+      "productos": [
+        {
+          "nombre": "Pecheli",
+          "precio": 65,
+          "descripcion": "Limonada artesanal de durazno con notas frescas y frutales.",
+          "imagen": "assets/img/marca/pheli.jpeg"
+        },
+        {
+          "nombre": "Yola Bella",
+          "precio": 65,
+          "descripcion": "Una explosión de berries y limón, con el balance perfecto entre dulzura y acidez.",
+          "imagen": "assets/img/marca/yola bella.jpeg"
+        },
+        {
+          "nombre": "Mango-Dragonfruit",
+          "precio": 75,
+          "descripcion": "Refresher sabor pitahaya con trozos de mango.",
+          "imagen": "assets/img/marca/mango dragofuit.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "frappes",
+      "nombre": "Frappés",
+      "nota": "Leche a elegir: entera, deslactosada o almendras.",
+      "productos": [
+        {
+          "nombre": "Mango Bravío",
+          "precio": 75,
+          "descripcion": "Mango con chile y el balance perfecto entre dulce y atrevido."
+        },
+        {
+          "nombre": "Oreo",
+          "precio": 75,
+          "descripcion": "Frappé cremoso con galleta Oreo triturada."
+        },
+        {
+          "nombre": "Caramel Macchiato",
+          "precio": 75,
+          "descripcion": "La combinación de café espresso, leche y caramelo."
+        },
+        {
+          "nombre": "Frappuccino",
+          "precio": 75,
+          "descripcion": "Café frappé clásico, suave y refrescante."
+        },
+        {
+          "nombre": "Matcha Frappé",
+          "precio": 80,
+          "descripcion": "Té matcha mezclado con leche y hielo."
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "nombre": "Café & calientes",
+      "nota": "El ritual de cada día.",
+      "productos": [
+        {
+          "nombre": "Americano",
+          "precio": 40,
+          "descripcion": "Espresso diluido en agua caliente: una taza limpia, aromática y de intensidad equilibrada."
+        },
+        {
+          "nombre": "Latte",
+          "precio": 60,
+          "descripcion": "Espresso suave con leche vaporizada y una textura sedosa."
+        },
+        {
+          "nombre": "Capuccino Caramel",
+          "precio": 60,
+          "descripcion": "Espresso, leche cremosa y un toque de caramelo."
+        },
+        {
+          "nombre": "Capuccino Vainilla",
+          "precio": 60,
+          "descripcion": "Espresso, leche espumada y notas suaves de vainilla."
+        },
+        {
+          "nombre": "Café Lechero",
+          "precio": 60,
+          "descripcion": "Café recién preparado con leche caliente."
+        },
+        {
+          "nombre": "Té caliente",
+          "precio": 35,
+          "descripcion": "Té blanco, hierbabuena y menta; manzanilla, hinojo y aloe vera; té negro y durazno; manzanilla y lavanda; sencha y matcha; o jengibre y limón."
+        }
+      ]
+    },
+    {
+      "id": "frios",
+      "nombre": "Fríos",
+      "nota": "Otra manera de disfrutar tu pausa.",
+      "productos": [
+        {
+          "nombre": "Café frío",
+          "precio": 40,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Té frío",
+          "precio": 40,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Iced Latte",
+          "precio": 75,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Iced Coffee Vainilla",
+          "precio": 75,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Iced Coffee Caramel",
+          "precio": 75,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Chocomilk",
+          "precio": 50,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Matcha frío",
+          "precio": 80,
+          "descripcion": ""
+        }
+      ]
+    },
+    {
+      "id": "nights",
+      "nombre": "Norela Nights",
+      "nota": "La conversación sigue al caer la tarde.",
+      "productos": [
+        {
+          "nombre": "Tinto de Verano",
+          "precio": 95,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Copa de Vino Tinto",
+          "precio": 60,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Copa de Vino Rosado",
+          "precio": 75,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Copa de Vino Blanco",
+          "precio": 60,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Margarita de Jamaica",
+          "precio": 95,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Margarita de Frutos Rojos Frappeada",
+          "precio": 100,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Margarita de Sandía Spicy",
+          "precio": 95,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Margochela",
+          "precio": 140,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Carajillo",
+          "precio": 95,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Baileys",
+          "precio": 95,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Cerveza",
+          "precio": 40,
+          "descripcion": ""
+        },
+        {
+          "nombre": "Quemadita",
+          "precio": 100,
+          "descripcion": ""
+        }
+      ]
+    }
+  ]
+}
