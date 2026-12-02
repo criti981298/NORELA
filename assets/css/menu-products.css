@@ -120,3 +120,19 @@
 /* Los especiales abren la carta justo después de la bienvenida. */
 .menu-page .menu-section>.menu-favorites:first-child{margin:0 0 64px;padding-top:0}
 @media(max-width:760px){.menu-page .menu-section>.menu-favorites:first-child{margin-bottom:42px}}
+
+/* Aviso y descarga al terminar todas las categorías de la carta. */
+.menu-page .menu-download{
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ margin:44px 0 0;padding:28px;border:1px solid var(--line);border-radius:6px;background:#d9cdb733;
+}
+.menu-page .menu-download>p{max-width:650px;margin:0;font-size:16px;line-height:1.8}
+.menu-page .menu-download .menu-pdf-link{
+ display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;flex-wrap:nowrap;gap:12px;
+ min-height:52px;padding:14px 22px;border:1px solid var(--terracotta);border-radius:4px;
+ background:var(--terracotta);color:var(--paper);font-size:18px;line-height:1.4;text-decoration:none;
+ transition:background .25s,border-color .25s;
+}
+.menu-download .menu-pdf-link .line-arrow{width:20px;height:20px;flex-shrink:0}
+@media(hover:hover){.menu-page .menu-download .menu-pdf-link:hover{background:var(--olive);border-color:var(--olive)}}
+@media(max-width:760px){.menu-page .menu-download{flex-direction:column;align-items:stretch;padding:24px 20px}}
