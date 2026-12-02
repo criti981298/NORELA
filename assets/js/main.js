@@ -30,7 +30,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const cover = document.querySelector('.cover-story');
   const root = document.documentElement;
-  let paused = false;
   let frame = 0;
   let observer;
   const revealTargets = [...document.querySelectorAll('main .section-heading, main .taste-card, main .essence-visual, main .essence-copy, main .opening-note, main .brand-diptych>*, main .closing, main .story-grid>*, main .values article, main .gallery-grid figure, main .visit-copy, main .location-heading, main .location-card, main .catalog-heading, main .official-item, main .product-card, main .chapter-invitation>div')];
@@ -40,19 +39,13 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   progress.setAttribute('aria-hidden', 'true');
   document.body.append(progress);
 
-  const control = document.createElement('button');
-  control.className = 'motion-control';
-  control.type = 'button';
-  control.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="motion-pause" d="M9 6v12M15 6v12"/><path class="motion-play" d="m9 6 9 6-9 6Z"/></svg>';
-  document.body.append(control);
-
   if (cover) {
     const dust = document.createElement('div');
     dust.className = 'ambient-dust';
     dust.setAttribute('aria-hidden', 'true');
     cover.append(dust);
     cover.addEventListener('pointermove', event => {
-      if (paused || preference.matches || !finePointer.matches) return;
+      if (preference.matches || !finePointer.matches) return;
       const box = cover.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width - .5;
       const y = (event.clientY - box.top) / box.height - .5;
@@ -73,7 +66,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     frame = 0;
     const height = root.scrollHeight - innerHeight;
     progress.style.setProperty('--reading', height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0);
-    if (paused || preference.matches) return;
+    if (preference.matches) return;
     for (const img of parallaxImages) {
       const box = img.parentElement.getBoundingClientRect();
       if (box.bottom > 0 && box.top < innerHeight) {
@@ -84,12 +77,8 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   };
   const queueScroll = () => { if (!frame) frame = requestAnimationFrame(updateScroll); };
   const syncMotion = () => {
-    const stopped = paused || preference.matches;
+    const stopped = preference.matches;
     document.body.classList.toggle('motion-paused', stopped);
-    control.hidden = preference.matches;
-    control.setAttribute('aria-label', stopped ? 'Activar animaciones' : 'Pausar animaciones');
-    control.title = stopped ? 'Activar animaciones' : 'Pausar animaciones';
-    control.setAttribute('aria-pressed', String(paused));
     if (observer) observer.disconnect();
     revealTargets.forEach(el => el.classList.remove('motion-reveal', 'is-visible'));
     if (!stopped && 'IntersectionObserver' in window) {
@@ -105,7 +94,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     document.dispatchEvent(new CustomEvent('norela:motion', { detail: { paused: stopped } }));
     queueScroll();
   };
-  control.addEventListener('click', () => { paused = !paused; syncMotion(); });
   preference.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', () => document.body.classList.toggle('motion-background', document.hidden));
   window.addEventListener('scroll', queueScroll, { passive: true });

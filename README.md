@@ -52,4 +52,4 @@ Identidad aplicada a las cinco páginas con la paleta y el logo de `MARCA/`. Con
 
 El único interruptor está en `assets/js/seasonal-config.js`: cambia `enabled: true` a `enabled: false` para quitar tanto la nevada como la nieve acumulada en las cinco páginas. Guarda y recarga la página (publica el cambio si estás viendo el sitio en línea).
 
-La implementación está aislada en `assets/js/seasonal.js` y `assets/css/seasonal.css`; con el interruptor apagado no se carga ese CSS ni se agregan adornos. La nevada respeta la preferencia de movimiento reducido y el botón existente para pausar animaciones.
+La implementación está aislada en `assets/js/seasonal.js` y `assets/css/seasonal.css`; con el interruptor apagado no se carga ese CSS ni se agregan adornos. La nevada respeta la preferencia de movimiento reducido del sistema. No hay botón flotante de pausa.
