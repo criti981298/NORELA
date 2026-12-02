@@ -6,6 +6,8 @@ if (toggle && menu) {
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    const label = toggle.querySelector('.menu-label');
+    if (label) label.textContent = open ? '✕ Cerrar' : '☰ Menú';
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
