@@ -704,20 +704,17 @@ html:has(> .menu-page){scroll-padding-top:0}
 .norela-reel .reel-controls{position:absolute;inset:0;z-index:4;display:block;pointer-events:none}
 :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next){
  position:absolute;top:50%;translate:0 -50%;width:44px;min-width:44px;height:76px;min-height:76px;
- padding:0;border-radius:50%;border:1px solid #f8f5ee30;background:#211b161a;color:#f8f5eeb3;
+ padding:0;border-radius:50%;border:1px solid #f8f5ee30;background:#211b1614;color:#f8f5eea6;
  box-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:22px;pointer-events:auto;
 }
-.norela-reel .reel-prev{left:16px}
-.norela-reel .reel-next{right:16px}
-@media(min-width:761px){.norela-reel .reel-scene figcaption{left:max(80px,calc((100% - 1320px)/2))}}
+.norela-reel .reel-prev{left:6px}
+.norela-reel .reel-next{right:6px}
 @media(hover:hover){
  :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next):hover{background:#211b164d;border-color:#f8f5ee66;color:var(--paper);box-shadow:none}
 }
 :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next):focus-visible{background:#211b1666;color:var(--paper)}
 @media(max-width:760px){
  :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next){width:40px;min-width:40px;height:68px;min-height:68px;font-size:20px}
- .norela-reel .reel-scene figcaption{left:60px;right:60px}
- .norela-reel .reel-scene h2{font-size:clamp(30px,9vw,44px)}
  .norela-reel .reel-prev{left:8px}
  .norela-reel .reel-next{right:8px}
 }
