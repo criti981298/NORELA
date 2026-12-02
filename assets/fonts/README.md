@@ -1,8 +1,10 @@
 # Tipografía de Norela
 
-Cormorant Garamond regular y cursiva para titulares; DM Sans regular para navegación y texto.
-Fuentes alojadas localmente: no se necesitan solicitudes a Google para mostrar la página.
-Distribuidas bajo SIL Open Font License; ver LICENSE-Editorial.txt y LICENSE-DM-Sans.txt.
-Origen: https://fonts.google.com/specimen/Cormorant+Garamond y https://fonts.google.com/specimen/DM+Sans.
+Las fuentes se alojan localmente y no requieren solicitudes a Google.
 
-Bodoni Moda cursiva variable para el nombre en la portada, alojada localmente. Origen: https://github.com/google/fonts/tree/main/ofl/bodonimoda . Licencia SIL OFL en LICENSE-Bodoni-Moda.txt.
+- **Beth Ellen Regular**: nombre Norela en la portada, las cabeceras y los pies de página. Archivo: `beth-ellen.ttf`. Fuente oficial: https://github.com/google/fonts/tree/main/ofl/bethellen . Licencia SIL OFL en `LICENSE-Beth-Ellen.txt`.
+- **Higuen Elegant Serif Regular**: títulos, párrafos, navegación, botones, etiquetas y precios. Archivo: `higuen-regular.woff2`, copiado de `MARCA/font/Higuen-Regular.woff2`, proporcionado por el usuario. Se utiliza la versión WOFF2 para la web. Las cursivas y los pesos de énfasis se sintetizan a partir de la variante Regular suministrada.
+
+La asignación se configura en `assets/css/styles.css`: `--serif` y `--sans` usan Higuen; los nombres de marca usan Beth Ellen directamente.
+
+Los archivos de Cormorant Garamond (Editorial), DM Sans y Bodoni Moda se conservan como recursos anteriores y ya no se cargan en la página. Sus licencias están incluidas en esta carpeta.
