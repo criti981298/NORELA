@@ -16,3 +16,21 @@ Se incorporaron interior.jpeg, interior2.jpeg e interior3.jpeg desde MARCA, cons
 Visítanos combina fotografías del interior con una tarjeta verde olivo, fachada de referencia y mapa enmarcado. Conserva el iframe y el enlace de Google Maps existentes. Se retiraron del diseño los textos provisionales de horarios, teléfono y redes. Esos datos siguen pendientes de confirmación.
 
 Verificación: rutas y anclas locales de las cinco páginas; revisión visual de ubicación a 1440, 618 y 390 px, sin desbordamiento horizontal. Mapa cargado y enlace interno hacia ubicación comprobado.
+
+
+## Recorrido inmersivo de inicio
+
+La portada conserva el cuadro y Bodoni Moda cursiva. Al desplazarse, el nombre y la luz responden al avance sin bloquear el scroll. La secuencia de tres escenas conserva reproducción automática, controles, pausa y gestos. La escena del antojo usa ahora la foto de croissants.
+
+En móvil, los antojos se exploran con scroll horizontal nativo y el interior forma una escena fija de pantalla completa. Una franja tipográfica conecta las secciones; la invitación final muestra la fachada. Se mantienen los accesos móviles al menú y ubicación. Las preferencias de movimiento reducido desactivan el movimiento y el recorrido fijo.
+
+Revisión visual a 390 px y 320 px, y comprobación de escritorio a 1280 px. Galería horizontal verificada con teclado, progreso de portada verificado al bajar y volver al inicio, consola sin errores y rutas locales válidas.
+
+
+## Experiencia inmersiva en todos los apartados
+
+Menú, Nuestra esencia, Momentos y Visítanos incorporan portadas fotográficas con transición ambiental, titulares editoriales y accesos a su contenido. Comparten invitaciones visuales y navegación móvil al menú y ubicación.
+
+La carta conserva 57 productos y cinco destacados, incorpora galería horizontal en móvil y categorías fijas con selección que sigue la lectura. Nuestra esencia presenta su filosofía sobre el interior en una escena fija en móvil, y valores en tarjetas horizontales. Momentos muestra 16 fotografías y añade un visor modal con botones, teclado y gesto horizontal. Visítanos combina una escena del interior con el mapa y los enlaces originales de Google Maps.
+
+Verificación: los cuatro apartados a 320 px y 1280 px sin desbordamientos; revisión visual y de interacción a 390 px. Se comprobaron navegación por categorías, selección activa, apertura/cambio/cierre del visor, carga de imágenes y acceso al mapa. 168 referencias locales sin errores. JavaScript válido y consola sin errores en las páginas revisadas.
