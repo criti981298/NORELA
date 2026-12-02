@@ -716,7 +716,8 @@ html:has(> .menu-page){scroll-padding-top:0}
 .norela-reel .reel-prev{left:6px}
 .norela-reel .reel-next{right:6px}
 @media(max-width:760px){
- :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next){height:68px;min-height:68px}
- .norela-reel .reel-prev{left:8px}
- .norela-reel .reel-next{right:8px}
+ :root body .norela-reel .reel-controls :is(.reel-prev,.reel-next){top:16px;translate:none;height:44px;min-height:44px}
+ .norela-reel .reel-prev{left:20px}
+ .norela-reel .reel-next{right:20px}
+ .norela-reel .reel-topline{top:80px}
 }
