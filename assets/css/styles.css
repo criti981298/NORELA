@@ -495,9 +495,9 @@
  .footer-title{font-size:clamp(28px,6.8vw,42px)}
  .footer .round-link{width:44px;height:44px}
  .footer .footer-bottom .logo-crop{width:44px;height:44px}
- .footer-bottom{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding-block:12px}
+ .footer-bottom{display:grid;grid-template-columns:auto 1fr;gap:12px;padding-block:12px}
  .footer-bottom .brand{width:auto}
- .footer-bottom small{justify-self:center}
+ .footer-bottom small{justify-self:end}
  .footer-bottom>a:last-child{justify-self:end}
  /* El texto ampliado necesita más aire en las escenas con altura fija. */
  .home-page .essence-grid{min-height:760px}
