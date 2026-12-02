@@ -232,7 +232,7 @@
 @media(max-width:760px){
   .home-page{padding-bottom:env(safe-area-inset-bottom,0px)}
   .home-page .cover-story{min-height:560px;height:100svh;max-height:none}
-  .home-page .cover-story::before{content:"";position:absolute;inset:-30px;z-index:-2;background:linear-gradient(#24180e45,#24180e80),url('../img/marca/cuadro.png?v=bf41e4b7c1e2') center/cover;filter:blur(22px);opacity:.6}
+  .home-page .cover-story::before{content:"";position:absolute;inset:-30px;z-index:-2;background:linear-gradient(#24180e45,#24180e80),url('../img/marca/cuadro-celular.png?v=20261202') center/cover;filter:blur(22px);opacity:.6}
   .home-page .cover-story::after{content:"";position:absolute;left:50%;bottom:32px;width:1px;height:34px;background:linear-gradient(transparent,#f8f5eeb3);transform-origin:top;animation:cover-invitation 2.6s ease-in-out infinite;pointer-events:none}
   .home-page .cover-center{padding-inline:15px}
   .home-page .nav{height:86px}.home-page .site-menu{top:86px;background:#281e16f5;backdrop-filter:blur(12px)}
@@ -722,3 +722,12 @@ html:has(> .menu-page){scroll-padding-top:0}
 /* El nombre de la marca conserva la misma escritura en cabecera y pie. */
 .footer .brand .cover-brand{font-size:26px}
 @media(max-width:760px){.cover-brand{font-size:26px}.footer .brand .cover-brand{font-size:22px}}
+
+/* La imagen vertical y la marca comparten el centro del cuadro en celular. */
+.cover-scene>picture{display:block;width:100%;height:100%}
+@media(max-width:760px){
+ .home-page .cover-scene{display:block}
+ .home-page .cover-art{width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 50%;transform:none;mask-image:none}
+ .home-page .cover-journey .cover-center{top:0;translate:none}
+ .home-page .cover-sign{animation:none}
+}
