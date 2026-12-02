@@ -1,0 +1,55 @@
+/* Todo el estilo de temporada vive aquí; solo se carga con enabled: true. */
+.seasonal-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.seasonal-snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-x);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #fffefa;
+  opacity: var(--snow-opacity);
+  box-shadow: 0 0 5px #d9e8f066;
+  animation: seasonal-snow-fall var(--snow-duration) var(--snow-delay) linear infinite;
+}
+@keyframes seasonal-snow-fall {
+  from { transform: translate3d(0, -12px, 0); }
+  to { transform: translate3d(var(--snow-drift), calc(100vh + 24px), 0); }
+}
+.seasonal-snow-surface { position: relative; }
+.seasonal-snow-cap {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  pointer-events: none;
+  user-select: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='30' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath fill='%23dce8ed' d='M0 13Q16 3 40 7T90 6T145 8T195 5T250 7T300 5T350 7T400 10V20Q380 22 360 18T310 19T260 18T210 20T160 18T110 20T60 18T0 20Z'/%3E%3Cpath fill='%23fffefa' d='M0 11Q16 1 40 5T90 4T145 6T195 3T250 5T300 3T350 5T400 8V16Q379 19 360 15T310 16T260 15T210 17T160 15T110 17T60 15T0 17Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #253a4326);
+}
+.seasonal-snow-cap--alternate { transform: scaleX(-1); }
+:is(.image-frame, .menu-path, .gallery-grid figure) > .seasonal-snow-cap { top: -2px; }
+.site-header .brand > .seasonal-snow-cap { top: -7px; height: 16px; }
+.motion-paused .seasonal-snowflake,
+.motion-background .seasonal-snowflake { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .seasonal-snowflake:nth-child(n + 25) { display: none; }
+  .seasonal-snow-cap { height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-snowfall { display: none; }
+  .seasonal-snowflake { animation: none; }
+}
+@media print {
+  .seasonal-snowfall, .seasonal-snow-cap { display: none; }
+}

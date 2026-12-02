@@ -47,3 +47,9 @@ Los botones actuales son navegación real; **no** hay formularios simulados, com
 
 ## Diseño editorial
 Identidad aplicada a las cinco páginas con la paleta y el logo de `MARCA/`. Consulta `docs/DISENO.md` para colores, tipografía, contenido pendiente y verificaciones. Los créditos visuales y licencias están en `assets/img/README.md` y `assets/fonts/`.
+
+## Decoración de temporada
+
+El único interruptor está en `assets/js/seasonal-config.js`: cambia `enabled: true` a `enabled: false` para quitar tanto la nevada como la nieve acumulada en las cinco páginas. Guarda y recarga la página (publica el cambio si estás viendo el sitio en línea).
+
+La implementación está aislada en `assets/js/seasonal.js` y `assets/css/seasonal.css`; con el interruptor apagado no se carga ese CSS ni se agregan adornos. La nevada respeta la preferencia de movimiento reducido y el botón existente para pausar animaciones.
