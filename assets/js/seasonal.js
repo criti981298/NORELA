@@ -5,7 +5,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/seasonal.css?v=20261202', document.currentScript.src).href;
+  stylesheet.href = new URL('../css/seasonal.css?v=20261202-bordes', document.currentScript.src).href;
   document.head.append(stylesheet);
 
   const snowfall = document.createElement('div');
@@ -26,13 +26,16 @@
   snowfall.append(flakes);
   document.body.append(snowfall);
 
+  // Solo marcos de fotografías y paneles oscuros: nunca bloques que incluyan
+  // márgenes, texto o fondos claros. El adorno comparte el borde del marco.
   const surfaces = document.querySelectorAll([
-    '.site-header .brand',
     '.taste-card .image-frame',
-    '.menu-path',
-    '.catalog-heading',
-    '.gallery-grid figure',
-    '.location-card',
+    '.menu-product-visual',
+    '.gallery-open-photo',
+    '.visit-finale',
+    '.chapter-invitation',
+    '.location-invitation',
+    '.footer',
   ].join(', '));
   surfaces.forEach((surface, index) => {
     surface.classList.add('seasonal-snow-surface');

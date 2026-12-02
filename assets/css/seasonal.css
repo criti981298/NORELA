@@ -28,23 +28,22 @@
   display: block;
   position: absolute;
   z-index: 2;
-  top: -9px;
+  top: 0;
   left: 0;
-  width: 100%;
-  height: 22px;
+  right: 0;
+  height: 24px;
   pointer-events: none;
   user-select: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='30' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath fill='%23dce8ed' d='M0 13Q16 3 40 7T90 6T145 8T195 5T250 7T300 5T350 7T400 10V20Q380 22 360 18T310 19T260 18T210 20T160 18T110 20T60 18T0 20Z'/%3E%3Cpath fill='%23fffefa' d='M0 11Q16 1 40 5T90 4T145 6T195 3T250 5T300 3T350 5T400 8V16Q379 19 360 15T310 16T260 15T210 17T160 15T110 17T60 15T0 17Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px #253a4326);
+  /* Grosor constante: el dibujo se repite sin estirarse en secciones anchas. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='24' viewBox='0 0 480 24'%3E%3Cpath fill='%23c6dce6' d='M0 0H480V15C459 15 452 10 432 11S404 22 386 20S370 12 349 12S314 18 291 17S270 9 247 11S217 22 194 20S172 13 151 14S119 21 98 18S77 10 56 12S23 15 0 15Z'/%3E%3Cpath fill='%23fffefa' d='M0 0H480V12C459 12 452 7 432 8S404 19 386 17S370 9 349 9S314 15 291 14S270 6 247 8S217 19 194 17S172 10 151 11S119 18 98 15S77 7 56 9S23 12 0 12Z'/%3E%3C/svg%3E") left top / 480px 24px repeat-x;
+  filter: drop-shadow(0 2px 2px #172c4566);
 }
-.seasonal-snow-cap--alternate { transform: scaleX(-1); }
-:is(.image-frame, .menu-path, .gallery-grid figure) > .seasonal-snow-cap { top: -2px; }
-.site-header .brand > .seasonal-snow-cap { top: -7px; height: 16px; }
+.seasonal-snow-cap--alternate { background-position: right top; }
 .motion-paused .seasonal-snowflake,
 .motion-background .seasonal-snowflake { animation-play-state: paused; }
 @media (max-width: 760px) {
   .seasonal-snowflake:nth-child(n + 25) { display: none; }
-  .seasonal-snow-cap { height: 18px; }
+  .seasonal-snow-cap { height: 18px; background-size: 360px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .seasonal-snowfall { display: none; }
