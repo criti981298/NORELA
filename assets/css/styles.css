@@ -732,3 +732,6 @@ html:has(> .menu-page){scroll-padding-top:0}
 }
 
 .norela-reel .reel-controls .line-arrow{width:26px;height:26px}
+
+/* En celular, Cómo llegar ya está disponible en la barra fija. */
+@media(max-width:760px){.home-page .norela-reel .reel-bottom{display:none}}
