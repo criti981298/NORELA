@@ -238,7 +238,8 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     frame = 0;
     const box = intro.getBoundingClientRect();
     if (!reduced.matches && !document.body.classList.contains('motion-paused')) intro.style.setProperty('--chapter-copy-y', `${Math.max(-24,Math.min(0,box.top*.055)).toFixed(1)}px`);
-    const visible = box.bottom < innerHeight * .3 && footer.getBoundingClientRect().top > innerHeight;
+    const guide = document.querySelector('.menu-guide');
+    const visible = box.bottom < innerHeight * .3 && footer.getBoundingClientRect().top > innerHeight && (!guide || guide.getBoundingClientRect().bottom < 110);
     if (bar) { bar.classList.toggle('is-visible',visible); bar.inert = !visible; }
     document.body.classList.toggle('has-visit-bar',visible);
   };
@@ -249,26 +250,44 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   reduced.addEventListener('change',queue);
   queue();
   const index = document.querySelector('.menu-index');
-  if (index && 'IntersectionObserver' in window) {
+  if (index) {
     const links = [...index.querySelectorAll('a')];
     const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
-    const positions = new Map();
-    let selectedHash;
-    const categoryObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) positions.set(entry.target,entry.isIntersecting);
-      const section = sections.find(section => positions.get(section));
-      if (!section) return;
+    const picker = index.closest('.menu-category-picker');
+    const summary = picker?.querySelector('summary');
+    const label = picker?.querySelector('.category-current');
+    let categoryFrame = 0;
+    const updateCategory = () => {
+      categoryFrame = 0;
+      if (picker?.open) return;
+      const readingLine = (summary?.getBoundingClientRect().height || 80) + 48;
+      const section = sections.filter(section => section.getBoundingClientRect().top <= readingLine).at(-1);
       links.forEach(link => {
-        if (link.hash === `#${section.id}`) link.setAttribute('aria-current','location');
+        if (section && link.hash === `#${section.id}`) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       });
-      if (selectedHash !== section.id) {
-        selectedHash = section.id;
-        const current = links.find(link => link.hash === `#${section.id}`);
-        index.scrollTo({ left: Math.max(0,current.offsetLeft - index.clientWidth / 2 + current.offsetWidth / 2), behavior: reduced.matches ? 'auto' : 'smooth' });
-      }
-    }, { rootMargin:'-95px 0px -55% 0px', threshold:0 });
-    sections.forEach(section => categoryObserver.observe(section));
+      if (label) label.textContent = section ? section.querySelector('h2').textContent : 'Toda la carta';
+    };
+    const queueCategory = () => { if (!categoryFrame) categoryFrame = requestAnimationFrame(updateCategory); };
+    window.addEventListener('scroll', queueCategory, { passive: true });
+    window.addEventListener('resize', queueCategory, { passive: true });
+    window.addEventListener('hashchange', queueCategory);
+    window.addEventListener('load', queueCategory);
+    queueCategory();
+    if (picker) {
+      picker.addEventListener('toggle', queueCategory);
+      links.forEach(link => link.addEventListener('click', () => { picker.open = false; }));
+      document.querySelectorAll('a[href="#categorias"]').forEach(link => link.addEventListener('click', () => {
+        picker.open = true;
+        summary.focus({ preventScroll: true });
+      }));
+      document.addEventListener('click', event => {
+        if (!picker.contains(event.target) && !event.target.closest('a[href="#categorias"]')) picker.open = false;
+      });
+      picker.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { picker.open = false; summary.focus({ preventScroll: true }); }
+      });
+    }
   }
 })();
 
