@@ -116,3 +116,7 @@
  .menu-product-description>summary{font-size:14px}
  .menu-page .official-item .availability{font-size:11px;padding:4px 6px}
 }
+
+/* Los especiales abren la carta justo después de la bienvenida. */
+.menu-page .menu-section>.menu-favorites:first-child{margin:0 0 64px;padding-top:0}
+@media(max-width:760px){.menu-page .menu-section>.menu-favorites:first-child{margin-bottom:42px}}
