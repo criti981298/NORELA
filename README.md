@@ -33,9 +33,13 @@ La propuesta alternativa está en `pages/menu-2.html` y se abre desde **Menú 2*
 
 Para actualizar sus productos y precios desde `data/menu.json`, ejecuta `python scripts/build-menu-2.py`. La página generada funciona también al abrirla directamente, sin servidor ni compilación.
 
+**Menú 3** está en `pages/menu-3.html`, con estilos independientes en `assets/css/menu-3.css`. Conserva los productos, precios y la asignación de fotos de Menú 2; utiliza versiones PNG de esas mismas fotos, recortadas sin fondo, en `assets/img/menu-3/`. Se conservan los PNG y se sirven copias WebP optimizadas cuando el navegador las admite. Las imágenes alternan entre ambos costados y se animan automáticamente, respetando movimiento reducido.
+
+El mapa entre originales y PNG está en `docs/menu-3-imagenes.json`. Para regenerar la página, ejecuta `python scripts/build-menu-3.py` después de actualizar Menú 2. El procesamiento de fotos es opcional para desarrollo: `scripts/prepare-menu-3-images.py` requiere `rembg[cpu]` y Pillow, y no se ejecuta en el navegador ni al publicar la web. Los originales permanecen intactos.
+
 ## Descarga de las cartas en PDF
 
-Los dos menús generan su PDF al pulsar **Descargar carta en PDF**, con el ancho de pantalla actual, las fotografías y las fuentes de la página. El nombre identifica el menú y la distribución: `Norela-Menu-1-PC.pdf`, `Norela-Menu-2-Celular.pdf` o `Norela-Menu-2-Tablet.pdf`. La captura incluye únicamente las categorías de la carta (productos, imágenes, descripciones y precios), sin portada, navegación, frases decorativas, botones de descarga ni pie de página. Conserva el estado abierto o cerrado de las descripciones.
+Los tres menús generan su PDF al pulsar **Descargar carta en PDF**, con el ancho de pantalla actual, las fotografías y las fuentes de la página. El nombre identifica el menú y la distribución: `Norela-Menu-1-PC.pdf`, `Norela-Menu-2-Celular.pdf` o `Norela-Menu-2-Tablet.pdf`. La captura incluye únicamente las categorías de la carta (productos, imágenes, descripciones y precios), sin portada, navegación, frases decorativas, botones de descarga ni pie de página. Conserva el estado abierto o cerrado de las descripciones.
 
 Esta función necesita servir la página por HTTP/HTTPS (usa el servidor local indicado arriba o el sitio publicado), para leer las imágenes y las fuentes. El proceso ocurre en el navegador y muestra su progreso. Las dependencias se cargan al pulsar el botón y están incluidas en `assets/js/vendor/`, sin servicios externos: html-to-image 1.11.13 y jsPDF 4.2.1, con sus licencias MIT. La lógica compartida está en `assets/js/menu-pdf.js` y sus estilos en `assets/css/menu-pdf.css`.
 

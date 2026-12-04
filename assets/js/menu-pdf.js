@@ -31,7 +31,7 @@
   // Evita partir un producto entre páginas cuando cabe completo en una de ellas.
   const pageSlices = (parts, pageHeight) => {
     const height = parts.at(-1).top + parts.at(-1).height;
-    const blocks = parts.flatMap(part => [...part.node.querySelectorAll('.official-item,.product-card,.catalog-heading,.m2-product,.m2-category-heading')]
+    const blocks = parts.flatMap(part => [...part.node.querySelectorAll('.official-item,.product-card,.catalog-heading,.m2-product,.m2-category-heading,.m3-product,.m3-category-heading')]
       .map(node => {
         const rect = node.getBoundingClientRect();
         const offset = part.top - part.sourceTop;
@@ -62,7 +62,7 @@
     return packed;
   };
 
-  const menuCategories = () => [...document.querySelectorAll('.menu-section > .catalog-category,.m2-catalog > .m2-category')];
+  const menuCategories = () => [...document.querySelectorAll('.menu-section > .catalog-category,.m2-catalog > .m2-category,.m3-catalog > .m3-category')];
 
   // Solo la carta. Recompone sus posiciones sin portada, citas, navegación ni pie de página.
   const captureParts = () => {
@@ -84,7 +84,8 @@
     const uri = await window.htmlToImage.toSvg(part.node, {
       width: part.width, height: part.height, fontEmbedCSS,
       style: { margin: '0' },
-      filter: node => !(node instanceof Element) || !node.matches('script,.menu-pdf-status,.reading-progress,.mobile-visit-bar,.seasonal-snowfall'),
+      // El IMG se incrusta como datos en el SVG; se omiten los SOURCE para que no pidan recursos externos.
+      filter: node => !(node instanceof Element) || !node.matches('script,source,.menu-pdf-status,.reading-progress,.mobile-visit-bar,.seasonal-snowfall'),
     });
     const svg = new DOMParser().parseFromString(decodeURIComponent(uri.slice(uri.indexOf(',') + 1)), 'image/svg+xml').documentElement;
     // Las dimensiones deben ser numéricas: 100% recortaría el contenido al alto de cada página.
@@ -134,7 +135,8 @@
       const width = document.documentElement.clientWidth;
       const viewportHeight = innerHeight;
       const device = width <= 760 ? 'Celular' : width <= 1050 ? 'Tablet' : 'PC';
-      const menu = document.body.classList.contains('menu-two') ? 'Menu-2' : 'Menu-1';
+      const menuNumber = document.body.dataset.menuNumber || (document.body.classList.contains('menu-two') ? '2' : '1');
+      const menu = `Menu-${menuNumber}`;
       const background = getComputedStyle(document.body).backgroundColor;
       lazyImages.forEach(image => { image.loading = 'eager'; });
       await Promise.all([

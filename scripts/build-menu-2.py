@@ -33,8 +33,8 @@ fallbacks = {
 }
 header = re.search(r'<header class="site-header">.*?</header>', original, re.S).group()
 header = header.replace('href="menu.html" aria-current="page"', 'href="menu.html"')
-header = re.sub(r'<a href="menu-2.html"[^>]*>Menú 2</a>', '', header)
-header = header.replace('<a href="nosotros.html">', '<a href="menu-2.html" aria-current="page">Menú 2</a><a href="nosotros.html">')
+header = re.sub(r'<a href="menu-[23].html"[^>]*>Menú [23]</a>', '', header)
+header = header.replace('<a href="nosotros.html">', '<a href="menu-2.html" aria-current="page">Menú 2</a><a href="menu-3.html">Menú 3</a><a href="nosotros.html">')
 footer = re.search(r'<footer class="footer">.*?</footer>', original, re.S).group()
 parts = [f'''<!doctype html>
 <html lang="es">
@@ -44,10 +44,10 @@ parts = [f'''<!doctype html>
 <meta name="theme-color" content="#f8f5ee"><title>Menú 2 | Norela · Sabores del alma</title>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="../assets/fonts/higuen-regular.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/styles.css?v=20261202-iconos-linea">
+<link rel="stylesheet" href="../assets/css/styles.css?v=20261204-menu3-final">
 <link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-pdf">
 <script defer src="../assets/js/main.js?v=20261202-sin-emojis"></script>
-<link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203-solo-carta"><script defer src="../assets/js/menu-pdf.js?v=20261203-solo-carta"></script>
+<link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203-solo-carta"><script defer src="../assets/js/menu-pdf.js?v=20261204-menu3-final"></script>
 </head>
 <body class="chapter-page menu-two">
 <a class="skip" href="#contenido">Ir al contenido</a>

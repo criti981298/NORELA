@@ -1,0 +1,258 @@
+{
+  "method": "Fotos existentes con fondo eliminado. Recortes locales autorizados (U2Net y máscaras de silueta), más recortes de fondo ya preparados con la herramienta integrada. No se usan las propuestas de productos nuevos.",
+  "images": [
+    {
+      "original": "assets/img/marca/affogato italiano.jpeg",
+      "path": "assets/img/menu-3/marca-affogato-italiano.png",
+      "mode": "background-extraction",
+      "size": [
+        357,
+        964
+      ],
+      "prompt": "Use case: background-extraction. EDIT TARGET: the attached original Norela cafe photograph. Remove the background ONLY. Isolate the food or drink product(s) actually visible in this photograph, preserving their original photographic identity, color, texture, toppings, vessels, camera angle, arrangement and proportions. Do NOT generate or replace products. Keep a serving plate or bowl only if it directly holds food. For a drink keep the entire glass and its actual contents, garnish and straw. Remove table, walls, foliage, cloth, decorative props, and all surroundings. Genuine transparent alpha background everywhere outside the isolated product and its necessary vessel, no solid background, no checkerboard, no added shadow or new text. Preserve fine edges and semitransparent glass edges naturally. Center the complete extracted product(s) in a square canvas with a small transparent margin; keep all original visible product parts. No stylistic reinterpretation.",
+      "webp": "assets/img/menu-3/marca-affogato-italiano.webp"
+    },
+    {
+      "original": "assets/img/marca/bebida roja para decorar pagina.jpeg",
+      "path": "assets/img/menu-3/marca-bebida-roja-para-decorar-pagina.png",
+      "mode": "background-extraction",
+      "size": [
+        598,
+        964
+      ],
+      "prompt": "Use case: background-extraction. EDIT TARGET: the attached original Norela cafe photograph. Remove the background ONLY. Isolate the food or drink product(s) actually visible in this photograph, preserving their original photographic identity, color, texture, toppings, vessels, camera angle, arrangement and proportions. Do NOT generate or replace products. Keep a serving plate or bowl only if it directly holds food. For a drink keep the entire glass and its actual contents, garnish and straw. Remove table, walls, foliage, cloth, decorative props, and all surroundings. Genuine transparent alpha background everywhere outside the isolated product and its necessary vessel, no solid background, no checkerboard, no added shadow or new text. Preserve fine edges and semitransparent glass edges naturally. Center the complete extracted product(s) in a square canvas with a small transparent margin; keep all original visible product parts. No stylistic reinterpretation. Isolate ONLY the red drink glass and its straw. Remove glasses, lipstick, handbag, plant, magazine and table.",
+      "webp": "assets/img/menu-3/marca-bebida-roja-para-decorar-pagina.webp"
+    },
+    {
+      "original": "assets/img/marca/bebidas.jpeg",
+      "path": "assets/img/menu-3/marca-bebidas.png",
+      "mode": "background-extraction",
+      "size": [
+        832,
+        964
+      ],
+      "prompt": "Use case: background-extraction. EDIT TARGET: the attached original Norela cafe photograph. Remove the background ONLY. Isolate the food or drink product(s) actually visible in this photograph, preserving their original photographic identity, color, texture, toppings, vessels, camera angle, arrangement and proportions. Do NOT generate or replace products. Keep a serving plate or bowl only if it directly holds food. For a drink keep the entire glass and its actual contents, garnish and straw. Remove table, walls, foliage, cloth, decorative props, and all surroundings. Genuine transparent alpha background everywhere outside the isolated product and its necessary vessel, no solid background, no checkerboard, no added shadow or new text. Preserve fine edges and semitransparent glass edges naturally. Center the complete extracted product(s) in a square canvas with a small transparent margin; keep all original visible product parts. No stylistic reinterpretation. Keep all THREE drinks in their original relative arrangement; remove the magazine and the table.",
+      "webp": "assets/img/menu-3/marca-bebidas.webp"
+    },
+    {
+      "original": "assets/img/marca/croasan y pan.jpeg",
+      "path": "assets/img/menu-3/marca-croasan-y-pan.png",
+      "mode": "local-background-removal",
+      "size": [
+        590,
+        504
+      ],
+      "webp": "assets/img/menu-3/marca-croasan-y-pan.webp"
+    },
+    {
+      "original": "assets/img/marca/mango dragofuit.jpeg",
+      "path": "assets/img/menu-3/marca-mango-dragofuit.png",
+      "mode": "local-background-removal",
+      "size": [
+        747,
+        746
+      ],
+      "webp": "assets/img/menu-3/marca-mango-dragofuit.webp"
+    },
+    {
+      "original": "assets/img/marca/norela fries.jpeg",
+      "path": "assets/img/menu-3/marca-norela-fries.png",
+      "mode": "local-background-removal",
+      "size": [
+        753,
+        964
+      ],
+      "webp": "assets/img/menu-3/marca-norela-fries.webp"
+    },
+    {
+      "original": "assets/img/marca/pheli.jpeg",
+      "path": "assets/img/menu-3/marca-pheli.png",
+      "mode": "local-background-removal",
+      "size": [
+        791,
+        791
+      ],
+      "webp": "assets/img/menu-3/marca-pheli.webp"
+    },
+    {
+      "original": "assets/img/marca/yola bella.jpeg",
+      "path": "assets/img/menu-3/marca-yola-bella.png",
+      "mode": "local-background-removal",
+      "size": [
+        707,
+        731
+      ],
+      "webp": "assets/img/menu-3/marca-yola-bella.webp"
+    },
+    {
+      "original": "assets/img/menu/aguacate.jpg",
+      "path": "assets/img/menu-3/menu-aguacate.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        725
+      ],
+      "webp": "assets/img/menu-3/menu-aguacate.webp"
+    },
+    {
+      "original": "assets/img/menu/americano.jpg",
+      "path": "assets/img/menu-3/menu-americano.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        752
+      ],
+      "webp": "assets/img/menu-3/menu-americano.webp"
+    },
+    {
+      "original": "assets/img/menu/bagel.jpg",
+      "path": "assets/img/menu-3/menu-bagel.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        692
+      ],
+      "webp": "assets/img/menu-3/menu-bagel.webp"
+    },
+    {
+      "original": "assets/img/menu/brownie.jpg",
+      "path": "assets/img/menu-3/menu-brownie.png",
+      "mode": "local-background-removal",
+      "size": [
+        958,
+        744
+      ],
+      "webp": "assets/img/menu-3/menu-brownie.webp"
+    },
+    {
+      "original": "assets/img/menu/capuchino.jpg",
+      "path": "assets/img/menu-3/menu-capuchino.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        811
+      ],
+      "webp": "assets/img/menu-3/menu-capuchino.webp"
+    },
+    {
+      "original": "assets/img/menu/chai.jpg",
+      "path": "assets/img/menu-3/menu-chai.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        849
+      ],
+      "webp": "assets/img/menu-3/menu-chai.webp"
+    },
+    {
+      "original": "assets/img/menu/chocolate.jpg",
+      "path": "assets/img/menu-3/menu-chocolate.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        863
+      ],
+      "webp": "assets/img/menu-3/menu-chocolate.webp"
+    },
+    {
+      "original": "assets/img/menu/cold-brew.jpg",
+      "path": "assets/img/menu-3/menu-cold-brew.png",
+      "mode": "local-background-removal",
+      "size": [
+        646,
+        869
+      ],
+      "webp": "assets/img/menu-3/menu-cold-brew.webp"
+    },
+    {
+      "original": "assets/img/menu/croissant.jpg",
+      "path": "assets/img/menu-3/menu-croissant.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        697
+      ],
+      "webp": "assets/img/menu-3/menu-croissant.webp"
+    },
+    {
+      "original": "assets/img/menu/latte.jpg",
+      "path": "assets/img/menu-3/menu-latte.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        836
+      ],
+      "webp": "assets/img/menu-3/menu-latte.webp"
+    },
+    {
+      "original": "assets/img/menu/limonada.jpg",
+      "path": "assets/img/menu-3/menu-limonada.png",
+      "mode": "local-background-removal",
+      "size": [
+        662,
+        923
+      ],
+      "webp": "assets/img/menu-3/menu-limonada.webp"
+    },
+    {
+      "original": "assets/img/menu/matcha.jpg",
+      "path": "assets/img/menu-3/menu-matcha.png",
+      "mode": "local-background-removal",
+      "size": [
+        646,
+        934
+      ],
+      "webp": "assets/img/menu-3/menu-matcha.webp"
+    },
+    {
+      "original": "assets/img/menu/moka.jpg",
+      "path": "assets/img/menu-3/menu-moka.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        913
+      ],
+      "webp": "assets/img/menu-3/menu-moka.webp"
+    },
+    {
+      "original": "assets/img/menu/pan-dia.jpg",
+      "path": "assets/img/menu-3/menu-pan-dia.png",
+      "mode": "local-background-removal",
+      "size": [
+        822,
+        678
+      ],
+      "webp": "assets/img/menu-3/menu-pan-dia.webp"
+    },
+    {
+      "original": "assets/img/menu/panini.jpg",
+      "path": "assets/img/menu-3/menu-panini.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        830
+      ],
+      "webp": "assets/img/menu-3/menu-panini.webp"
+    },
+    {
+      "original": "assets/img/menu/postre-temporada.jpg",
+      "path": "assets/img/menu-3/menu-postre-temporada.png",
+      "mode": "local-background-removal",
+      "size": [
+        672,
+        618
+      ],
+      "webp": "assets/img/menu-3/menu-postre-temporada.webp"
+    },
+    {
+      "original": "assets/img/menu/sandwich.jpg",
+      "path": "assets/img/menu-3/menu-sandwich.png",
+      "mode": "local-background-removal",
+      "size": [
+        964,
+        745
+      ],
+      "webp": "assets/img/menu-3/menu-sandwich.webp"
+    }
+  ]
+}

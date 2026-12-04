@@ -735,3 +735,12 @@ html:has(> .menu-page){scroll-padding-top:0}
 
 /* En celular, Cómo llegar ya está disponible en la barra fija. */
 @media(max-width:760px){.home-page .norela-reel .reel-bottom{display:none}}
+
+/* Los tres menús caben en la navegación de tablet sin cambiar la carta. */
+@media(min-width:761px) and (max-width:1100px){
+ .site-header .container.nav{width:calc(100% - 40px);gap:12px}
+ .site-header .cover-brand{font-size:26px}
+ .site-header .site-menu{gap:4px}
+ .site-header .site-menu a{font-size:13px;padding-inline:7px}
+ .site-header .site-menu .nav-visit{padding-inline:8px}
+}
