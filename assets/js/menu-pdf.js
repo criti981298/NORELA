@@ -29,12 +29,14 @@
   const nextPaint = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
   // Evita partir un producto entre páginas cuando cabe completo en una de ellas.
-  const pageSlices = (height, pageHeight) => {
-    const blocks = [...document.querySelectorAll('.official-item,.product-card,.catalog-heading,.m2-product,.m2-category-heading,.footer-top')]
+  const pageSlices = (parts, pageHeight) => {
+    const height = parts.at(-1).top + parts.at(-1).height;
+    const blocks = parts.flatMap(part => [...part.node.querySelectorAll('.official-item,.product-card,.catalog-heading,.m2-product,.m2-category-heading')]
       .map(node => {
         const rect = node.getBoundingClientRect();
-        return { top: Math.floor(rect.top + scrollY), bottom: Math.ceil(rect.bottom + scrollY) };
-      });
+        const offset = part.top - part.sourceTop;
+        return { top: Math.floor(rect.top + scrollY + offset), bottom: Math.ceil(rect.bottom + scrollY + offset) };
+      }));
     const slices = [];
     let start = 0;
     while (start < height) {
@@ -46,7 +48,7 @@
       slices.push({ top: start, height: end - start });
       start = end;
     }
-    // Une encabezados huérfanos y evita terminar con una página diminuta del pie.
+    // Une encabezados huérfanos y evita terminar con una página diminuta.
     const packed = [];
     for (const slice of slices) {
       const previous = packed.at(-1);
@@ -60,19 +62,22 @@
     return packed;
   };
 
-  // Captura categorías independientes para no duplicar todo el documento en cada página.
+  const menuCategories = () => [...document.querySelectorAll('.menu-section > .catalog-category,.m2-catalog > .m2-category')];
+
+  // Solo la carta. Recompone sus posiciones sin portada, citas, navegación ni pie de página.
   const captureParts = () => {
-    const nodes = [];
-    if (document.body.classList.contains('menu-two')) nodes.push(document.querySelector('.site-header'));
-    for (const child of document.querySelector('main').children) {
-      if (child.matches('.m2-catalog,.menu-section')) nodes.push(...child.children);
-      else nodes.push(child);
-    }
-    nodes.push(document.querySelector('.footer'));
-    return nodes.filter(Boolean).map(node => {
+    const parts = [];
+    for (const node of menuCategories()) {
       const rect = node.getBoundingClientRect();
-      return { node, left: rect.left, top: rect.top + scrollY, width: rect.width, height: Math.ceil(rect.height) };
-    }).filter(part => part.height > 0);
+      if (!rect.height) continue;
+      const previous = parts.at(-1);
+      const sourceTop = rect.top + scrollY;
+      // Conserva los espacios originales entre categorías contiguas; omite los bloques ajenos a la carta.
+      const gap = previous?.node.nextElementSibling === node ? Math.max(0, sourceTop - previous.sourceTop - previous.height) : 0;
+      const top = previous ? previous.top + previous.height + gap : 0;
+      parts.push({ node, left: rect.left, top, sourceTop, width: rect.width, height: Math.ceil(rect.height) });
+    }
+    return parts;
   };
 
   const capturePart = async (part, fontEmbedCSS) => {
@@ -118,8 +123,8 @@
     if (busy) return;
     busy = true;
     const original = button.innerHTML;
-    let overlayHeader;
-    const lazyImages = [...document.images].filter(image => image.loading === 'lazy');
+    const images = menuCategories().flatMap(category => [...category.querySelectorAll('img')]);
+    const lazyImages = images.filter(image => image.loading === 'lazy');
     buttons.forEach(item => { item.disabled = true; item.setAttribute('aria-busy', 'true'); });
     button.textContent = 'Preparando PDF…';
     showStatus('Preparando las imágenes de tu carta…');
@@ -135,18 +140,13 @@
       await Promise.all([
         loadDependencies(),
         document.fonts.ready,
-        ...[...document.images].map(image => image.decode()),
+        ...images.map(image => image.decode()),
       ]);
       document.body.classList.add('menu-pdf-capturing');
-      if (document.body.classList.contains('menu-page')) {
-        // La navegación de la primera carta está superpuesta a su portada.
-        overlayHeader = document.querySelector('.site-header').cloneNode(true);
-        document.querySelector('.chapter-intro').append(overlayHeader);
-      }
       await nextPaint();
-      const height = Math.ceil(document.body.getBoundingClientRect().height);
-      const slices = pageSlices(height, Math.max(600, viewportHeight));
       const parts = captureParts();
+      if (!parts.length) throw new Error('No se encontraron productos para exportar.');
+      const slices = pageSlices(parts, Math.max(600, viewportHeight));
       showStatus(`Preparando tu menú para ${device.toLowerCase()}…`);
       const fontEmbedCSS = await window.htmlToImage.getFontEmbedCSS(document.body);
       const snapshots = new Map();
@@ -187,7 +187,6 @@
       const message = error?.message || '';
       showStatus(/Cambió el ancho|Para descargar el PDF/.test(message) ? message : 'No se pudo generar el PDF. Comprueba tu conexión y vuelve a intentarlo.');
     } finally {
-      overlayHeader?.remove();
       document.body.classList.remove('menu-pdf-capturing');
       lazyImages.forEach(image => { image.loading = 'lazy'; });
       button.innerHTML = original;

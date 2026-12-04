@@ -4,5 +4,3 @@
 .menu-pdf-status[hidden]{display:none}
 .menu-pdf-capturing *,.menu-pdf-capturing *::before,.menu-pdf-capturing *::after{animation-play-state:paused!important;transition:none!important}
 .menu-pdf-capturing .motion-reveal{opacity:1!important;translate:none!important}
-.menu-pdf-capturing .chapter-copy{opacity:1!important;transform:none!important;translate:none!important}
-.menu-pdf-capturing [data-menu-pdf]{visibility:hidden!important}
