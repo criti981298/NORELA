@@ -29,6 +29,10 @@ NORELA/
 ## Vista local
 Abre `index.html` en tu navegador; para una vista más fiel usa un servidor local: `python -m http.server 8000` y visita `http://localhost:8000/`.
 
+La propuesta alternativa está en `pages/menu-2.html` y se abre desde **Menú 2** en la navegación. Conserva la carta original en `pages/menu.html` y usa estilos y comportamiento propios (`assets/css/menu-2.css` y `assets/js/menu-2.js`). Las fotografías alternan entre ambos bordes con movimiento automático; incluye pausa y respeta movimiento reducido.
+
+Para actualizar sus productos y precios desde `data/menu.json`, ejecuta `python scripts/build-menu-2.py`. La página generada funciona también al abrirla directamente, sin servidor ni compilación.
+
 ## Publicación en Cloudflare Pages + GitHub
 1. Crea un repositorio GitHub, por ejemplo `norela`, y sube **el contenido de esta carpeta** a la raíz del repositorio.
 2. Cloudflare > Workers & Pages > Crear > Pages > Conectar con Git.

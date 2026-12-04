@@ -1,0 +1,20 @@
+const {chromium}=require('C:/Users/criti/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Users/criti/AppData/Local/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe'});
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ await page.goto('file:///'+path.resolve('pages/menu-2.html').replaceAll('\\','/'));
+ await page.evaluate(()=>document.fonts.ready);
+ await page.locator('#m2-category').selectOption('cafe');
+ await page.waitForTimeout(2500);
+ console.log(await page.evaluate(()=>({top:document.getElementById('cafe').getBoundingClientRect().top,bar:document.querySelector('.m2-category-bar').getBoundingClientRect().toJSON(),scrollY,scrollPadding:getComputedStyle(document.documentElement).scrollPaddingTop,current:document.querySelector('select').value,links:[...document.querySelectorAll('#site-menu a')].map(x=>({text:x.textContent,color:getComputedStyle(x).color,bg:getComputedStyle(x).backgroundColor}))})));
+ await page.screenshot({path:'tmp/menu-2-390-coffee.png'});
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('file:///'+path.resolve('pages/menu-2.html').replaceAll('\\','/'));
+ await page.evaluate(()=>document.fonts.ready);
+ await page.screenshot({path:'tmp/menu-2-1440-hero.png'});
+ await page.locator('#entradas').scrollIntoViewIfNeeded();
+ await page.waitForTimeout(1200);
+ await page.screenshot({path:'tmp/menu-2-1440-products.png'});
+ await browser.close();
+})();
