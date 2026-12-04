@@ -1,0 +1,8 @@
+[data-menu-pdf]{cursor:pointer;font:inherit}
+[data-menu-pdf]:disabled{cursor:progress;opacity:.65}
+.menu-pdf-status{position:fixed;z-index:100;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:12px 20px;background:var(--ink);color:var(--paper);border:1px solid var(--sand);border-radius:4px;box-shadow:0 4px 24px #0002;font:16px/1.5 var(--sans);text-align:center}
+.menu-pdf-status[hidden]{display:none}
+.menu-pdf-capturing *,.menu-pdf-capturing *::before,.menu-pdf-capturing *::after{animation-play-state:paused!important;transition:none!important}
+.menu-pdf-capturing .motion-reveal{opacity:1!important;translate:none!important}
+.menu-pdf-capturing .chapter-copy{opacity:1!important;transform:none!important;translate:none!important}
+.menu-pdf-capturing [data-menu-pdf]{visibility:hidden!important}

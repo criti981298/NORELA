@@ -33,6 +33,12 @@ La propuesta alternativa está en `pages/menu-2.html` y se abre desde **Menú 2*
 
 Para actualizar sus productos y precios desde `data/menu.json`, ejecuta `python scripts/build-menu-2.py`. La página generada funciona también al abrirla directamente, sin servidor ni compilación.
 
+## Descarga de las cartas en PDF
+
+Los dos menús generan su PDF al pulsar **Descargar carta en PDF**, con el ancho de pantalla actual, las fotografías y las fuentes de la página. El nombre identifica el menú y la distribución: `Norela-Menu-1-PC.pdf`, `Norela-Menu-2-Celular.pdf` o `Norela-Menu-2-Tablet.pdf`. La captura incluye toda la página y conserva el estado abierto o cerrado de las descripciones.
+
+Esta función necesita servir la página por HTTP/HTTPS (usa el servidor local indicado arriba o el sitio publicado), para leer las imágenes y las fuentes. El proceso ocurre en el navegador y muestra su progreso. Las dependencias se cargan al pulsar el botón y están incluidas en `assets/js/vendor/`, sin servicios externos: html-to-image 1.11.13 y jsPDF 4.2.1, con sus licencias MIT. La lógica compartida está en `assets/js/menu-pdf.js` y sus estilos en `assets/css/menu-pdf.css`.
+
 ## Publicación en Cloudflare Pages + GitHub
 1. Crea un repositorio GitHub, por ejemplo `norela`, y sube **el contenido de esta carpeta** a la raíz del repositorio.
 2. Cloudflare > Workers & Pages > Crear > Pages > Conectar con Git.

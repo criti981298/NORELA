@@ -45,8 +45,9 @@ parts = [f'''<!doctype html>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="../assets/fonts/higuen-regular.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css?v=20261202-iconos-linea">
-<link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-titulo-movil">
+<link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-pdf">
 <script defer src="../assets/js/main.js?v=20261202-sin-emojis"></script>
+<link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203"><script defer src="../assets/js/menu-pdf.js?v=20261203"></script>
 </head>
 <body class="chapter-page menu-two">
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -97,9 +98,8 @@ for number, category in enumerate(data['categorias'], 1):
 parts.append(f'''</div>
 <section class="m2-colophon" aria-label="Acerca de la carta">
 <p>Todos los precios están en pesos mexicanos. Algunas imágenes son ilustrativas. Pregunta en tienda por disponibilidad y sabores de temporada.</p>
-<div><a href="../MARCA/menu.pdf" download="Menu-Norela.pdf">Descargar carta en PDF ↓</a><a href="menu.html">Explorar el menú original ↗</a></div>
+<div><button type="button" data-menu-pdf>Descargar carta en PDF ↓</button></div>
 </section>
-<section class="m2-quote"><p>El mejor ingrediente<br>es <i>compartirlo.</i></p><a class="text-link" href="contacto.html">Nos vemos en Norela ↗</a></section>
 </main>
 {footer}
 </body></html>''')

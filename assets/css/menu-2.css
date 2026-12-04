@@ -49,7 +49,7 @@ html:has(body.menu-two){scroll-padding-top:0}
 .m2-colophon{padding:70px 7%;text-align:center;border-top:1px solid var(--line)}
 .m2-colophon>p{max-width:600px;margin:0 auto 24px;color:var(--muted);font-size:17px}
 .m2-colophon>div{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 32px}
-.m2-colophon a{padding:12px 0;border-bottom:1px solid var(--terracotta);font-size:18px}
+.m2-colophon :is(a,button){background:transparent;border:0;border-radius:0;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--terracotta);font-size:18px}
 @keyframes m2-drift{0%,100%{transform:translate3d(-5px,7px,0) rotate(-1.5deg) scale(1.01)}50%{transform:translate3d(7px,-9px,0) rotate(1.5deg) scale(1.045)}}
 @media(min-width:1500px){.m2-photo{height:400px}.m2-product{margin-bottom:80px}.m2-hero-photo{height:440px}}
 @media(max-width:1000px){.menu-two .m2-hero{min-height:600px}.m2-hero-photo{height:290px;width:25%;top:170px}.m2-hero-photo--right{top:220px}.m2-hero h1{font-size:100px}.m2-photo{height:290px}.m2-product{column-gap:7%}.m2-copy{padding-right:12%}.m2-product:nth-child(even) .m2-copy{padding-left:12%}.m2-copy h3{font-size:39px}}
@@ -86,6 +86,6 @@ html:has(body.menu-two){scroll-padding-top:0}
  .m2-photo figcaption{left:8px;bottom:32px;font-size:7px;padding:3px 6px;letter-spacing:0}
  .m2-product:nth-child(even) .m2-photo figcaption{right:8px}
  .m2-quote{padding:60px 25px}.m2-quote p{font-size:45px}.m2-quote span{font-size:13px}
- .m2-colophon{padding:45px 24px}.m2-colophon>p{font-size:16px}.m2-colophon a{font-size:16px}
+ .m2-colophon{padding:45px 24px}.m2-colophon>p{font-size:16px}.m2-colophon :is(a,button){font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.menu-two .m2-drift{animation:none;transform:none}}
