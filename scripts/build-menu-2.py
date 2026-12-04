@@ -45,7 +45,7 @@ parts = [f'''<!doctype html>
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="../assets/fonts/higuen-regular.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css?v=20261202-iconos-linea">
-<link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-sin-controles">
+<link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-titulo-movil">
 <script defer src="../assets/js/main.js?v=20261202-sin-emojis"></script>
 </head>
 <body class="chapter-page menu-two">
@@ -58,6 +58,7 @@ parts = [f'''<!doctype html>
 <p class="m2-label">Norela · Sabores del alma / Menú 2</p>
 <h1>Antojos que<i>enamoran.</i></h1>
 <p>Un poquito de todo.<br>Un momento solo para ti.</p>
+<h2 class="m2-mobile-title">Menú</h2>
 </div>
 <div class="m2-hero-photo m2-hero-photo--right" aria-hidden="true">{photo('assets/img/menu/matcha.jpg', 'style="--delay:-5s;--duration:11s"', True)}</div>
 <span class="m2-handwritten">aquí se disfruta<br>sin prisa.</span>

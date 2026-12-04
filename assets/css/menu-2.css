@@ -9,6 +9,7 @@ html:has(body.menu-two){scroll-padding-top:0}
 .menu-two .site-header a:focus-visible{outline-color:var(--terracotta)}
 .menu-two .m2-hero{position:relative;isolation:isolate;height:auto;max-height:none;min-height:690px;display:grid;place-items:center;text-align:center;padding:70px 24px 80px;overflow:hidden;background:var(--paper);color:var(--ink)}
 .menu-two .m2-hero a:focus-visible{outline-color:var(--terracotta)}
+.m2-mobile-title{display:none}
 .m2-hero-copy{position:relative;z-index:2;max-width:660px}
 .m2-label{font:500 10px/1.6 var(--m2-label);letter-spacing:.2em;text-transform:uppercase}
 .m2-hero .m2-label{color:var(--olive);margin-bottom:26px}
@@ -53,6 +54,7 @@ html:has(body.menu-two){scroll-padding-top:0}
 @media(min-width:1500px){.m2-photo{height:400px}.m2-product{margin-bottom:80px}.m2-hero-photo{height:440px}}
 @media(max-width:1000px){.menu-two .m2-hero{min-height:600px}.m2-hero-photo{height:290px;width:25%;top:170px}.m2-hero-photo--right{top:220px}.m2-hero h1{font-size:100px}.m2-photo{height:290px}.m2-product{column-gap:7%}.m2-copy{padding-right:12%}.m2-product:nth-child(even) .m2-copy{padding-left:12%}.m2-copy h3{font-size:39px}}
 @media(max-width:760px){
+ .m2-mobile-title{display:block;margin:22px 0 0;color:var(--terracotta);font:italic clamp(72px,20vw,100px)/1 var(--serif);letter-spacing:-.04em}
  .menu-two .site-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
  .menu-two .site-menu .nav-visit{border-color:var(--line)}
  .menu-two .m2-hero{min-height:640px;padding:45px 20px 185px;align-items:start}
