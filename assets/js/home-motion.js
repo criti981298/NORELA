@@ -1,91 +1,60 @@
 'use strict';
 
-// Anima los elementos existentes, sin duplicar textos ni añadir decoración.
+// Una sola entrada por bloque: salir de pantalla nunca lo oculta ni lo reinicia.
 (() => {
   if (!document.body.classList.contains('home-page') || !('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shots = [...document.querySelectorAll([
-    '.opening-note > *', '.manifesto-strip .container',
-    '.taste-card .image-frame', '.taste-card .card-heading', '.taste-card > p', '.taste-card .card-action',
-    '.essence-visual', '.essence-copy > *', '.brand-diptych > figure > img',
-    '.brand-diptych figcaption', '.brand-diptych > div > *', '.finale-copy > *',
-    '.footer-top > div > *', '.footer-top > a', '.footer-bottom > *',
+    '.opening-note > *', '.manifesto-strip .container', '.taste-card',
+    '.essence-copy > *', '.brand-diptych > *', '.finale-copy > *',
+    '.footer-top > *', '.footer-bottom > *',
   ].join(','))];
-  const photos = [...document.querySelectorAll('.taste-card .image-frame img, .essence-visual img, .brand-diptych img, .visit-finale > img')];
+  const seen = new WeakSet();
   const animations = new Map();
-  const visiblePhotos = new Set();
-  let entrances;
-  let camera;
-  let frame = 0;
-  const clamp = value => Math.max(0, Math.min(1, value));
-
-  const updateCamera = () => {
-    frame = 0;
-    if (reduced.matches || document.hidden || document.body.classList.contains('motion-paused')) return;
-    visiblePhotos.forEach(photo => {
-      const box = photo.getBoundingClientRect();
-      const progress = clamp((innerHeight - box.top) / (innerHeight + box.height));
-      photo.style.setProperty('--home-photo-y', `${((.5 - progress) * 24).toFixed(2)}px`);
-      photo.style.setProperty('--home-photo-scale', (1.015 + progress * .055).toFixed(3));
-      photo.style.setProperty('--home-photo-position', `${(43 + progress * 14).toFixed(2)}%`);
-    });
-  };
-  const queueCamera = () => { if (!frame) frame = requestAnimationFrame(updateCamera); };
-  const sync = () => {
-    entrances?.disconnect();
-    camera?.disconnect();
+  let observer;
+  const finish = () => {
     animations.forEach(animation => animation.cancel());
     animations.clear();
-    visiblePhotos.clear();
+  };
+  const sync = () => {
+    observer?.disconnect();
+    finish();
     if (reduced.matches || document.body.classList.contains('motion-paused')) return;
-
-    entrances = new IntersectionObserver(entries => {
+    observer = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
-        animations.get(target)?.cancel();
-        animations.delete(target);
-        if (!isIntersecting || target.matches(':focus-within')) return;
-        const image = target.matches('img, .image-frame, .essence-visual');
-        const index = [...target.parentElement.children].indexOf(target);
-        const keyframes = image ? [
-          { opacity: .35, clipPath: 'inset(10% 6% 10% 6%)', transform: 'translateY(30px)' },
-          { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', transform: 'translateY(0)' },
-        ] : [
-          { opacity: 0, transform: 'translateY(38px) rotate(.6deg)' },
-          { opacity: 1, transform: 'translateY(0) rotate(0)' },
-        ];
-        animations.set(target, target.animate(keyframes, {
-          duration: image ? 1450 : 1050,
-          delay: Math.min(index, 3) * 85,
-          easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both',
-        }));
+        if (!isIntersecting || seen.has(target)) return;
+        // Desobservar ANTES de moverlo evita realimentar el detector con su animación.
+        seen.add(target);
+        observer.unobserve(target);
+        if (target.matches(':focus-within') || document.hidden) return;
+        const animation = target.animate([
+          { opacity: .8, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 700, easing: 'cubic-bezier(.2,.65,.3,1)' });
+        animations.set(target, animation);
+        animation.onfinish = () => {
+          animations.delete(target);
+          animation.cancel();
+        };
       });
-    }, { threshold: .08, rootMargin: '0px 0px -16px 0px' });
-    shots.forEach(shot => entrances.observe(shot));
-    camera = new IntersectionObserver(entries => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) visiblePhotos.add(target);
-        else visiblePhotos.delete(target);
-      });
-      queueCamera();
-    });
-    photos.forEach(photo => camera.observe(photo));
-    queueCamera();
+    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+    shots.forEach(shot => { if (!seen.has(shot)) observer.observe(shot); });
   };
   document.addEventListener('focusin', event => {
     animations.forEach((animation, target) => {
-      if (target.contains(event.target)) animation.finish();
+      if (target.contains(event.target)) { animation.cancel(); animations.delete(target); }
     });
   });
   document.addEventListener('visibilitychange', () => {
-    animations.forEach(animation => {
-      if (document.hidden) animation.pause();
-      else if (animation.playState === 'paused') animation.play();
-    });
-    if (!document.hidden) queueCamera();
+    if (document.hidden) finish();
   });
   document.addEventListener('norela:motion', sync);
   reduced.addEventListener('change', sync);
-  window.addEventListener('scroll', queueCamera, { passive: true });
-  window.addEventListener('resize', queueCamera, { passive: true });
+
+  // La portada conserva su movimiento, sin seguir consumiendo recursos fuera de vista.
+  const cover = document.querySelector('.cover-story');
+  if (cover) new IntersectionObserver(entries => {
+    cover.classList.toggle('home-offscreen', !entries[0].isIntersecting);
+  }).observe(cover);
   sync();
 })();

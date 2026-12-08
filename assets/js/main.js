@@ -32,8 +32,10 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   const root = document.documentElement;
   let frame = 0;
   let observer;
-  const revealTargets = [...document.querySelectorAll('main .section-heading, main .taste-card, main .essence-visual, main .essence-copy, main .opening-note, main .brand-diptych>*, main .closing, main .story-grid>*, main .values article, main .gallery-grid figure, main .visit-copy, main .location-heading, main .location-card, main .catalog-heading, main .official-item, main .product-card, main .chapter-invitation>div')];
-  const parallaxImages = [...document.querySelectorAll('.essence-visual img, .brand-diptych img, .story-grid figure img')];
+  // Inicio tiene un único controlador de entradas en home-motion.js.
+  const home = document.body.classList.contains('home-page');
+  const revealTargets = home ? [] : [...document.querySelectorAll('main .section-heading, main .taste-card, main .essence-visual, main .essence-copy, main .opening-note, main .brand-diptych>*, main .closing, main .story-grid>*, main .values article, main .gallery-grid figure, main .visit-copy, main .location-heading, main .location-card, main .catalog-heading, main .official-item, main .product-card, main .chapter-invitation>div')];
+  const parallaxImages = home ? [] : [...document.querySelectorAll('.essence-visual img, .brand-diptych img, .story-grid figure img')];
   const progress = document.createElement('div');
   progress.className = 'reading-progress';
   progress.setAttribute('aria-hidden', 'true');
