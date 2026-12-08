@@ -32,8 +32,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   const root = document.documentElement;
   let frame = 0;
   let observer;
-  let userPaused = false;
-  const motionToggle = document.querySelector('[data-motion-toggle]');
   const revealTargets = [...document.querySelectorAll('main .section-heading, main .taste-card, main .essence-visual, main .essence-copy, main .opening-note, main .brand-diptych>*, main .closing, main .story-grid>*, main .values article, main .gallery-grid figure, main .visit-copy, main .location-heading, main .location-card, main .catalog-heading, main .official-item, main .product-card, main .chapter-invitation>div')];
   const parallaxImages = [...document.querySelectorAll('.essence-visual img, .brand-diptych img, .story-grid figure img')];
   const progress = document.createElement('div');
@@ -47,7 +45,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     dust.setAttribute('aria-hidden', 'true');
     cover.append(dust);
     cover.addEventListener('pointermove', event => {
-      if (preference.matches || userPaused || !finePointer.matches) return;
+      if (preference.matches || !finePointer.matches) return;
       const box = cover.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width - .5;
       const y = (event.clientY - box.top) / box.height - .5;
@@ -68,7 +66,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     frame = 0;
     const height = root.scrollHeight - innerHeight;
     progress.style.setProperty('--reading', height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0);
-    if (preference.matches || userPaused) return;
+    if (preference.matches) return;
     for (const img of parallaxImages) {
       const box = img.parentElement.getBoundingClientRect();
       if (box.bottom > 0 && box.top < innerHeight) {
@@ -79,14 +77,9 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   };
   const queueScroll = () => { if (!frame) frame = requestAnimationFrame(updateScroll); };
   const syncMotion = () => {
-    const stopped = preference.matches || userPaused;
+    const stopped = preference.matches;
     document.body.classList.toggle('motion-paused', stopped);
-    if (motionToggle) {
-      motionToggle.setAttribute('aria-pressed', String(stopped));
-      motionToggle.setAttribute('aria-label', stopped ? 'Reanudar animaciones' : 'Pausar animaciones');
-      motionToggle.querySelector('[data-motion-label]').textContent = stopped ? 'Reanudar movimiento' : 'Pausar movimiento';
-      motionToggle.hidden = preference.matches;
-    }
+
     if (observer) observer.disconnect();
     revealTargets.forEach(el => el.classList.remove('motion-reveal', 'is-visible'));
     if (!stopped && 'IntersectionObserver' in window) {
@@ -103,7 +96,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     queueScroll();
   };
   preference.addEventListener('change', syncMotion);
-  motionToggle?.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
   document.addEventListener('visibilitychange', () => document.body.classList.toggle('motion-background', document.hidden));
   window.addEventListener('scroll', queueScroll, { passive: true });
   window.addEventListener('resize', queueScroll, { passive: true });
@@ -115,44 +107,30 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   const reel = document.querySelector('.norela-reel');
   if (!reel) return;
   const scenes = [...reel.querySelectorAll('.reel-scene')];
-  const steps = [...reel.querySelectorAll('.reel-steps button, [data-reel-step]')];
-  const pause = reel.querySelector('.reel-pause');
+  const steps = [...reel.querySelectorAll('.reel-steps button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const bar = document.querySelector('.mobile-visit-bar');
   const cover = document.querySelector('.cover-story');
   const footer = document.querySelector('.footer');
   let active = 0;
-  let timer = 0;
-  let elapsed = 0;
-  let lastTime = 0;
-  let userPaused = false;
+  let timer;
   let visible = false;
   let focused = false;
   let gesture;
   let barFrame;
-  const stopped = () => userPaused || reduced.matches || document.body.classList.contains('motion-paused') || document.hidden || !visible || focused;
-  const tick = now => {
-    elapsed += now - lastTime;
-    lastTime = now;
-    reel.style.setProperty('--reel-progress', Math.min(1, elapsed / 6000));
-    if (elapsed >= 6000) show(active + 1);
-    else timer = requestAnimationFrame(tick);
-  };
+  const stopped = () => reduced.matches || document.body.classList.contains('motion-paused') || document.hidden || !visible || focused;
   const schedule = () => {
-    cancelAnimationFrame(timer);
+    clearTimeout(timer);
     reel.classList.toggle('is-playing', !stopped());
-    if (!stopped()) { lastTime = performance.now(); timer = requestAnimationFrame(tick); }
+    if (!stopped()) timer = setTimeout(() => show(active + 1), 6000);
   };
   const show = index => {
     active = (index + scenes.length) % scenes.length;
-    elapsed = 0;
-    reel.style.setProperty('--reel-progress', 0);
     scenes.forEach((scene, i) => {
       scene.classList.toggle('is-active', i === active);
       scene.setAttribute('aria-hidden', String(i !== active));
     });
     steps.forEach((step, i) => {
-      step.classList.toggle('is-complete', i < active);
       if (i === active) step.setAttribute('aria-current', 'true');
       else step.removeAttribute('aria-current');
     });
@@ -160,13 +138,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     schedule();
   };
   steps.forEach((step, i) => step.addEventListener('click', () => show(i)));
-  pause?.addEventListener('click', () => {
-    userPaused = !userPaused;
-    pause.setAttribute('aria-pressed', String(userPaused));
-    pause.setAttribute('aria-label', userPaused ? 'Reanudar secuencia' : 'Pausar secuencia');
-    if (!userPaused) focused = false;
-    schedule();
-  });
   reel.querySelector('.reel-prev').addEventListener('click', () => show(active - 1));
   reel.querySelector('.reel-next').addEventListener('click', () => show(active + 1));
   reel.addEventListener('keydown', event => {
