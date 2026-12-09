@@ -46,7 +46,7 @@ parts = [f'''<!doctype html>
 <link rel="preload" as="font" href="../assets/fonts/higuen-regular.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css?v=20261204-menu3-final">
 <link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-pdf">
-<script defer src="../assets/js/main.js?v=20261208-mobile"></script>
+<script defer src="../assets/js/main.js?v=20261208-transition"></script>
 <link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203-solo-carta"><script defer src="../assets/js/menu-pdf.js?v=20261204-menu3-final"></script>
 <link rel="stylesheet" href="../assets/css/chapter-immersion.css?v=20261208-mobile"><script defer src="../assets/js/home-motion.js?v=20261208-mobile"></script><script defer src="../assets/js/chapter-immersion.js?v=20261208-mobile"></script>
 </head>

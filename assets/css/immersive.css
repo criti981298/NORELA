@@ -4,10 +4,9 @@
    activa únicamente si la persona NO pidió movimiento reducido. */
 
 /* ---------- Elementos decorativos (ocultos si la capa no está activa) ---------- */
-.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none}
+.imm-dust,.imm-vignette,.imm-glow,.imm-hint,.imm-veil{display:none}
 .imm-on .imm-dust,.imm-on .imm-vignette{display:block}
-.imm-on .imm-hint,.imm-on .imm-veil,.imm-on .imm-reel-line{display:block}
-.imm-on .imm-rail,.imm-on .imm-chapter{display:flex}
+.imm-on .imm-hint,.imm-on .imm-veil{display:block}
 
 .imm-dust{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .imm-vignette{position:fixed;inset:0;z-index:4;pointer-events:none;
@@ -30,11 +29,12 @@
   opacity:clamp(0,calc(1 - var(--dive,0) * 7),1)}
 
 /* ---------- Secuencia: la escena la maneja el scroll ---------- */
-.imm-reel-track{position:relative;height:calc(100svh * 3.4)}
-.imm-on .imm-reel-track .norela-reel{position:sticky;top:0;height:100svh;min-height:0;max-height:none;margin:0}
-.imm-on .reel-scene>img{translate:calc((var(--sp,.5) - .5) * -56px) 0}
+.imm-reel-track{position:relative;z-index:2;margin-top:-100svh;height:calc(100svh * 3.4)}
+.imm-on .imm-reel-track .norela-reel{position:sticky;top:0;height:100svh;min-height:0;max-height:none;margin:0;opacity:var(--reel-enter,0);translate:0 calc((1 - var(--reel-enter,0)) * 18px)}
+.imm-on .reel-scene>img{translate:calc((var(--sp,.5) - .5) * -56px) 0;scale:1.075}
 .imm-on .reel-scene figcaption{translate:0 calc(-45% + (var(--sp,.5) - .5) * -26px)}
-.imm-reel-line{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:4;background:var(--sand);transform-origin:left;transform:scaleX(var(--rp,0));opacity:.8}
+
+.imm-on.imm-reel-entering .imm-reel-track .norela-reel{position:fixed;inset:0;z-index:2}
 
 /* ---------- Profundidad por sección ---------- */
 .imm-on .opening-note{opacity:clamp(.25,calc(.25 + var(--in,1) * .9),1);scale:calc(.94 + var(--in,1) * .06)}
@@ -62,35 +62,16 @@
 .imm-w{display:inline-block;--w:clamp(0,calc(var(--k,1) * (var(--n,6) + 3) - var(--i,0)),1);
   translate:0 calc((1 - var(--w)) * 108%);rotate:calc((1 - var(--w)) * 5deg);transform-origin:0 100%}
 
-/* ---------- Brújula del recorrido (riel + capítulo) ---------- */
-.imm-rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:12;display:flex;flex-direction:column;gap:9px;padding:12px 8px;
-  border-radius:20px;background:rgba(248,245,238,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);
-  opacity:var(--imm-hud,0);pointer-events:none;transition:opacity .5s}
-.imm-rail button{position:relative;display:block;width:10px;height:10px;padding:0;border:1px solid var(--ink);border-radius:6px;background:transparent;cursor:pointer;transition:height .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
-.imm-rail button::after{content:attr(data-label);position:absolute;right:24px;top:50%;translate:6px -50%;white-space:nowrap;padding:5px 10px;border-radius:12px;
-  background:var(--ink);color:var(--paper);font:500 10px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .25s,translate .25s;pointer-events:none}
-.imm-rail button:hover::after,.imm-rail button:focus-visible::after{opacity:1;translate:0 -50%}
-.imm-rail button[aria-current]{height:30px;background:var(--terracotta);border-color:var(--terracotta)}
-.imm-on.imm-hud-on .imm-rail{pointer-events:auto}
-.imm-chapter{position:fixed;left:50%;translate:-50% 0;bottom:28px;z-index:12;display:flex;align-items:center;gap:12px;padding:9px 16px 9px 14px;border-radius:30px;
-  background:rgba(248,245,238,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);
-  font:500 10px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:var(--imm-hud,0);transition:opacity .5s;pointer-events:none}
-.imm-chapter b{font-weight:500;color:var(--terracotta)}
-.imm-chapter i{display:block;width:26px;height:1px;background:var(--gold)}
-.imm-chapter span{display:inline-block;transition:opacity .35s,translate .35s}
-.imm-chapter.is-changing span{opacity:0;translate:0 6px}
-
-@media(max-width:1099px){.imm-rail{display:none!important}}
 @media(max-width:760px){
   .imm-on .cover-journey{min-height:calc(100svh * 2)}
   .imm-reel-track{height:calc(100svh * 3)}
+  .imm-on .reel-scene>img{translate:calc((var(--sp,.5) - .5) * -16px) 0}
   .imm-on .manifesto-strip span{--dir:.4}
   .imm-on .manifesto-strip span:nth-child(2){--dir:-.4}
   .imm-hint{bottom:78px}
-  .imm-chapter{left:14px;translate:none;top:12px;bottom:auto;padding:7px 13px 7px 11px;font-size:9px}
   .imm-on .essence{border-radius:calc((1 - var(--in,1)) * 28px)}
   .imm-on .visit-finale>img{scale:calc(1.24 - var(--in,1) * .2)}
 }
 @media(prefers-reduced-motion:reduce){
-  .imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none!important}
+  .imm-dust,.imm-vignette,.imm-glow,.imm-hint,.imm-veil{display:none!important}
 }

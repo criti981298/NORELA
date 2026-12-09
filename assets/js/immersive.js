@@ -40,7 +40,6 @@
   };
   const veil = mk('div', 'imm-veil', cover);
   const hint = mk('p', 'imm-hint', cover, 'Desliza para entrar');
-  const reelLine = mk('div', 'imm-reel-line', reel);
   const dust = mk('canvas', 'imm-dust');
   mk('div', 'imm-vignette');
   const glow = mk('div', 'imm-glow');
@@ -52,7 +51,6 @@
   const essence = $('.essence');
   const diptych = $('.brand-diptych');
   const finale = $('.visit-finale');
-  const footer = $('.footer');
 
   /* ---------- Titulares palabra por palabra ---------- */
   const heads = [$('h2', opening), $('.essence-copy h2'), $('.brand-diptych h2'), $('.finale-copy h2'), $('.footer-title')]
@@ -80,29 +78,6 @@
     h.style.setProperty('--n', n);
   });
 
-  /* ---------- Brújula del recorrido ---------- */
-  const chapters = [
-    { el: journey, name: 'Entrada' }, { el: track, name: 'Un ratito' }, { el: opening, name: 'Calma' },
-    { el: taste, name: 'Antojos' }, { el: essence, name: 'Esencia' }, { el: diptych, name: 'Celebrar' }, { el: finale, name: 'Ven' },
-  ].filter(c => c.el);
-  const rail = mk('nav', 'imm-rail');
-  rail.removeAttribute('aria-hidden');
-  rail.setAttribute('aria-label', 'Recorrido de la página');
-  chapters.forEach((c, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.label = c.name;
-    b.setAttribute('aria-label', `Ir a ${c.name}`);
-    b.addEventListener('click', () => {
-      const y = c.el === journey ? 0 : c.el.getBoundingClientRect().top + scrollY - (c.el === track ? 0 : 20);
-      scrollTo({ top: y, behavior: 'smooth' });
-    });
-    rail.append(b);
-  });
-  const chapter = mk('div', 'imm-chapter', null, '<b></b><i></i><span></span>');
-  const chNum = $('b', chapter), chName = $('span', chapter);
-  let chIndex = -1;
-
   /* ---------- Medidas en caché ---------- */
   let vh = innerHeight;
   const docTop = el => el.getBoundingClientRect().top + scrollY;
@@ -117,7 +92,7 @@
     { img: $('.brand-diptych>div>img'), box: $('.brand-diptych>div>img')?.parentElement },
     { img: $('.visit-finale>img'), box: finale },
   ].filter(p => p.img && p.box).map(p => ({ ...p, top: 0, h: 0 }));
-  let jTop = 0, jH = 0, cH = 0, tTop = 0, tH = 0;
+  let jTop = 0, jH = 0, cH = 0, tTop = 0, tH = 0, maxScroll = 0;
 
   const measure = () => {
     vh = innerHeight;
@@ -126,7 +101,7 @@
     secs.forEach(s => { s.top = docTop(s.el); s.h = s.el.offsetHeight; });
     heads.forEach(s => { s.top = docTop(s.el); s.h = s.el.offsetHeight; });
     parallax.forEach(p => { p.top = docTop(p.box); p.h = p.box.offsetHeight; });
-    chapters.forEach(c => { c.top = docTop(c.el); c.h = c.el.offsetHeight; });
+    maxScroll = Math.max(0, root.scrollHeight - vh);
 
   };
 
@@ -150,6 +125,11 @@
     // Portada: zoom hacia dentro del cuadro
     const dive = clamp((s - jTop) / Math.max(1, jH - cH));
     write(journey, '--dive', dive.toFixed(4));
+    // El siguiente apartado se funde sobre el cuadro mientras aparece el verde.
+    const entering = ease(clamp((dive - .56) / .38));
+    write(reel, '--reel-enter', entering.toFixed(4));
+    body.classList.toggle('imm-reel-entering', dive > .54 && dive < 1);
+    reel.inert = entering < .05;
     write(root, '--imm-dark', clamp(1 - Math.abs(dive - .5) * 2.4).toFixed(3));
 
     // Secuencia anclada: el scroll elige y empuja la escena
@@ -158,7 +138,6 @@
     const idx = Math.min(scenes - 1, Math.floor(r * scenes));
     const sp = clamp(r * scenes - idx);
     write(reel, '--sp', sp.toFixed(4));
-    write(reel, '--rp', r.toFixed(4));
     if (r > 0 && r < 1 || idx !== reelIdx) setReel(r <= 0 ? 0 : idx);
 
     // Entrada de cada sección (--in 0→1 al subir por la pantalla)
@@ -167,30 +146,17 @@
       write(sec.el, '--in', ease(clamp((vh - top) / (vh * sec.span))).toFixed(4));
     });
     heads.forEach(hd => {
-      const top = hd.top - s;
-      write(hd.el, '--k', clamp((vh * .9 - top) / (vh * .42)).toFixed(4));
+      const start = hd.top - vh * .9;
+      // La última palabra debe entrar antes de agotar el scroll disponible.
+      const distance = Math.max(1, Math.min(vh * .42, maxScroll - 32 - start));
+      write(hd.el, '--k', clamp((s - start) / distance).toFixed(4));
     });
     parallax.forEach(p => {
       const mid = p.top - s + p.h / 2 - vh / 2;
       write(p.img, '--imm-y', clamp(mid * -.1, -60, 60).toFixed(1) + 'px');
     });
 
-    // Brújula
-    const hudOn = dive > .88;
-    write(root, '--imm-hud', hudOn ? 1 : 0);
-    body.classList.toggle('imm-hud-on', hudOn);
-    let ci = 0;
-    chapters.forEach((c, i) => { if (c.top - s <= vh * .5) ci = i; });
-    if (ci !== chIndex) {
-      chIndex = ci;
-      $$('button', rail).forEach((b, i) => i === ci ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-      chapter.classList.add('is-changing');
-      setTimeout(() => {
-        chNum.textContent = `0${ci + 1}`;
-        chName.textContent = chapters[ci].name;
-        chapter.classList.remove('is-changing');
-      }, 180);
-    }
+
   };
 
   const tick = () => {

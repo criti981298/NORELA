@@ -29,17 +29,12 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const cover = document.querySelector('.cover-story');
-  const root = document.documentElement;
   let frame = 0;
   let observer;
   // Inicio tiene un único controlador de entradas en home-motion.js.
   const home = document.body.matches('.home-page, .immersive-page');
   const revealTargets = home ? [] : [...document.querySelectorAll('main .section-heading, main .taste-card, main .essence-visual, main .essence-copy, main .opening-note, main .brand-diptych>*, main .closing, main .story-grid>*, main .values article, main .gallery-grid figure, main .visit-copy, main .location-heading, main .location-card, main .catalog-heading, main .official-item, main .product-card, main .chapter-invitation>div')];
   const parallaxImages = home ? [] : [...document.querySelectorAll('.essence-visual img, .brand-diptych img, .story-grid figure img')];
-  const progress = document.createElement('div');
-  progress.className = 'reading-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  document.body.append(progress);
 
   if (cover) {
     const dust = document.createElement('div');
@@ -66,8 +61,6 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
 
   const updateScroll = () => {
     frame = 0;
-    const height = root.scrollHeight - innerHeight;
-    progress.style.setProperty('--reading', height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0);
     if (preference.matches) return;
     for (const img of parallaxImages) {
       const box = img.parentElement.getBoundingClientRect();

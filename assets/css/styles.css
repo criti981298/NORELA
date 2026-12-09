@@ -161,7 +161,6 @@
 .cover-shade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,45%),#f8d99e20,transparent 65%);mix-blend-mode:screen;animation:ambient-light 12s ease-in-out infinite;pointer-events:none}
 .ambient-dust{position:absolute;inset:-25px;pointer-events:none;z-index:0;opacity:.3;background-image:radial-gradient(circle at 16% 35%,#fff4d8 0 1px,transparent 2px),radial-gradient(circle at 33% 72%,#fff4d8 0 1px,transparent 2px),radial-gradient(circle at 69% 25%,#fff4d8 0 1px,transparent 2px),radial-gradient(circle at 80% 64%,#fff4d8 0 1px,transparent 2px),radial-gradient(circle at 49% 56%,#fff4d8 0 .7px,transparent 2px),radial-gradient(circle at 24% 87%,#fff4d8 0 .7px,transparent 2px);animation:dust-drift 16s ease-in-out infinite}
 .cover-center{z-index:1}
-.reading-progress{position:fixed;inset:0 0 auto;height:2px;z-index:50;background:var(--gold);transform:scaleX(var(--reading,0));transform-origin:left;pointer-events:none}
 .motion-control{position:fixed;right:22px;bottom:22px;width:42px;height:42px;display:grid;place-items:center;z-index:30;border:1px solid #d9cdb773;border-radius:50%;background:#30261ee6;color:var(--paper);cursor:pointer;box-shadow:0 3px 18px #0002;transition:background .3s,transform .3s}
 .motion-control:hover{background:var(--terracotta);transform:scale(1.07)}
 .motion-control[hidden]{display:none}
