@@ -14,6 +14,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
   const mobile = matchMedia('(max-width: 760px)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
 
   const journey = $('.cover-journey');
@@ -104,6 +105,7 @@
 
   /* ---------- Pintado ---------- */
   let cur = scrollY, raf = 0, reelIdx = 0, sceneFromScroll = false;
+  let lastFrame = 0, sceneX = 0, sceneY = 0, targetX = 0, targetY = 0;
   const setReel = idx => {
     if (idx === reelIdx) return;
     const next = $('.reel-next', reel), prev = $('.reel-prev', reel);
@@ -132,6 +134,10 @@
     // Portada: zoom hacia dentro del cuadro
     const dive = clamp((s - jTop) / Math.max(1, jH - cH));
     write(journey, '--dive', dive.toFixed(4));
+    if (!mobile.matches) {
+      write(cover, '--desktop-x', `${sceneX.toFixed(2)}px`);
+      write(cover, '--desktop-y', `${sceneY.toFixed(2)}px`);
+    }
     // El siguiente apartado se funde sobre el cuadro mientras aparece el verde.
     const entering = ease(clamp((dive - .56) / .38));
     write(reel, '--reel-enter', entering.toFixed(4));
@@ -170,15 +176,40 @@
 
   };
 
-  const tick = () => {
-    cur += (scrollY - cur) * (mobile.matches ? .48 : .32);
+  const tick = now => {
+    const dt = lastFrame ? Math.min(50, now - lastFrame) : 1000 / 60;
+    lastFrame = now;
+    // La rueda del ratón llega en pasos: se interpola por tiempo, también a 120/144 Hz.
+    const desktopIntro = !mobile.matches && Math.min(cur, scrollY) < jTop + jH;
+    const blend = desktopIntro ? 1 - Math.exp(-dt / 80) : mobile.matches ? .48 : .32;
+    cur += (scrollY - cur) * blend;
     if (Math.abs(scrollY - cur) < .3) cur = scrollY;
+    if (!mobile.matches) {
+      const pointerBlend = 1 - Math.exp(-dt / 120);
+      sceneX += (targetX - sceneX) * pointerBlend;
+      sceneY += (targetY - sceneY) * pointerBlend;
+      if (Math.abs(targetX - sceneX) < .02) sceneX = targetX;
+      if (Math.abs(targetY - sceneY) < .02) sceneY = targetY;
+    }
     render();
-    raf = (cur !== scrollY) ? requestAnimationFrame(tick) : 0;
+    const pointerMoving = !mobile.matches && (sceneX !== targetX || sceneY !== targetY);
+    raf = (cur !== scrollY || pointerMoving) ? requestAnimationFrame(tick) : 0;
+    if (!raf) lastFrame = 0;
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { measure(); wake(); }, { passive: true });
+  cover.addEventListener('pointermove', event => {
+    if (mobile.matches || !finePointer.matches || reduced.matches) return;
+    targetX = (event.clientX / innerWidth - .5) * -10;
+    targetY = (event.clientY / innerHeight - .5) * -8;
+    wake();
+  }, { passive: true });
+  cover.addEventListener('pointerleave', () => {
+    if (mobile.matches) return;
+    targetX = targetY = 0;
+    wake();
+  });
 
   /* ---------- Arranque y reglas de seguridad ---------- */
   const start = () => { measure(); cur = scrollY; render(); };

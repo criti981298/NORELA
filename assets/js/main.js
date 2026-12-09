@@ -28,6 +28,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
 (() => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const desktopCover = window.matchMedia('(min-width: 761px)');
   const cover = document.querySelector('.cover-story');
   let frame = 0;
   let observer;
@@ -43,6 +44,8 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     cover.append(dust);
     cover.addEventListener('pointermove', event => {
       if (preference.matches || !finePointer.matches) return;
+      // En escritorio, immersive.js coordina el cursor con el zoom en un solo fotograma.
+      if (home && desktopCover.matches) return;
       const box = cover.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width - .5;
       const y = (event.clientY - box.top) / box.height - .5;
