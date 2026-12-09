@@ -9,8 +9,8 @@
 .celebration-copy>p:not(.eyebrow){color:var(--muted);font-size:17px;max-width:360px}
 @media(min-width:761px) and (max-width:1050px){.celebration-photo-main>img{height:550px}}
 @media(max-width:760px){
- .home-page .celebration-story{width:100%;max-width:none;height:210svh;margin:0;padding:0;background:#30221e;color:var(--paper)}
- .celebration-story .celebrate-stage{position:sticky;top:0;display:block;height:100svh;min-height:0;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#3e3029,#241e1b 80%)}
+ .home-page .celebration-story{width:100%;max-width:none;height:auto;margin:0;padding:0;background:#30221e;color:var(--paper)}
+ .celebration-story .celebrate-stage{position:relative;display:block;height:100svh;min-height:0;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#3e3029,#241e1b 80%)}
  .celebration-story .celebrate-stage::after{content:"";position:absolute;inset:74% 0 0;z-index:2;background:linear-gradient(transparent,#241e1bd9 72%);pointer-events:none}
  .celebration-story .celebration-copy{display:contents}
  .home-page .celebration-story .eyebrow{position:absolute;top:34px;left:24px;right:24px;margin:0;z-index:3;font-size:10px;letter-spacing:.2em;color:#e3ceb0;text-align:center}

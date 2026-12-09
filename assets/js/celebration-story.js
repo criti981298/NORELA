@@ -1,6 +1,6 @@
 'use strict';
 
-// Un álbum de dos fotografías, con movimiento continuo y sin ocultar el texto.
+// El álbum acompaña la entrada y salida de la sección, sin retener el scroll.
 (() => {
   const section = document.querySelector('.celebration-story');
   if (!section) return;
@@ -13,7 +13,7 @@
   const paint = () => {
     frame = 0;
     if (!mobile.matches || document.hidden) return;
-    const p = reduced.matches ? .5 : Math.max(0, Math.min(1, (scrollY - top) / distance));
+    const p = reduced.matches ? .5 : Math.max(0, Math.min(1, (scrollY + innerHeight * .8 - top) / distance));
     const value = p.toFixed(4);
     if (section.style.getPropertyValue('--celebrate') !== value) section.style.setProperty('--celebrate', value);
   };
@@ -21,7 +21,7 @@
   const measure = () => {
     measureFrame = 0;
     top = scrollY + section.getBoundingClientRect().top;
-    distance = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    distance = Math.max(1, stage.offsetHeight + innerHeight * .6);
     if (mobile.matches) {
       // Incluye el margen que necesitan los marcos al girar, no solo la foto sin transformar.
       const albumTop = title.offsetTop + title.offsetHeight + 36;
