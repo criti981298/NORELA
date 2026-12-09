@@ -4,11 +4,11 @@
 (() => {
   if (!document.body.classList.contains('immersive-page') || !('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const panels = [...document.querySelectorAll('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation, .m2-hero, .m3-hero, .m2-product, .m3-product')];
+  const panels = [...document.querySelectorAll('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation, .m2-hero, .m3-hero, .m2-product, .m3-product, [data-immersive-panel]')];
   const visible = new Set();
-  const photos = [...document.querySelectorAll('.chapter-frames, .chapter-invitation > img, .story-grid figure img, .gallery-open-photo img, .visit-photo-main > img, .location-facade img')].map(photo => {
+  const photos = [...document.querySelectorAll('.chapter-frames, .chapter-invitation > img, .story-grid figure img, .gallery-open-photo img, .visit-photo-main > img, .location-facade img, [data-immersive-photo]')].map(photo => {
     photo.classList.add('chapter-camera');
-    return { photo, panel: photo.closest('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation'), top: 0, height: 1 };
+    return { photo, panel: photo.closest('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation, [data-immersive-panel]'), top: 0, height: 1 };
   });
   let frame = 0, measureFrame = 0;
   const paint = () => {

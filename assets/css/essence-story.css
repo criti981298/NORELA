@@ -1,0 +1,88 @@
+/* Propósito, horizonte y valores contados con el lenguaje de la casa. */
+.essence-page .essence-purpose{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;padding-block:120px}
+.essence-page .essence-purpose .eyebrow,.essence-page .essence-principles .eyebrow{font-size:11px;line-height:1.6;letter-spacing:.18em;color:var(--terracotta);margin-bottom:28px}
+.essence-page .purpose-copy{max-width:520px;min-width:0}
+.essence-page .purpose-copy h2{font-size:clamp(52px,5.7vw,82px);line-height:1.04;margin-bottom:30px}
+.essence-page .purpose-copy>p{font-size:18px;line-height:1.85;color:#6d6257;margin-bottom:20px}
+.essence-page .purpose-copy>.purpose-lead{font-size:26px;line-height:1.45;color:var(--ink);margin-bottom:26px}
+.essence-page .purpose-signature{display:block;padding-top:25px;margin-top:28px;border-top:1px solid var(--line);font:22px/1.8 'Beth Ellen',cursive;color:var(--terracotta)}
+.essence-page .purpose-photo{position:relative;overflow:hidden;height:660px;background:var(--ink)}
+.essence-page .purpose-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.essence-page .purpose-photo>figcaption{position:absolute;inset:auto 0 0;padding:80px 28px 28px;background:linear-gradient(transparent,#21180dcc);color:var(--paper);font-size:10px;line-height:1.6;letter-spacing:.15em;pointer-events:none}
+.essence-page .essence-horizon{position:relative;isolation:isolate;overflow:hidden;min-height:780px;padding-block:120px;background:var(--olive);color:var(--paper);display:grid;align-items:center}
+.essence-page .horizon-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-position:center 58%;object-fit:cover}
+.essence-page .essence-horizon::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1c2519ed,#1c251977 75%),linear-gradient(0deg,#1b2018b3,transparent)}
+.essence-page .horizon-copy{position:relative}
+.essence-page .horizon-copy .eyebrow{font-size:11px;line-height:1.6;letter-spacing:.18em;color:#dfcfb5;margin-bottom:30px}
+.essence-page .horizon-copy h2{font-size:clamp(54px,6.2vw,88px);line-height:1.05;max-width:1000px;margin-bottom:30px}
+.essence-page .horizon-copy h2 i{color:#e5d2b1}
+.essence-page .horizon-copy>p{max-width:500px;font-size:18px;line-height:1.85;color:#f0e9dc;margin-bottom:20px}
+.essence-page .horizon-copy>.horizon-lead{font-size:26px;line-height:1.5;color:var(--paper);max-width:570px;margin-bottom:30px}
+.essence-page .essence-principles{padding-block:120px 100px}
+.essence-page .principles-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:0 10%;align-items:end}
+.essence-page .principles-intro>.eyebrow{grid-column:1/-1}
+.essence-page .principles-intro h2{font-size:clamp(52px,5.5vw,78px);line-height:1.04;margin:0}
+.essence-page .principles-intro>p:last-child{max-width:420px;margin:0;font-size:18px;line-height:1.85;color:#6d6257}
+.essence-page .essence-values{list-style:none;margin:65px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:48px 9%}
+.essence-page .essence-values>li{border-top:1px solid var(--line);padding-top:32px;min-width:0}
+.essence-page .essence-values article{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px}
+.essence-page .value-number{font:italic 40px/1 var(--serif);color:var(--terracotta)}
+.essence-page .essence-values h3{font-size:36px;line-height:1.12;margin-bottom:18px;letter-spacing:-.02em}
+.essence-page .essence-values p{font-size:17px;line-height:1.9;color:#6d6257;margin:0;max-width:420px}
+.essence-page .principles-afterword{border-top:1px solid var(--line);padding-top:40px;margin:58px 0 0;text-align:center;font-size:clamp(25px,2.7vw,38px);line-height:1.5;color:var(--ink)}
+.essence-page .principles-afterword i{color:var(--terracotta)}
+.essence-page .essence-invitation-note{font-size:18px;line-height:1.7;max-width:390px;margin:0 auto 30px;color:#f1e7d8}
+@media(max-width:1050px) and (min-width:761px){
+ .essence-page .essence-purpose{gap:7%;padding-block:90px}
+ .essence-page .purpose-photo{height:680px}
+ .essence-page .purpose-copy h2{font-size:58px}
+ .essence-page .purpose-copy>.purpose-lead{font-size:23px}
+ .essence-page .essence-values{gap:40px 6%}
+ .essence-page .essence-values article{grid-template-columns:36px minmax(0,1fr);gap:14px}
+ .essence-page .essence-values h3{font-size:31px}
+}
+@media(max-width:760px){
+ .essence-page .essence-purpose{display:flex;flex-direction:column;align-items:stretch;gap:42px;padding-block:68px;width:calc(100% - 48px)}
+ .essence-page .purpose-copy{max-width:none}
+ .essence-page .essence-purpose .eyebrow,.essence-page .essence-principles .eyebrow{font-size:10px;margin-bottom:24px}
+ .essence-page .purpose-copy h2{font-size:clamp(44px,12.8vw,66px);margin-bottom:26px}
+ .essence-page .purpose-copy>p{font-size:17px;line-height:1.8;margin-bottom:20px}
+ .essence-page .purpose-copy>.purpose-lead{font-size:24px;line-height:1.45;margin-bottom:24px}
+ .essence-page .purpose-signature{font-size:19px;padding-top:22px;margin-top:28px}
+ .essence-page .purpose-photo{height:72svh;min-height:400px;max-height:610px}
+ .essence-page .purpose-photo>figcaption{padding:65px 20px 22px;font-size:9px;letter-spacing:.12em}
+ .essence-page .essence-horizon{min-height:92svh;padding-block:220px 100px}
+ .essence-page .horizon-copy{width:calc(100% - 48px)}
+ .essence-page .essence-horizon::before{background:linear-gradient(180deg,#1c25194d, #1c2519b3 28%,#1c2519ed 60%,#1c2519f2)}
+ .essence-page .horizon-copy .eyebrow{font-size:10px;margin-bottom:24px;max-width:300px}
+ .essence-page .horizon-copy h2{font-size:clamp(43px,12vw,64px);line-height:1.06;margin-bottom:26px}
+ .essence-page .horizon-copy>p{font-size:17px;line-height:1.8;max-width:440px}
+ .essence-page .horizon-copy>.horizon-lead{font-size:23px;line-height:1.5;margin-bottom:26px}
+ .essence-page .horizon-copy>.horizon-lead br{display:none}
+ .essence-page .horizon-photo{object-position:62% center}
+ .essence-page .essence-principles{width:calc(100% - 48px);padding-block:72px 65px}
+ .essence-page .principles-intro{display:block}
+ .essence-page .principles-intro h2{font-size:clamp(43px,12vw,64px);margin-bottom:26px}
+ .essence-page .principles-intro>p:last-child{font-size:17px;line-height:1.8;max-width:440px}
+ .essence-page .essence-values{display:block;margin-top:42px}
+ .essence-page .essence-values>li{padding-top:28px;margin-top:30px}
+ .essence-page .essence-values article{grid-template-columns:34px minmax(0,1fr);gap:16px}
+ .essence-page .value-number{font-size:32px}
+ .essence-page .essence-values h3{font-size:clamp(29px,8.5vw,36px);line-height:1.12;margin-bottom:16px}
+ .essence-page .essence-values p{font-size:16px;line-height:1.85;max-width:none}
+ .essence-page .principles-afterword{font-size:26px;line-height:1.5;text-wrap:balance;padding-top:30px;margin-top:38px}
+ .essence-page .essence-invitation-note{font-size:17px;line-height:1.65;margin-bottom:28px}
+}
+@media(max-width:360px){
+ .essence-page .essence-purpose,.essence-page .horizon-copy,.essence-page .essence-principles{width:calc(100% - 40px)}
+ .essence-page .purpose-copy h2{font-size:43px}
+ .essence-page .purpose-copy>.purpose-lead{font-size:22px}
+ .essence-page .purpose-signature{font-size:18px}
+ .essence-page .essence-values article{gap:12px;grid-template-columns:30px minmax(0,1fr)}
+ .essence-page .essence-values h3{font-size:29px}
+ .essence-page .essence-horizon{padding-top:170px}
+}
+@media print{
+ .essence-page .essence-purpose,.essence-page .essence-principles{padding-block:40px}
+ .essence-page .essence-values article{break-inside:avoid}
+}
