@@ -103,16 +103,26 @@
   };
 
   /* ---------- Pintado ---------- */
-  let cur = scrollY, raf = 0, reelIdx = 0;
+  let cur = scrollY, raf = 0, reelIdx = 0, sceneFromScroll = false;
   const setReel = idx => {
     if (idx === reelIdx) return;
     const next = $('.reel-next', reel), prev = $('.reel-prev', reel);
     const counter = $('.reel-counter', reel);
     let guard = 4;
     const read = () => parseInt((counter?.textContent || '01').trim(), 10) - 1;
-    while (read() !== idx && guard--) (read() < idx ? next : prev)?.click();
-    reelIdx = idx;
+    sceneFromScroll = true;
+    try {
+      while (read() !== idx && guard--) (read() < idx ? next : prev)?.click();
+      reelIdx = idx;
+    } finally { sceneFromScroll = false; }
   };
+
+  // Flechas y teclado recorren la misma secuencia que el desplazamiento.
+  reel.addEventListener('norela:scene', event => {
+    if (sceneFromScroll) return;
+    const index = event.detail.index;
+    scrollTo({ top: tTop + Math.max(1, tH - vh) * ((index + .5) / 3), behavior: 'smooth' });
+  });
 
   const write = (el, property, value) => {
     if (el.style.getPropertyValue(property) !== String(value)) el.style.setProperty(property, value);
@@ -132,8 +142,12 @@
     // Secuencia anclada: el scroll elige y empuja la escena
     const r = clamp((s - tTop) / Math.max(1, tH - vh));
     const scenes = 3;
-    const idx = Math.min(scenes - 1, Math.floor(r * scenes));
-    const sp = clamp(r * scenes - idx);
+    const q = r * scenes;
+    // Pausas de lectura enlazadas por un travelling horizontal continuo.
+    const film = ease(clamp((q - .76) / .42)) + ease(clamp((q - 1.76) / .42));
+    const idx = Math.round(film);
+    const sp = clamp(q - idx);
+    write(reel, '--film', film.toFixed(5));
     write(reel, '--sp', sp.toFixed(4));
     if (r > 0 && r < 1 || idx !== reelIdx) setReel(r <= 0 ? 0 : idx);
 

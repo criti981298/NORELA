@@ -131,6 +131,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
     });
     reel.querySelector('.reel-counter').textContent = `0${active + 1} / 0${scenes.length}`;
     schedule();
+    reel.dispatchEvent(new CustomEvent('norela:scene', { detail: { index: active } }));
   };
   steps.forEach((step, i) => step.addEventListener('click', () => show(i)));
   reel.querySelector('.reel-prev').addEventListener('click', () => show(active - 1));
