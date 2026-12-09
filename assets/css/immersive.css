@@ -1,0 +1,105 @@
+/* NORELA · Capa inmersiva del inicio.
+   Solo añade profundidad y movimiento ligado al scroll. Colores, tipografías y
+   composición siguen siendo los de styles.css. Todo vive bajo .imm-on, que el JS
+   activa únicamente si la persona NO pidió movimiento reducido. */
+
+/* ---------- Elementos decorativos (ocultos si la capa no está activa) ---------- */
+.imm-stage,.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none}
+.imm-on .imm-stage,.imm-on .imm-dust,.imm-on .imm-vignette{display:block}
+.imm-on .imm-hint,.imm-on .imm-veil,.imm-on .imm-reel-line{display:block}
+.imm-on .imm-rail,.imm-on .imm-chapter{display:flex}
+
+.imm-dust{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.imm-vignette{position:fixed;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(44,26,14,.2) 100%);
+  opacity:calc(.35 + var(--imm-dark,0) * .65)}
+.imm-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;z-index:4;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,150,.34),rgba(255,214,150,0) 66%);mix-blend-mode:soft-light;opacity:0;transition:opacity .6s;will-change:transform}
+@media(hover:hover) and (min-width:1000px){.imm-on .imm-glow{display:block}.imm-glow.is-on{opacity:1}}
+
+/* ---------- Objetos que viajan de una sección a otra ---------- */
+.imm-stage{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.imm-obj{position:absolute;left:0;top:0;width:var(--w,14vw);opacity:0;will-change:transform,opacity}
+.imm-obj img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 26px 28px rgba(40,24,14,.3));animation:imm-bob var(--bob,7s) ease-in-out infinite alternate}
+.imm-obj:nth-child(2n) img{animation-delay:-2.4s}
+.imm-obj:nth-child(3n) img{animation-delay:-4.1s}
+@keyframes imm-bob{from{transform:translateY(-7px) rotate(-1.2deg)}to{transform:translateY(8px) rotate(1.4deg)}}
+
+/* ---------- Portada: bajamos hacia dentro del cuadro ---------- */
+.imm-on .cover-journey{position:relative;min-height:calc(100svh * 2.3)}
+.imm-on .cover-journey .cover-story{position:sticky;top:0}
+.imm-on .cover-scene{transform-origin:50% 46%;scale:calc(1 + var(--dive,0) * 1.15)}
+.imm-on .cover-sign{transform-origin:50% 55%;scale:calc(1 + var(--dive,0) * 3.4);opacity:clamp(0,calc(1 - var(--dive,0) * 1.9),1)}
+.imm-on .cover-shade{opacity:calc(1 + var(--dive,0) * .4)}
+.imm-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--olive);
+  opacity:clamp(0,calc((var(--dive,0) - .68) * 3.4),1)}
+.imm-hint{position:absolute;left:0;right:0;bottom:84px;z-index:2;text-align:center;pointer-events:none;
+  font:500 10px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#f8f5eeb8;
+  opacity:clamp(0,calc(1 - var(--dive,0) * 7),1)}
+
+/* ---------- Secuencia: la escena la maneja el scroll ---------- */
+.imm-reel-track{position:relative;height:calc(100svh * 3.4)}
+.imm-on .imm-reel-track .norela-reel{position:sticky;top:0;height:100svh;min-height:0;max-height:none;margin:0}
+.imm-on .reel-scene>img{translate:calc((var(--sp,.5) - .5) * -56px) 0}
+.imm-on .reel-scene figcaption{translate:0 calc(-45% + (var(--sp,.5) - .5) * -26px)}
+.imm-reel-line{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:4;background:var(--sand);transform-origin:left;transform:scaleX(var(--rp,0));opacity:.8}
+
+/* ---------- Profundidad por sección ---------- */
+.imm-on .opening-note{opacity:clamp(.25,calc(.25 + var(--in,1) * .9),1);scale:calc(.94 + var(--in,1) * .06)}
+.imm-on .essence{transform-origin:50% 0;scale:calc(.93 + var(--in,1) * .07);border-radius:calc((1 - var(--in,1)) * 46px);overflow:hidden}
+.imm-on .brand-diptych>figure{clip-path:inset(calc((1 - var(--in,1)) * 16%) calc((1 - var(--in,1)) * 10%) round calc((1 - var(--in,1)) * 28px))}
+.imm-on .essence-visual{clip-path:inset(calc((1 - var(--in,1)) * 18%) 0 calc((1 - var(--in,1)) * 18%) 0)}
+.imm-on .essence-visual img,.imm-on .brand-diptych>figure>img,.imm-on .story-grid figure img{translate:0 var(--imm-y,0px);scale:1.16;transition:none}
+.imm-on .brand-diptych>div>img{scale:1;translate:none}
+.imm-on .visit-finale>img{scale:calc(1.34 - var(--in,1) * .3);translate:0 var(--imm-y,0px)}
+.imm-on .visit-finale .finale-copy{scale:calc(.9 + var(--in,1) * .1)}
+.imm-on .essence-copy>p,.imm-on .brand-diptych>div>p{opacity:clamp(0,calc(var(--in,1) * 2.2 - .9),1)}
+
+.imm-on .manifesto-strip{overflow:hidden}
+.imm-on .manifesto-strip span{translate:calc((.5 - var(--in,1)) * var(--dir,1) * 140px) 0}
+.imm-on .manifesto-strip span:nth-child(2){--dir:-1}
+.imm-on .manifesto-strip span{opacity:clamp(.1,calc(var(--in,1) * 1.6),1)}
+
+@media(min-width:761px){
+  .imm-on .taste-card{translate:0 calc((1 - var(--in,1)) * (70px + var(--n,0) * 46px));opacity:clamp(0,calc(var(--in,1) * 1.7 - .2),1)}
+  .imm-on .taste-card .image-frame{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+}
+
+/* ---------- Titulares que suben palabra por palabra, al ritmo del scroll ---------- */
+.imm-wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .12em .18em;margin:-.08em -.12em -.18em}
+.imm-w{display:inline-block;--w:clamp(0,calc(var(--k,1) * (var(--n,6) + 3) - var(--i,0)),1);
+  translate:0 calc((1 - var(--w)) * 108%);rotate:calc((1 - var(--w)) * 5deg);transform-origin:0 100%}
+
+/* ---------- Brújula del recorrido (riel + capítulo) ---------- */
+.imm-rail{position:fixed;right:20px;top:50%;translate:0 -50%;z-index:12;display:flex;flex-direction:column;gap:9px;padding:12px 8px;
+  border-radius:20px;background:rgba(248,245,238,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);
+  opacity:var(--imm-hud,0);pointer-events:none;transition:opacity .5s}
+.imm-rail button{position:relative;display:block;width:10px;height:10px;padding:0;border:1px solid var(--ink);border-radius:6px;background:transparent;cursor:pointer;transition:height .4s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
+.imm-rail button::after{content:attr(data-label);position:absolute;right:24px;top:50%;translate:6px -50%;white-space:nowrap;padding:5px 10px;border-radius:12px;
+  background:var(--ink);color:var(--paper);font:500 10px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .25s,translate .25s;pointer-events:none}
+.imm-rail button:hover::after,.imm-rail button:focus-visible::after{opacity:1;translate:0 -50%}
+.imm-rail button[aria-current]{height:30px;background:var(--terracotta);border-color:var(--terracotta)}
+.imm-on.imm-hud-on .imm-rail{pointer-events:auto}
+.imm-chapter{position:fixed;left:50%;translate:-50% 0;bottom:28px;z-index:12;display:flex;align-items:center;gap:12px;padding:9px 16px 9px 14px;border-radius:30px;
+  background:rgba(248,245,238,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);
+  font:500 10px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:var(--imm-hud,0);transition:opacity .5s;pointer-events:none}
+.imm-chapter b{font-weight:500;color:var(--terracotta)}
+.imm-chapter i{display:block;width:26px;height:1px;background:var(--gold)}
+.imm-chapter span{display:inline-block;transition:opacity .35s,translate .35s}
+.imm-chapter.is-changing span{opacity:0;translate:0 6px}
+
+@media(max-width:1099px){.imm-rail{display:none!important}}
+@media(max-width:760px){
+  .imm-on .cover-journey{min-height:calc(100svh * 2)}
+  .imm-reel-track{height:calc(100svh * 3)}
+  .imm-obj{width:var(--wm,22vw)}
+  .imm-on .manifesto-strip span{--dir:.4}
+  .imm-on .manifesto-strip span:nth-child(2){--dir:-.4}
+  .imm-hint{bottom:78px}
+  .imm-chapter{left:14px;translate:none;top:12px;bottom:auto;padding:7px 13px 7px 11px;font-size:9px}
+  .imm-on .essence{border-radius:calc((1 - var(--in,1)) * 28px)}
+  .imm-on .visit-finale>img{scale:calc(1.24 - var(--in,1) * .2)}
+}
+@media(prefers-reduced-motion:reduce){
+  .imm-stage,.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none!important}
+}

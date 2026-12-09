@@ -120,7 +120,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
   let focused = false;
   let gesture;
   let barFrame;
-  const stopped = () => reduced.matches || document.body.classList.contains('motion-paused') || document.hidden || !visible || focused;
+  const stopped = () => reduced.matches || document.body.classList.contains('motion-paused') || document.body.classList.contains('imm-scrub') || document.hidden || !visible || focused;
   const schedule = () => {
     clearTimeout(timer);
     reel.classList.toggle('is-playing', !stopped());
