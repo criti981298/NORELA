@@ -14,7 +14,7 @@
     '.product-card', '.chapter-invitation > div > *',
     '.m2-category-heading', '.m3-category-heading', '.m2-product', '.m3-product',
     '.m2-quote > *', '.m3-quote > *', '.m2-colophon > *', '.m3-colophon > *',
-  ].join(','))];
+  ].join(','))].filter(shot => !shot.closest('.taste-story'));
   const seen = new WeakSet();
   const animations = new Map();
   let observer;
