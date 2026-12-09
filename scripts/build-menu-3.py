@@ -41,4 +41,5 @@ def picture(match):
 
 source = re.sub(r'<img\b[^>]*src="\.\./assets/img/menu-3/[^"]+"[^>]*>', picture, source)
 (ROOT / 'pages/menu-3.html').write_text(source, encoding='utf-8')
-print('Menú 3 generado: 57 productos con las mismas fotos de Menú 2, en PNG transparente.')
+presentation_count = source.count('<article class="m3-product')
+print(f'Menú 3 generado: {presentation_count} presentaciones, incluidos los especiales, con los recortes de Menú 2.')

@@ -2,12 +2,45 @@
 import json
 import re
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / 'data/menu.json').read_text(encoding='utf-8'))
 original = (ROOT / 'pages/menu.html').read_text(encoding='utf-8')
+
+
+class SpecialNames(HTMLParser):
+    """La selección de especiales es la misma que ya aparece en la primera carta."""
+    def __init__(self):
+        super().__init__()
+        self.names = []
+        self.heading = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'h3':
+            self.heading = []
+
+    def handle_data(self, text):
+        if self.heading is not None:
+            self.heading.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'h3' and self.heading is not None:
+            self.names.append(''.join(self.heading).strip())
+            self.heading = None
+
+
+special_section = re.search(r'<section\b[^>]*\bid="favoritos"[^>]*>(.*?)</section>', original, re.S)
+if not special_section:
+    raise ValueError('No se encontró la selección de especiales en Menú 1.')
+special_names = SpecialNames()
+special_names.feed(special_section[1])
+products_by_name = {product['nombre']: product for category in data['categorias'] for product in category['productos']}
+specials = [products_by_name[name] for name in special_names.names]
+if not specials or any(not product.get('imagen') for product in specials):
+    raise ValueError('Los especiales deben tener una fotografía en data/menu.json.')
 
 
 def url(path):
@@ -46,6 +79,7 @@ parts = [f'''<!doctype html>
 <link rel="preload" as="font" href="../assets/fonts/higuen-regular.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css?v=20261204-menu3-final">
 <link rel="stylesheet" href="../assets/css/menu-2.css?v=20261203-pdf">
+<link rel="stylesheet" href="../assets/css/menu-specials.css?v=20261209">
 <script defer src="../assets/js/main.js?v=20261208-film"></script>
 <link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203-solo-carta"><script defer src="../assets/js/menu-pdf.js?v=20261204-menu3-final"></script>
 <link rel="stylesheet" href="../assets/css/chapter-immersion.css?v=20261208-mobile"><script defer src="../assets/js/home-motion.js?v=20261208-mobile"></script><script defer src="../assets/js/chapter-immersion.js?v=20261208-mobile"></script>
@@ -61,6 +95,7 @@ parts = [f'''<!doctype html>
 <h1>Antojos que<i>enamoran.</i></h1>
 <p>Un poquito de todo.<br>Un momento solo para ti.</p>
 <h2 class="m2-mobile-title">Menú</h2>
+<a class="m2-specials-link" href="#favoritos">Descubrir especiales <span aria-hidden="true">↓</span></a>
 </div>
 <div class="m2-hero-photo m2-hero-photo--right" aria-hidden="true">{photo('assets/img/menu/matcha.jpg', 'style="--delay:-5s;--duration:11s"', True)}</div>
 <span class="m2-handwritten">aquí se disfruta<br>sin prisa.</span>
@@ -68,6 +103,23 @@ parts = [f'''<!doctype html>
 </header>
 <div class="m2-catalog">
 ''']
+parts.append(f'''<section class="m2-category m2-specials" id="favoritos" aria-labelledby="m2-title-favoritos">
+<header class="m2-category-heading m2-special-heading"><div>
+<p class="m2-label">Hechos en Norela · {len(specials)} especiales</p>
+<h2 id="m2-title-favoritos">Nuestros <i>especiales.</i></h2></div>
+<p class="m2-special-intro">Una selección de los sabores que hacen especial a Norela.</p></header>
+<div class="m2-products">''')
+for index, product in enumerate(specials):
+    name = escape(product['nombre'])
+    price = f'${product["precio"]:.2f} <small>MXN</small>' if product['precio'] is not None else 'Consulta en tienda'
+    parts.append(f'''<article class="m2-product m2-special-product" aria-labelledby="m2-special-{index}">
+<figure class="m2-photo" aria-label="Fotografía de {name}">
+{photo(product['imagen'], f'style="--delay:-{index * 1.3:.1f}s;--duration:{10 + index % 3}s"')}</figure>
+<div class="m2-copy"><p class="m2-product-number">Especial de la casa / {index + 1:02}</p>
+<h3 id="m2-special-{index}">{name}</h3><p>{escape(product['descripcion'])}</p>
+<div class="m2-price">{price}</div></div>
+</article>''')
+parts.append('</div></section>')
 for number, category in enumerate(data['categorias'], 1):
     cid = category['id']
     parts.append(f'''<section class="m2-category" id="{cid}" aria-labelledby="m2-title-{cid}">
@@ -105,4 +157,4 @@ parts.append(f'''</div>
 {footer}
 </body></html>''')
 (ROOT / 'pages/menu-2.html').write_text('\n'.join(parts), encoding='utf-8')
-print(f'Menú 2: {len(data["categorias"])} categorías y {sum(len(c["productos"]) for c in data["categorias"])} productos generados.')
+print(f'Menú 2: {len(specials)} especiales y {sum(len(c["productos"]) for c in data["categorias"])} productos de la carta en {len(data["categorias"])} categorías.')

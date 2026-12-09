@@ -37,6 +37,8 @@ Para actualizar sus productos y precios desde `data/menu.json`, ejecuta `python 
 
 El mapa entre originales y PNG está en `docs/menu-3-imagenes.json`. Para regenerar la página, ejecuta `python scripts/build-menu-3.py` después de actualizar Menú 2. El procesamiento de fotos es opcional para desarrollo: `scripts/prepare-menu-3-images.py` requiere `rembg[cpu]` y Pillow, y no se ejecuta en el navegador ni al publicar la web. Los originales permanecen intactos.
 
+Los menús 2 y 3 abren con los mismos cinco especiales de la primera carta. La selección se lee del apartado `#favoritos` de `pages/menu.html`; los nombres, descripciones, precios y fotografías salen de `data/menu.json`. Para actualizarlos, ejecuta primero `python scripts/build-menu-2.py` y después `python scripts/build-menu-3.py`. Los especiales se incluyen también en la descarga en PDF.
+
 ## Descarga de las cartas en PDF
 
 Los tres menús generan su PDF al pulsar **Descargar carta en PDF**, con el ancho de pantalla actual, las fotografías y las fuentes de la página. El nombre identifica el menú y la distribución: `Norela-Menu-1-PC.pdf`, `Norela-Menu-2-Celular.pdf` o `Norela-Menu-2-Tablet.pdf`. La captura incluye únicamente las categorías de la carta (productos, imágenes, descripciones y precios), sin portada, navegación, frases decorativas, botones de descarga ni pie de página. Conserva el estado abierto o cerrado de las descripciones.
