@@ -14,7 +14,7 @@ source = source.replace('menu-2.css?v=20261203-pdf', 'menu-3.css?v=20261204-menu
 source = source.replace('href="menu-2.html" aria-current="page"', 'href="menu-2.html"')
 source = re.sub(r'<a href="menu-3.html"[^>]*>Menú 3</a>', '', source)
 source = source.replace('<a href="nosotros.html">', '<a href="menu-3.html" aria-current="page">Menú 3</a><a href="nosotros.html">')
-source = source.replace('<body class="chapter-page menu-three">', '<body class="chapter-page menu-three" data-menu-number="3">')
+source = source.replace('<body class="chapter-page immersive-page menu-three">', '<body class="chapter-page immersive-page menu-three" data-menu-number="3">')
 
 
 def replace_image(match):

@@ -2,12 +2,18 @@
 
 // Una sola entrada por bloque: salir de pantalla nunca lo oculta ni lo reinicia.
 (() => {
-  if (!document.body.classList.contains('home-page') || !('IntersectionObserver' in window)) return;
+  if (!document.body.matches('.home-page, .immersive-page') || !('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shots = [...document.querySelectorAll([
     '.opening-note > *', '.manifesto-strip .container', '.taste-card',
     '.essence-copy > *', '.brand-diptych > *', '.finale-copy > *',
     '.footer-top > *', '.footer-bottom > *',
+    '.story-grid article > *', '.values article', '.gallery-grid figure',
+    '.visit-copy > *', '.location-heading > *', '.location-card', '.location-afterword',
+    '.menu-guide-heading > *', '.menu-path', '.official-category .catalog-heading', '.official-item',
+    '.product-card', '.chapter-invitation > div > *',
+    '.m2-category-heading', '.m3-category-heading', '.m2-product', '.m3-product',
+    '.m2-quote > *', '.m3-quote > *', '.m2-colophon > *', '.m3-colophon > *',
   ].join(','))];
   const seen = new WeakSet();
   const animations = new Map();

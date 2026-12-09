@@ -4,8 +4,8 @@
    activa únicamente si la persona NO pidió movimiento reducido. */
 
 /* ---------- Elementos decorativos (ocultos si la capa no está activa) ---------- */
-.imm-stage,.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none}
-.imm-on .imm-stage,.imm-on .imm-dust,.imm-on .imm-vignette{display:block}
+.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none}
+.imm-on .imm-dust,.imm-on .imm-vignette{display:block}
 .imm-on .imm-hint,.imm-on .imm-veil,.imm-on .imm-reel-line{display:block}
 .imm-on .imm-rail,.imm-on .imm-chapter{display:flex}
 
@@ -16,14 +16,6 @@
 .imm-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;z-index:4;pointer-events:none;border-radius:50%;
   background:radial-gradient(circle,rgba(255,214,150,.34),rgba(255,214,150,0) 66%);mix-blend-mode:soft-light;opacity:0;transition:opacity .6s;will-change:transform}
 @media(hover:hover) and (min-width:1000px){.imm-on .imm-glow{display:block}.imm-glow.is-on{opacity:1}}
-
-/* ---------- Objetos que viajan de una sección a otra ---------- */
-.imm-stage{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-.imm-obj{position:absolute;left:0;top:0;width:var(--w,14vw);opacity:0;will-change:transform,opacity}
-.imm-obj img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 26px 28px rgba(40,24,14,.3));animation:imm-bob var(--bob,7s) ease-in-out infinite alternate}
-.imm-obj:nth-child(2n) img{animation-delay:-2.4s}
-.imm-obj:nth-child(3n) img{animation-delay:-4.1s}
-@keyframes imm-bob{from{transform:translateY(-7px) rotate(-1.2deg)}to{transform:translateY(8px) rotate(1.4deg)}}
 
 /* ---------- Portada: bajamos hacia dentro del cuadro ---------- */
 .imm-on .cover-journey{position:relative;min-height:calc(100svh * 2.3)}
@@ -92,7 +84,6 @@
 @media(max-width:760px){
   .imm-on .cover-journey{min-height:calc(100svh * 2)}
   .imm-reel-track{height:calc(100svh * 3)}
-  .imm-obj{width:var(--wm,22vw)}
   .imm-on .manifesto-strip span{--dir:.4}
   .imm-on .manifesto-strip span:nth-child(2){--dir:-.4}
   .imm-hint{bottom:78px}
@@ -101,5 +92,5 @@
   .imm-on .visit-finale>img{scale:calc(1.24 - var(--in,1) * .2)}
 }
 @media(prefers-reduced-motion:reduce){
-  .imm-stage,.imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none!important}
+  .imm-dust,.imm-vignette,.imm-glow,.imm-rail,.imm-chapter,.imm-hint,.imm-veil,.imm-reel-line{display:none!important}
 }
