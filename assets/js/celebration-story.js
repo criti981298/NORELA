@@ -5,6 +5,8 @@
   const section = document.querySelector('.celebration-story');
   if (!section) return;
   const stage = section.querySelector('.celebrate-stage');
+  const title = section.querySelector('h2');
+  const description = section.querySelector('.celebration-copy>p:not(.eyebrow)');
   const mobile = matchMedia('(max-width: 760px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let top = 0, distance = 1, frame = 0, measureFrame = 0;
@@ -20,6 +22,13 @@
     measureFrame = 0;
     top = scrollY + section.getBoundingClientRect().top;
     distance = Math.max(1, section.offsetHeight - stage.offsetHeight);
+    if (mobile.matches) {
+      // Incluye el margen que necesitan los marcos al girar, no solo la foto sin transformar.
+      const albumTop = title.offsetTop + title.offsetHeight + 36;
+      const albumHeight = Math.max(1, description.offsetTop - 28 - albumTop);
+      section.style.setProperty('--album-top', `${albumTop}px`);
+      section.style.setProperty('--album-height', `${albumHeight}px`);
+    }
     queue();
   };
   const queueMeasure = () => { if (!measureFrame) measureFrame = requestAnimationFrame(measure); };
