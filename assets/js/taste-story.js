@@ -20,6 +20,7 @@
     active = index;
     cards.forEach((card, i) => {
       card.classList.toggle('is-taste-active', i === index);
+      card.classList.toggle('is-taste-before', i < index);
       card.setAttribute('aria-hidden', String(i !== index));
       card.inert = i !== index;
     });

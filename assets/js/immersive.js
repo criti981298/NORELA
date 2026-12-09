@@ -14,7 +14,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
   const mobile = matchMedia('(max-width: 760px)');
-  const hoverFine = matchMedia('(hover: hover) and (pointer: fine)');
   const root = document.documentElement;
 
   const journey = $('.cover-journey');
@@ -40,9 +39,7 @@
   };
   const veil = mk('div', 'imm-veil', cover);
   const hint = mk('p', 'imm-hint', cover, 'Desliza para entrar');
-  const dust = mk('canvas', 'imm-dust');
   mk('div', 'imm-vignette');
-  const glow = mk('div', 'imm-glow');
 
   /* ---------- Secciones ---------- */
   const opening = $('.opening-note');
@@ -53,7 +50,7 @@
   const finale = $('.visit-finale');
 
   /* ---------- Titulares palabra por palabra ---------- */
-  const heads = [$('h2', opening), $('.essence-copy h2'), $('.brand-diptych h2'), $('.finale-copy h2'), $('.footer-title')]
+  const heads = [$('.essence-copy h2'), $('.finale-copy h2'), $('.footer-title')]
     .filter(Boolean).map(el => ({ el, top: 0, h: 0 }));
   heads.forEach(item => {
     const h = item.el;
@@ -88,8 +85,8 @@
   cards.forEach((c, n) => c.style.setProperty('--n', n));
   const parallax = [
     { img: $('.essence-visual img'), box: $('.essence-visual') },
-    { img: $('.brand-diptych>figure>img'), box: $('.brand-diptych>figure') },
-    { img: $('.brand-diptych>div>img'), box: $('.brand-diptych>div>img')?.parentElement },
+    { img: $('.celebration-photo-main>img'), box: $('.celebration-photo-main') },
+    { img: $('.celebration-copy>img'), box: $('.celebration-copy>img')?.parentElement },
     { img: $('.visit-finale>img'), box: finale },
   ].filter(p => p.img && p.box).map(p => ({ ...p, top: 0, h: 0 }));
   let jTop = 0, jH = 0, cH = 0, tTop = 0, tH = 0, maxScroll = 0;
@@ -168,57 +165,6 @@
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { measure(); wake(); }, { passive: true });
-
-  /* ---------- Puntero: luz cálida, objetos con paralaje y tarjetas con inclinación ---------- */
-  if (hoverFine.matches) {
-    addEventListener('pointermove', e => {
-      glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
-      glow.classList.add('is-on');
-      wake();
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
-    cards.forEach(card => {
-      const frame = $('.image-frame', card);
-      if (!frame) return;
-      card.addEventListener('pointermove', e => {
-        const b = card.getBoundingClientRect();
-        frame.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 9 + 'deg');
-        frame.style.setProperty('--rx', ((e.clientY - b.top) / b.height - .5) * -9 + 'deg');
-      }, { passive: true });
-      card.addEventListener('pointerleave', () => { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
-    });
-  }
-
-  /* ---------- Polvo de luz ---------- */
-  const ctx = dust.getContext('2d');
-  const motes = Array.from({ length: mobile.matches ? 22 : 42 }, () => ({
-    x: Math.random(), y: Math.random(), z: .3 + Math.random() * .9, r: .8 + Math.random() * 2.2, ph: Math.random() * 6.28,
-  }));
-  let last = performance.now(), lastS = scrollY, dpr = 1;
-  const fit = () => {
-    dpr = Math.min(mobile.matches ? 1 : 1.5, devicePixelRatio || 1);
-    dust.width = innerWidth * dpr; dust.height = innerHeight * dpr;
-  };
-  fit(); addEventListener('resize', fit, { passive: true });
-  const loop = now => {
-    requestAnimationFrame(loop);
-    if (document.hidden || reduced.matches || now - last < (mobile.matches ? 1000 / 24 : 1000 / 30)) return;
-    const dt = Math.min(50, now - last) / 1000; last = now;
-    const ds = (cur - lastS) / vh; lastS = cur;
-    ctx.clearRect(0, 0, dust.width, dust.height);
-    for (const m of motes) {
-      m.y -= dt * .014 * m.z + ds * m.z * .55;
-      m.x += Math.sin(now / 2600 + m.ph) * dt * .006;
-      if (m.y < -.05) m.y += 1.1; else if (m.y > 1.05) m.y -= 1.1;
-      if (m.x < -.05) m.x += 1.1; else if (m.x > 1.05) m.x -= 1.1;
-      const a = (.18 + .22 * Math.sin(now / 1500 + m.ph)) * m.z;
-      const px = m.x * dust.width, py = m.y * dust.height, pr = m.r * m.z * dpr * 1.6;
-      const g = ctx.createRadialGradient(px, py, 0, px, py, pr * 3);
-      g.addColorStop(0, `rgba(240,200,130,${a})`); g.addColorStop(1, 'rgba(240,200,130,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, pr * 3, 0, 6.2832); ctx.fill();
-    }
-  };
-  requestAnimationFrame(loop);
 
   /* ---------- Arranque y reglas de seguridad ---------- */
   const start = () => { measure(); cur = scrollY; render(); };
