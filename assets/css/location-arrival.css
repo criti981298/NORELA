@@ -11,7 +11,6 @@
 .visit-page .location-arrival .location-invitation{position:relative;padding:0;min-height:690px;isolation:isolate;overflow:hidden;background:#2c231a;scroll-margin-top:24px}
 .arrival-photos{position:absolute;inset:0;margin:0;overflow:hidden}
 .arrival-photos>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:none;backface-visibility:hidden}
-.is-photo-chosen .arrival-photos>img{transition:opacity .65s ease,transform .9s cubic-bezier(.16,1,.3,1)}
 .arrival-photos>.arrival-photo-outside{object-position:65% center;transform:scale(calc(1.035 + var(--arrival-blend,0) * .055))}
 .arrival-photos>.arrival-photo-inside{object-position:center 55%;opacity:var(--arrival-blend,0);transform:scale(calc(1.07 - var(--arrival-blend,0) * .035))}
 .arrival-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e170c33,transparent 30%,#1e170cb3 65%,#1e170df2);pointer-events:none}
@@ -19,10 +18,8 @@
 .visit-page .arrival-photos figcaption>.eyebrow{font-size:10px;line-height:1.6;letter-spacing:.16em;color:#e6d3b4;margin-bottom:22px}
 .visit-page .arrival-photos figcaption h3{font-size:clamp(42px,4.8vw,65px);line-height:1.04;letter-spacing:-.025em;margin-bottom:24px;text-wrap:balance}
 .visit-page .arrival-photos figcaption h3 i{font-size:inherit;color:#e8d4b0}
+.arrival-invite-line{display:block}
 .visit-page .arrival-photos figcaption>p:last-child{font-size:18px;line-height:1.75;color:#f1e7da;margin:0}
-.arrival-photo-controls{position:absolute;z-index:3;top:24px;left:24px;right:24px;display:flex;gap:10px;flex-wrap:wrap}
-.arrival-photo-controls button{min-height:46px;padding:10px 16px;border:1px solid #f8f5ee66;border-radius:3px;background:#211b168c;color:var(--paper);font-size:15px;line-height:1.4;cursor:pointer;backdrop-filter:blur(8px)}
-.arrival-photo-controls button[aria-pressed="true"]{background:#f3ecdf;color:var(--ink);border-color:#f3ecdf}
 .visit-page .location-arrival .location-map-frame{position:relative;display:flex;flex-direction:column;min-width:0;background:#eee8dc;border:1px solid var(--line)}
 .arrival-map-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 24px;background:var(--paper)}
 .arrival-map-toolbar .eyebrow{font-size:9px;color:var(--terracotta);letter-spacing:.16em;margin:0 0 7px}
@@ -44,7 +41,6 @@
 .location-afterword>span{display:block;font-size:17px;line-height:1.7;color:#6d6257}
 .arrival-route .line-arrow,.arrival-map-route .line-arrow{width:18px;height:18px;flex-shrink:0}
 @media(hover:hover){
- .arrival-photo-controls button:hover{border-color:var(--paper)}
  .arrival-map-start:hover>span{background:#3b4333}
  .arrival-map-route:hover{background:#4b513e}
 }
@@ -55,8 +51,6 @@
  .visit-page .arrival-photos figcaption h3{font-size:48px}
  .arrival-map-toolbar{padding:20px}
  .arrival-map-toolbar h3{font-size:28px}
- .arrival-photo-controls{left:20px;right:20px;gap:8px}
- .arrival-photo-controls button{padding-inline:12px}
 }
 @media(max-width:760px){
  .visit-page .location-arrival{padding-top:64px}
@@ -70,12 +64,15 @@
  :root body.visit-page .arrival-actions .arrival-route{min-height:52px;font-size:16px}
  .arrival-peek{font-size:16px}
  .visit-page .location-arrival .location-card{display:block;width:100%;margin:0;border:0}
- .visit-page .location-arrival .location-invitation{height:max(78svh,600px);min-height:0;max-height:780px;margin-bottom:0}
- .arrival-photo-controls{top:24px;left:24px;right:24px;gap:10px}
- .arrival-photo-controls button{font-size:15px;min-height:48px;padding:11px 16px}
- .visit-page .arrival-photos figcaption{left:24px;right:24px;bottom:42px}
+ .visit-page .location-arrival .location-invitation{height:100svh;min-height:640px;max-height:980px;margin-bottom:0}
+ .arrival-photos>.arrival-photo-outside{transform-origin:78% 66%;transform:scale(calc(1.03 + var(--arrival-progress,0) * .22))}
+ .arrival-photos>.arrival-photo-inside{opacity:1;clip-path:inset(0 0 0 calc((1 - var(--arrival-blend,0)) * 100%));transform-origin:52% 62%;transform:scale(calc(1.12 - var(--arrival-blend,0) * .09))}
+ .arrival-photos::after{background:linear-gradient(180deg,#1e170c11,transparent 30%,#1e170c66 50%,#1e170df0 90%)}
+ .visit-page .arrival-photos figcaption{left:24px;right:24px;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translate3d(0,calc((1 - var(--arrival-progress,1)) * 18px),0)}
  .visit-page .arrival-photos figcaption>.eyebrow{font-size:9px;margin-bottom:20px;max-width:300px}
- .visit-page .arrival-photos figcaption h3{font-size:clamp(43px,12vw,61px);line-height:1.04;max-width:500px;margin-bottom:22px}
+ .visit-page .arrival-photos figcaption h3{font-size:clamp(45px,13.4vw,68px);line-height:1.04;max-width:500px;margin-bottom:24px}
+ .arrival-invite-line{transform:translate3d(calc((1 - var(--arrival-progress,1)) * -14px),0,0)}
+ .visit-page .arrival-photos figcaption h3 i{display:block;transform:translate3d(calc((1 - var(--arrival-progress,1)) * 18px),0,0)}
  .visit-page .arrival-photos figcaption>p:last-child{font-size:17px;line-height:1.7}
  .visit-page .location-arrival .location-map-frame{margin:0;border-inline:0;min-height:670px}
  .arrival-map-toolbar{padding:25px 24px;gap:14px}
@@ -93,16 +90,17 @@
  .visit-page .location-arrival .location-heading,.visit-page .location-arrival .location-afterword{width:calc(100% - 40px)}
  .visit-page .location-arrival .location-heading h2{font-size:42px}
  .visit-page .arrival-photos figcaption{left:20px;right:20px}
- .arrival-photo-controls{left:20px;right:20px;gap:8px}
- .arrival-photo-controls button{font-size:14px;padding-inline:14px}
  .visit-page .arrival-photos figcaption h3{font-size:42px}
  .arrival-map-toolbar{padding-inline:20px}
  .arrival-map-toolbar h3{font-size:27px}
  .arrival-map-window{min-height:440px}
 }
 @media(prefers-reduced-motion:reduce){
- .arrival-photos>img{transform:none!important;transition:none!important}
+ .arrival-photos>img{transform:none!important;transition:none!important;clip-path:none!important}
+ .arrival-photos{display:grid;grid-template-rows:1fr 1fr}
+ .arrival-photos>img{position:relative;inset:auto;height:100%;min-height:0;opacity:1!important}
+ .visit-page .arrival-photos figcaption,.arrival-invite-line,.visit-page .arrival-photos figcaption h3 i{transform:none}
 }
 @media print{
- .arrival-map-start,.arrival-map-stop,.arrival-photo-controls{display:none!important}
+ .arrival-map-start,.arrival-map-stop{display:none!important}
 }
