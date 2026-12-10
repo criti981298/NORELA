@@ -1,0 +1,108 @@
+/* Encontrar el camino y asomarse a la casa forman parte de la misma invitación. */
+.visit-page .location-arrival{width:100%;max-width:none;padding:100px 0 0;scroll-margin-top:24px}
+.visit-page .location-arrival .location-heading{border:0;padding:0;margin:0 auto 58px;text-align:center}
+.visit-page .location-arrival .location-heading .eyebrow{font-size:11px;letter-spacing:.2em;margin-bottom:26px}
+.visit-page .location-arrival .location-heading h2{font-size:clamp(52px,6.3vw,88px);line-height:1.04;margin-bottom:26px}
+.visit-page .location-arrival .location-heading>p:not(.eyebrow){font-size:20px;line-height:1.7;color:#6d6257;margin-bottom:28px}
+.arrival-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px 30px}
+:root body.visit-page .arrival-actions .arrival-route{min-height:52px;padding:14px 22px;gap:24px;background:var(--terracotta);color:var(--paper);border:1px solid var(--terracotta);backdrop-filter:none}
+.arrival-peek{display:inline-flex;align-items:center;gap:22px;min-height:48px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--olive)}
+.visit-page .location-arrival .location-card{display:grid;grid-template-columns:1fr 1.06fr;padding:0;gap:24px;margin-inline:auto;border:0;background:none}
+.visit-page .location-arrival .location-invitation{position:relative;padding:0;min-height:690px;isolation:isolate;overflow:hidden;background:#2c231a;scroll-margin-top:24px}
+.arrival-photos{position:absolute;inset:0;margin:0;overflow:hidden}
+.arrival-photos>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:none;backface-visibility:hidden}
+.is-photo-chosen .arrival-photos>img{transition:opacity .65s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.arrival-photos>.arrival-photo-outside{object-position:65% center;transform:scale(calc(1.035 + var(--arrival-blend,0) * .055))}
+.arrival-photos>.arrival-photo-inside{object-position:center 55%;opacity:var(--arrival-blend,0);transform:scale(calc(1.07 - var(--arrival-blend,0) * .035))}
+.arrival-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1e170c33,transparent 30%,#1e170cb3 65%,#1e170df2);pointer-events:none}
+.visit-page .arrival-photos figcaption{position:absolute;z-index:2;left:32px;right:32px;bottom:38px;padding:0;color:var(--paper);letter-spacing:0}
+.visit-page .arrival-photos figcaption>.eyebrow{font-size:10px;line-height:1.6;letter-spacing:.16em;color:#e6d3b4;margin-bottom:22px}
+.visit-page .arrival-photos figcaption h3{font-size:clamp(42px,4.8vw,65px);line-height:1.04;letter-spacing:-.025em;margin-bottom:24px;text-wrap:balance}
+.visit-page .arrival-photos figcaption h3 i{font-size:inherit;color:#e8d4b0}
+.visit-page .arrival-photos figcaption>p:last-child{font-size:18px;line-height:1.75;color:#f1e7da;margin:0}
+.arrival-photo-controls{position:absolute;z-index:3;top:24px;left:24px;right:24px;display:flex;gap:10px;flex-wrap:wrap}
+.arrival-photo-controls button{min-height:46px;padding:10px 16px;border:1px solid #f8f5ee66;border-radius:3px;background:#211b168c;color:var(--paper);font-size:15px;line-height:1.4;cursor:pointer;backdrop-filter:blur(8px)}
+.arrival-photo-controls button[aria-pressed="true"]{background:#f3ecdf;color:var(--ink);border-color:#f3ecdf}
+.visit-page .location-arrival .location-map-frame{position:relative;display:flex;flex-direction:column;min-width:0;background:#eee8dc;border:1px solid var(--line)}
+.arrival-map-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 24px;background:var(--paper)}
+.arrival-map-toolbar .eyebrow{font-size:9px;color:var(--terracotta);letter-spacing:.16em;margin:0 0 7px}
+.arrival-map-toolbar h3{font-size:31px;line-height:1.1;margin:0;color:var(--ink)}
+.arrival-map-stop{position:absolute;top:116px;right:16px;z-index:3;min-height:44px;display:inline-flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:#f8f5eef5;color:var(--ink);font-size:14px;line-height:1.4;cursor:pointer}
+.arrival-map-window{position:relative;flex:1;min-height:460px;background:#dfdfcf}
+.visit-page .location-arrival .location-map{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;border:0;pointer-events:none}
+.visit-page .location-arrival .is-map-active .location-map{pointer-events:auto}
+.arrival-map-start{position:absolute;inset:0;z-index:1;display:grid;place-items:end center;width:100%;height:100%;padding:20px 20px 56px;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.arrival-map-start>span{display:inline-flex;align-items:center;gap:14px;padding:14px 20px;border:1px solid #f8f5ee99;border-radius:3px;background:#2e3329e8;box-shadow:0 8px 26px #0002;color:var(--paper);font-size:17px;line-height:1.5}
+.arrival-map-start svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.3;fill:none}
+.arrival-map-start[hidden],.arrival-map-stop[hidden]{display:none}
+.visit-page .location-arrival .location-map-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:19px 24px;gap:12px;background:var(--paper)}
+.visit-page .location-arrival .location-map-note>span:first-child{font-size:10px;letter-spacing:.12em;line-height:1.6}
+.visit-page .location-arrival .location-map-note>span:last-child{font-size:18px}
+.arrival-map-route{display:flex;align-items:center;justify-content:center;gap:18px;min-height:58px;padding:15px 20px;background:var(--olive);border-top:1px solid var(--olive);color:var(--paper);font-size:17px;line-height:1.5}
+.visit-page .location-arrival .location-afterword{text-align:center;padding-block:70px 80px}
+.visit-page .location-arrival .location-afterword>p{font-size:clamp(34px,4vw,56px);line-height:1.15;margin:0 0 24px;text-wrap:balance}
+.location-afterword>span{display:block;font-size:17px;line-height:1.7;color:#6d6257}
+.arrival-route .line-arrow,.arrival-map-route .line-arrow{width:18px;height:18px;flex-shrink:0}
+@media(hover:hover){
+ .arrival-photo-controls button:hover{border-color:var(--paper)}
+ .arrival-map-start:hover>span{background:#3b4333}
+ .arrival-map-route:hover{background:#4b513e}
+}
+@media(max-width:1050px) and (min-width:761px){
+ .visit-page .location-arrival .location-card{width:calc(100% - 48px);gap:18px;grid-template-columns:1fr 1fr}
+ .visit-page .location-arrival .location-invitation{min-height:740px}
+ .visit-page .arrival-photos figcaption{left:24px;right:24px}
+ .visit-page .arrival-photos figcaption h3{font-size:48px}
+ .arrival-map-toolbar{padding:20px}
+ .arrival-map-toolbar h3{font-size:28px}
+ .arrival-photo-controls{left:20px;right:20px;gap:8px}
+ .arrival-photo-controls button{padding-inline:12px}
+}
+@media(max-width:760px){
+ .visit-page .location-arrival{padding-top:64px}
+ .visit-page .location-arrival .location-heading{width:calc(100% - 48px);margin-bottom:40px;text-align:left}
+ .visit-page .location-arrival .location-heading .eyebrow{font-size:10px;line-height:1.7;margin-bottom:24px;letter-spacing:.15em}
+ .visit-page .location-arrival .location-heading h2{font-size:clamp(43px,12.5vw,62px);line-height:1.06;margin-bottom:24px}
+ .visit-page .location-arrival .location-heading h2 br{display:initial}
+ .visit-page .location-arrival .location-heading>p:not(.eyebrow){font-size:18px;line-height:1.75;margin-bottom:26px}
+ .visit-page .location-arrival .location-heading>p:not(.eyebrow) br{display:none}
+ .arrival-actions{justify-content:flex-start;gap:14px 24px}
+ :root body.visit-page .arrival-actions .arrival-route{min-height:52px;font-size:16px}
+ .arrival-peek{font-size:16px}
+ .visit-page .location-arrival .location-card{display:block;width:100%;margin:0;border:0}
+ .visit-page .location-arrival .location-invitation{height:max(78svh,600px);min-height:0;max-height:780px;margin-bottom:0}
+ .arrival-photo-controls{top:24px;left:24px;right:24px;gap:10px}
+ .arrival-photo-controls button{font-size:15px;min-height:48px;padding:11px 16px}
+ .visit-page .arrival-photos figcaption{left:24px;right:24px;bottom:42px}
+ .visit-page .arrival-photos figcaption>.eyebrow{font-size:9px;margin-bottom:20px;max-width:300px}
+ .visit-page .arrival-photos figcaption h3{font-size:clamp(43px,12vw,61px);line-height:1.04;max-width:500px;margin-bottom:22px}
+ .visit-page .arrival-photos figcaption>p:last-child{font-size:17px;line-height:1.7}
+ .visit-page .location-arrival .location-map-frame{margin:0;border-inline:0;min-height:670px}
+ .arrival-map-toolbar{padding:25px 24px;gap:14px}
+ .arrival-map-toolbar h3{font-size:29px}
+ .arrival-map-stop{font-size:13px;min-height:44px;padding:9px 11px;gap:9px}
+ .arrival-map-window{min-height:470px}
+ .arrival-map-start>span{font-size:17px;padding:14px 18px}
+ .visit-page .location-arrival .location-map-note{padding:21px 24px;gap:9px 20px}
+ .arrival-map-route{min-height:60px;font-size:17px;padding:17px 20px}
+ .visit-page .location-arrival .location-afterword{width:calc(100% - 48px);padding-block:58px 72px}
+ .visit-page .location-arrival .location-afterword>p{font-size:clamp(35px,10.5vw,48px);line-height:1.15;margin-bottom:22px}
+ .location-afterword>span{font-size:17px;line-height:1.7}
+}
+@media(max-width:360px){
+ .visit-page .location-arrival .location-heading,.visit-page .location-arrival .location-afterword{width:calc(100% - 40px)}
+ .visit-page .location-arrival .location-heading h2{font-size:42px}
+ .visit-page .arrival-photos figcaption{left:20px;right:20px}
+ .arrival-photo-controls{left:20px;right:20px;gap:8px}
+ .arrival-photo-controls button{font-size:14px;padding-inline:14px}
+ .visit-page .arrival-photos figcaption h3{font-size:42px}
+ .arrival-map-toolbar{padding-inline:20px}
+ .arrival-map-toolbar h3{font-size:27px}
+ .arrival-map-window{min-height:440px}
+}
+@media(prefers-reduced-motion:reduce){
+ .arrival-photos>img{transform:none!important;transition:none!important}
+}
+@media print{
+ .arrival-map-start,.arrival-map-stop,.arrival-photo-controls{display:none!important}
+}
