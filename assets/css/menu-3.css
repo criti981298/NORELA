@@ -1,4 +1,4 @@
-/* Tercera propuesta. Productos recortados; composición independiente de las otras cartas. */
+/* Carta de Norela. Productos recortados y composición editorial. */
 @font-face{font-family:'Norela Sans';src:url('../fonts/sans.ttf') format('truetype');font-display:swap}
 html:has(body.menu-three){scroll-padding-top:0}
 .menu-three{--m3-label:'Norela Sans',sans-serif;overflow-x:clip}

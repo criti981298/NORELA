@@ -29,19 +29,19 @@ NORELA/
 ## Vista local
 Abre `index.html` en tu navegador; para una vista más fiel usa un servidor local: `python -m http.server 8000` y visita `http://localhost:8000/`.
 
-La propuesta alternativa está en `pages/menu-2.html` y se abre desde **Menú 2** en la navegación. Conserva la carta original en `pages/menu.html` y usa estilos propios (`assets/css/menu-2.css`). Las fotografías alternan entre ambos bordes con movimiento automático; respeta movimiento reducido.
+## Carta definitiva
 
-Para actualizar sus productos y precios desde `data/menu.json`, ejecuta `python scripts/build-menu-2.py`. La página generada funciona también al abrirla directamente, sin servidor ni compilación.
+La única carta está en `pages/menu.html`, bajo **El menú** en toda la navegación. Conserva el diseño elegido del antiguo menú 3: fotografías sin fondo, composición editorial y movimiento suave. **Nuestros especiales** utiliza el fondo verde olivo de la segunda propuesta, con textos claros y acentos cálidos.
 
-**Menú 3** está en `pages/menu-3.html`, con estilos independientes en `assets/css/menu-3.css`. Conserva los productos, precios y la asignación de fotos de Menú 2; utiliza versiones PNG de esas mismas fotos, recortadas sin fondo, en `assets/img/menu-3/`. Se conservan los PNG y se sirven copias WebP optimizadas cuando el navegador las admite. Las imágenes alternan entre ambos costados y se animan automáticamente, respetando movimiento reducido.
+Para actualizar productos y precios, edita `data/menu.json` y ejecuta `python scripts/build-menu.py`. La lista `especiales` del mismo archivo define la selección de la casa; el generador no necesita las cartas descartadas. La página funciona también al abrirla directamente, sin servidor ni compilación.
 
-El mapa entre originales y PNG está en `docs/menu-3-imagenes.json`. Para regenerar la página, ejecuta `python scripts/build-menu-3.py` después de actualizar Menú 2. El procesamiento de fotos es opcional para desarrollo: `scripts/prepare-menu-3-images.py` requiere `rembg[cpu]` y Pillow, y no se ejecuta en el navegador ni al publicar la web. Los originales permanecen intactos.
+Los estilos de la carta permanecen en `assets/css/menu-3.css` y `assets/css/menu-specials.css`. Las fotografías se sirven en WebP con respaldo PNG desde `assets/img/menu-3/`; su relación con los originales está en `docs/menu-3-imagenes.json`. El procesamiento opcional `scripts/prepare-menu-3-images.py` consulta ese registro y los datos de la carta, y requiere `rembg[cpu]` y Pillow. No se ejecuta al publicar ni en el navegador.
 
-Los menús 2 y 3 abren con los mismos cinco especiales de la primera carta. La selección se lee del apartado `#favoritos` de `pages/menu.html`; los nombres, descripciones, precios y fotografías salen de `data/menu.json`. Para actualizarlos, ejecuta primero `python scripts/build-menu-2.py` y después `python scripts/build-menu-3.py`. Los especiales se incluyen también en la descarga en PDF.
+Las antiguas direcciones `pages/menu-2.html` y `pages/menu-3.html` solo redirigen a la carta final y conservan los enlaces a sus categorías.
 
-## Descarga de las cartas en PDF
+## Descarga de la carta en PDF
 
-Los tres menús generan su PDF al pulsar **Descargar carta en PDF**, con el ancho de pantalla actual, las fotografías y las fuentes de la página. El nombre identifica el menú y la distribución: `Norela-Menu-1-PC.pdf`, `Norela-Menu-2-Celular.pdf` o `Norela-Menu-2-Tablet.pdf`. La captura incluye únicamente las categorías de la carta (productos, imágenes, descripciones y precios), sin portada, navegación, frases decorativas, botones de descarga ni pie de página. Conserva el estado abierto o cerrado de las descripciones.
+**Descargar carta en PDF** genera la carta con el ancho de pantalla actual, sus fotografías, fuentes y especiales. El archivo se llama `Norela-Menu-PC.pdf`, `Norela-Menu-Celular.pdf` o `Norela-Menu-Tablet.pdf`. Incluye únicamente las categorías y los productos, sin portada, navegación, frases decorativas ni pie de página.
 
 Esta función necesita servir la página por HTTP/HTTPS (usa el servidor local indicado arriba o el sitio publicado), para leer las imágenes y las fuentes. El proceso ocurre en el navegador y muestra su progreso. Las dependencias se cargan al pulsar el botón y están incluidas en `assets/js/vendor/`, sin servicios externos: html-to-image 1.11.13 y jsPDF 4.2.1, con sus licencias MIT. La lógica compartida está en `assets/js/menu-pdf.js` y sus estilos en `assets/css/menu-pdf.css`.
 

@@ -4,7 +4,7 @@
 (() => {
   if (!document.body.classList.contains('immersive-page') || !('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const panels = [...document.querySelectorAll('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation, .m2-hero, .m3-hero, .m2-product, .m3-product, [data-immersive-panel]')];
+  const panels = [...document.querySelectorAll('.chapter-intro, .chapter-invitation, .story-grid, .gallery-grid figure, .visit-welcome, .location-invitation, .m3-hero, .m3-product, [data-immersive-panel]')];
   const visible = new Set();
   const photos = [...document.querySelectorAll('.chapter-frames, .chapter-invitation > img, .story-grid figure img, .gallery-open-photo img, .visit-photo-main > img, .location-facade img, [data-immersive-photo]')].map(photo => {
     photo.classList.add('chapter-camera');

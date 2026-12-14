@@ -1,7 +1,7 @@
 /* Una misma dirección editorial en celular y en todos los capítulos. */
 .immersive-page .motion-reveal{opacity:1;translate:none;transition:none}
-.immersive-page .m2-drift,.immersive-page .m3-drift,.immersive-page .chapter-frames>img{animation-play-state:paused}
-.immersive-page .chapter-in-view .m2-drift,.immersive-page .chapter-in-view .m3-drift,.immersive-page .chapter-in-view .chapter-frames>img{animation-play-state:running}
+.immersive-page .m3-drift,.immersive-page .chapter-frames>img{animation-play-state:paused}
+.immersive-page .chapter-in-view .m3-drift,.immersive-page .chapter-in-view .chapter-frames>img{animation-play-state:running}
 .immersive-page .chapter-camera{transform:translate3d(0,var(--chapter-y,0px),0) scale(var(--chapter-zoom,1.035));transform-origin:center}
 .immersive-page .chapter-frames.chapter-camera{transform:translate3d(0,var(--chapter-y,0px),0) scale(1.025)}
 .immersive-page .story-grid figure img.chapter-camera{translate:none;scale:1;transition:none}
@@ -63,12 +63,12 @@
  .immersive-page .official-category .catalog-heading h2{font-size:clamp(33px,9.5vw,46px)}
  .immersive-page .official-grid .official-item{padding:24px;gap:20px}
  .immersive-page .official-item h3{font-size:29px;line-height:1.14}
- .immersive-page .m2-hero,.immersive-page .m3-hero{padding-top:52px}
- .immersive-page .m2-copy h3,.immersive-page .m3-copy h3{font-size:clamp(25px,6.8vw,35px);line-height:1.12;overflow-wrap:break-word}
- .immersive-page .m2-copy>p:not(.m2-product-number),.immersive-page .m3-copy>p:not(.m3-product-number){font-size:16px;line-height:1.6}
- .immersive-page .m2-category-heading h2,.immersive-page .m3-category-heading h2{font-size:clamp(35px,9.8vw,52px);line-height:1.08}
- .immersive-page .m2-price,.immersive-page .m3-price{flex-wrap:wrap;row-gap:4px}
- .immersive-page .m2-category-heading,.immersive-page .m3-category-heading{margin-inline:24px}
+ .immersive-page .m3-hero{padding-top:52px}
+ .immersive-page .m3-copy h3{font-size:clamp(25px,6.8vw,35px);line-height:1.12;overflow-wrap:break-word}
+ .immersive-page .m3-copy>p:not(.m3-product-number){font-size:16px;line-height:1.6}
+ .immersive-page .m3-category-heading h2{font-size:clamp(35px,9.8vw,52px);line-height:1.08}
+ .immersive-page .m3-price{flex-wrap:wrap;row-gap:4px}
+ .immersive-page .m3-category-heading{margin-inline:24px}
 }
 @media(max-width:360px){
  body .mobile-visit-bar{padding-inline:10px;gap:8px}
@@ -82,7 +82,7 @@
 }
 @media(prefers-reduced-motion:reduce){
  .immersive-page .chapter-camera{transform:none}
- .immersive-page .m2-drift,.immersive-page .m3-drift{animation:none}
+ .immersive-page .m3-drift{animation:none}
 }
 @media print{
  .immersive-page .chapter-camera{transform:none}

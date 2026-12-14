@@ -1,14 +1,13 @@
 """Recorte local de fotos existentes. Dependencias opcionales: rembg[cpu], Pillow.
 
 No genera alimentos nuevos ni modifica los originales. Los recortes incluyen alfa real.
-Ejecutar antes de build-menu-3.py cuando se cambien las fotos de referencia de Menú 2.
+Ejecutar antes de build-menu.py cuando se cambien las fotos de la carta.
 """
 import json
 import os
 import re
 import unicodedata
 from pathlib import Path
-from urllib.parse import unquote
 
 os.environ.setdefault('OMP_NUM_THREADS', '4')
 # Este flujo usa la máscara del modelo, sin matting: no necesita compilar Numba.
@@ -19,13 +18,15 @@ from rembg import new_session, remove
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
-source = (ROOT / 'pages/menu-2.html').read_text(encoding='utf-8')
-originals = sorted({unquote(path).removeprefix('../') for path in re.findall(r'<figure class="m2-photo".*?src="([^"]+)"', source, re.S)})
 output = ROOT / 'assets/img/menu-3'
 output.mkdir(parents=True, exist_ok=True)
 session = new_session('u2net')
 manifest_path = ROOT / 'docs/menu-3-imagenes.json'
 existing = json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {'images': []}
+data = json.loads((ROOT / 'data/menu.json').read_text(encoding='utf-8'))
+originals = sorted({item['original'] for item in existing['images']} |
+                   {product['imagen'] for category in data['categorias']
+                    for product in category['productos'] if product.get('imagen')})
 preserved = {item['original']: item for item in existing['images'] if item.get('mode') == 'background-extraction'}
 manifest = {'method': 'Fotos existentes con fondo eliminado. Recortes locales autorizados (U2Net y máscaras de silueta), más recortes de fondo ya preparados con la herramienta integrada. No se usan las propuestas de productos nuevos.', 'images': []}
 

@@ -12,8 +12,8 @@
     '.visit-copy > *', '.location-heading > *', '.location-card', '.location-afterword',
     '.menu-guide-heading > *', '.menu-path', '.official-category .catalog-heading', '.official-item',
     '.product-card', '.chapter-invitation > div > *',
-    '.m2-category-heading', '.m3-category-heading', '.m2-product', '.m3-product',
-    '.m2-quote > *', '.m3-quote > *', '.m2-colophon > *', '.m3-colophon > *', '[data-reveal]',
+    '.m3-category-heading', '.m3-product',
+    '.m3-quote > *', '.m3-colophon > *', '[data-reveal]',
   ].join(','))].filter(shot => !shot.closest('.taste-story, .celebration-story') && !shot.matches('.location-arrival .location-card'));
   const seen = new WeakSet();
   const animations = new Map();

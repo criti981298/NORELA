@@ -1,6 +1,6 @@
 'use strict';
 
-// Un solo exportador para las dos cartas. El ancho y las fuentes son los de la página actual.
+// Exportador de la carta de Norela. El ancho y las fuentes son los de la página actual.
 (() => {
   const assetRoot = new URL('./', document.currentScript.src);
   const buttons = [...document.querySelectorAll('[data-menu-pdf]')];
@@ -31,7 +31,7 @@
   // Evita partir un producto entre páginas cuando cabe completo en una de ellas.
   const pageSlices = (parts, pageHeight) => {
     const height = parts.at(-1).top + parts.at(-1).height;
-    const blocks = parts.flatMap(part => [...part.node.querySelectorAll('.official-item,.product-card,.catalog-heading,.m2-product,.m2-category-heading,.m3-product,.m3-category-heading')]
+    const blocks = parts.flatMap(part => [...part.node.querySelectorAll('.m3-product,.m3-category-heading')]
       .map(node => {
         const rect = node.getBoundingClientRect();
         const offset = part.top - part.sourceTop;
@@ -62,7 +62,7 @@
     return packed;
   };
 
-  const menuCategories = () => [...document.querySelectorAll('.menu-section > .catalog-category,.m2-catalog > .m2-category,.m3-catalog > .m3-category')];
+  const menuCategories = () => [...document.querySelectorAll('.m3-catalog > .m3-category')];
 
   // Solo la carta. Recompone sus posiciones sin portada, citas, navegación ni pie de página.
   const captureParts = () => {
@@ -135,8 +135,7 @@
       const width = document.documentElement.clientWidth;
       const viewportHeight = innerHeight;
       const device = width <= 760 ? 'Celular' : width <= 1050 ? 'Tablet' : 'PC';
-      const menuNumber = document.body.dataset.menuNumber || (document.body.classList.contains('menu-two') ? '2' : '1');
-      const menu = `Menu-${menuNumber}`;
+      const menu = 'Menu';
       const background = getComputedStyle(document.body).backgroundColor;
       lazyImages.forEach(image => { image.loading = 'eager'; });
       await Promise.all([
@@ -157,7 +156,7 @@
         orientation: width > slices[0].height ? 'landscape' : 'portrait',
         hotfixes: ['px_scaling'], compress: true,
       });
-      pdf.setProperties({ title: `Norela · ${menu.replace('-', ' ')} · ${device}`, subject: `Carta con diseño de ${device.toLowerCase()}`, creator: 'Norela' });
+      pdf.setProperties({ title: `Norela · Menú · ${device}`, subject: `Carta con diseño de ${device.toLowerCase()}`, creator: 'Norela' });
       const ratio = Math.min(2, Math.max(1.5, devicePixelRatio || 1));
       for (let index = 0; index < slices.length; index += 1) {
         const slice = slices[index];
