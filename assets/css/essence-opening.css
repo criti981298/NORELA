@@ -1,0 +1,26 @@
+/* Una frase principal, un eco más ligero y una bienvenida con espacio propio. */
+.home-page .essence-copy h2.essence-opening-title,
+.essence-page .page-intro .chapter-copy h1.essence-opening-title{line-height:1.08;text-wrap:balance;margin-bottom:28px;letter-spacing:-.025em}
+.home-page .essence-copy h2.essence-opening-title{font-size:clamp(38px,3.8vw,58px);max-width:520px}
+.essence-page .page-intro .chapter-copy h1.essence-opening-title{font-size:clamp(44px,4.8vw,70px);max-width:800px}
+.essence-opening-title>span{display:block;max-width:18ch}
+.essence-opening-title>i{display:block;line-height:1.18;margin-top:20px;letter-spacing:-.015em;max-width:27ch}
+.home-page .essence-copy .essence-opening-title>i{font-size:clamp(25px,2.35vw,34px)}
+.essence-page .chapter-copy .essence-opening-title>i{font-size:clamp(28px,2.7vw,38px)}
+.home-page .essence-copy>p.essence-opening-description,
+.essence-page .chapter-copy>p.essence-opening-description{font-size:17px;line-height:1.75;max-width:400px;margin-bottom:20px;text-wrap:pretty}
+.home-page .essence-copy>p.essence-opening-welcome,
+.essence-page .chapter-copy>p.essence-opening-welcome{font-size:13px;line-height:1.6;letter-spacing:.055em;margin-bottom:26px;max-width:none}
+.essence-opening-welcome::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;opacity:.5;vertical-align:middle;margin-right:13px}
+.essence-opening-welcome>span{letter-spacing:.12em}
+@media(max-width:760px){
+ .home-page .essence-copy h2.essence-opening-title,
+ .essence-page .page-intro .chapter-copy h1.essence-opening-title{font-size:clamp(34px,9.2vw,46px);line-height:1.1;max-width:520px;margin-bottom:22px}
+ .essence-opening-title>span{max-width:18ch}
+ .home-page .essence-copy .essence-opening-title>i,
+ .essence-page .chapter-copy .essence-opening-title>i{font-size:clamp(24px,6.4vw,32px);line-height:1.18;max-width:24ch;margin-top:15px}
+ .home-page .essence-copy>p.essence-opening-description,
+ .essence-page .chapter-copy>p.essence-opening-description{font-size:16px;line-height:1.7;max-width:34ch;margin-bottom:18px}
+ .home-page .essence-copy>p.essence-opening-welcome,
+ .essence-page .chapter-copy>p.essence-opening-welcome{font-size:12px;line-height:1.6;letter-spacing:.045em;margin-bottom:24px}
+}
