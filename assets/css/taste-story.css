@@ -3,9 +3,8 @@
 .home-page .taste-story.is-enhanced{position:relative;width:100%;max-width:none;height:340svh;padding:0;margin:0;background:#241c14;color:var(--paper)}
 .taste-story.is-enhanced .taste-stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;isolation:isolate;touch-action:pan-y}
 .taste-story.is-enhanced .taste-scroll-hint{position:absolute;z-index:3;left:50%;bottom:30px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;color:#fffaf2;font:500 10px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 6px #000c;pointer-events:none;user-select:none}
-.taste-story.is-enhanced .taste-scroll-hint svg{display:block;flex:none;width:24px;height:28px;overflow:visible;fill:none;stroke:#fffaf2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000);animation:taste-hint-drift 2.6s ease-in-out infinite;animation-play-state:paused}
-.taste-story.is-enhanced .taste-in-view .taste-scroll-hint svg{animation-play-state:running}
-@keyframes taste-hint-drift{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.taste-story.is-enhanced .taste-scroll-hint .scroll-invitation{display:block;flex:none;width:2px;height:28px;background:linear-gradient(180deg,#fffaf233,#fffaf2);transform-origin:top;filter:drop-shadow(0 1px 3px #000);animation:cover-invitation 2.6s ease-in-out infinite;animation-play-state:paused}
+.taste-story.is-enhanced .taste-in-view .taste-scroll-hint .scroll-invitation{animation-play-state:running}
 .home-page .taste-story.is-enhanced .taste-grid{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;overflow:visible;scroll-snap-type:none;outline-offset:-6px}
 .home-page .taste-story.is-enhanced .taste-card{position:absolute;inset:0;display:block;padding:0;margin:0;opacity:0;visibility:hidden;translate:none;pointer-events:none;transition:opacity .85s ease,visibility 0s .85s;--control-bg:#211b1670;--control-border:#f8f5ee80;--control-text:var(--paper)}
 .home-page .taste-story.is-enhanced .taste-card.is-taste-active{opacity:1;visibility:visible;pointer-events:auto;z-index:1;transition:opacity .85s ease,visibility 0s}
@@ -51,7 +50,7 @@
 @media(prefers-reduced-motion:reduce){
  .taste-story.is-enhanced .taste-card,.taste-story.is-enhanced .taste-copy{transition:none}
  .home-page .taste-story.is-enhanced .taste-card .image-frame img{transform:none}
- .taste-story.is-enhanced .taste-scroll-hint svg{animation:none}
+ .taste-story.is-enhanced .taste-scroll-hint .scroll-invitation{animation:none;opacity:.8;scale:1}
 }
 
 /* Cada antojo tiene un gesto propio: acercamiento, retroceso y paneo. */
