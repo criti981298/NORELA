@@ -12,6 +12,10 @@
 .home-page .norela-reel .reel-line>span{transform:none;transition:none}
 .home-page .norela-reel .reel-topline{top:34px;left:7%;right:7%;font-size:11px;letter-spacing:.17em}
 .home-page .norela-reel .reel-bottom{left:7%;bottom:32px;right:auto}
+.home-page .norela-reel .reel-scroll-hint{position:absolute;z-index:3;left:50%;bottom:30px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:7px;margin:0;color:#f1ebdf;font:500 10px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;pointer-events:none;user-select:none}
+.reel-scroll-hint svg{width:18px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;animation:reel-hint-drift 2.6s ease-in-out infinite;animation-play-state:paused}
+.reel-in-view .reel-scroll-hint svg{animation-play-state:running}
+@keyframes reel-hint-drift{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .home-page .norela-reel .reel-controls::before,.home-page .norela-reel .reel-controls::after{display:none}
 /* La foto y su texto viajan juntos; no se apagan entre una escena y otra. */
 .home-page.imm-on .norela-reel .reel-scenes{display:flex;width:300%;height:100%;transform:translate3d(calc(var(--film,0) * -33.333333%),0,0)}
@@ -22,6 +26,7 @@
  .home-page .norela-reel .reel-scene .eyebrow{font-size:9px;margin-bottom:22px}
  .home-page .norela-reel .reel-scene figcaption>p:last-child{font-size:17px;line-height:1.65;max-width:330px}
  .home-page .norela-reel .reel-topline{top:28px;left:24px;right:24px;font-size:10px;letter-spacing:.13em}
+ .home-page .norela-reel .reel-scroll-hint{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  :root body.home-page .norela-reel .reel-controls :is(.reel-prev,.reel-next){top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px));translate:none;width:44px;min-width:44px;height:48px;min-height:48px}
  .home-page .norela-reel .reel-prev{left:20px}
  .home-page .norela-reel .reel-next{right:20px}
@@ -34,4 +39,5 @@
 }
 @media(prefers-reduced-motion:reduce){
  .home-page .norela-reel .reel-scene>img{transform:none;transition:none}
+ .reel-scroll-hint svg{animation:none}
 }
