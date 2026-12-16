@@ -11,8 +11,13 @@
   const stage = document.createElement('div');
   stage.className = 'taste-stage';
   section.append(stage);
-  stage.append(section.querySelector('.taste-gesture'), grid);
+  stage.append(section.querySelector('.taste-gesture'), grid, section.querySelector('.taste-scroll-hint'));
   section.classList.add('is-enhanced');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      stage.classList.toggle('taste-in-view', entries[0].isIntersecting);
+    }, { threshold: .25 }).observe(stage);
+  } else stage.classList.add('taste-in-view');
   let top = 0, distance = 1, frame = 0, measureFrame = 0, active = -1;
 
   const show = index => {
