@@ -26,13 +26,13 @@
   snowfall.append(flakes);
   document.body.append(snowfall);
 
-  // Solo marcos de fotografías y paneles oscuros: nunca bloques que incluyan
-  // márgenes, texto o fondos claros. El adorno comparte el borde del marco.
+  // El adorno sigue el borde de cada marco o escena completa. En Momentos,
+  // cruza ambas mitades para continuar sobre el video y el fondo del texto.
   const surfaces = document.querySelectorAll([
     '.taste-card .image-frame',
     '.menu-product-visual',
     '.gallery-open-photo',
-    '.moment-media',
+    '.moment-film',
     '.menu-three .m3-hero',
     '.menu-three .m3-specials',
     '.menu-three .m3-quote',
