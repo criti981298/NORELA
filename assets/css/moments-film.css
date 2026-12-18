@@ -5,13 +5,16 @@
 .moments-page .site-menu .nav-visit{border-color:var(--line)}
 .moments-page .menu-toggle>span:not(.menu-label){background:var(--ink)}
 .moments-page .site-header a:focus-visible{outline-color:var(--terracotta)}
-.moments-intro{display:grid;grid-template-columns:1.4fr 1fr;gap:0 8%;align-items:end;padding-block:68px 62px}
-.moments-intro>.eyebrow{grid-column:1/-1;color:var(--terracotta);font-size:10px;letter-spacing:.18em;margin-bottom:30px}
-.moments-intro h1{font-size:clamp(52px,6.8vw,96px);line-height:1.05;letter-spacing:-.035em;margin:0}
+.moments-intro{display:grid;grid-template-columns:1.15fr .85fr;gap:8%;align-items:center;padding-block:58px 70px}
+.moments-intro-copy{min-width:0}
+.moments-intro-copy>.eyebrow{color:var(--terracotta);font-size:10px;letter-spacing:.18em;margin-bottom:28px}
+.moments-intro h1{font-size:clamp(52px,5.3vw,82px);line-height:1.06;letter-spacing:-.035em;margin:0 0 28px;text-wrap:balance}
 .moments-intro h1 i{color:var(--olive)}
-.moments-intro-note{font-size:21px;line-height:1.65;max-width:28ch;margin:0 0 4px;color:#6d6257}
+.moments-intro-note{font-size:20px;line-height:1.7;max-width:30ch;margin:0;color:#6d6257}
 .moments-discover{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:18px;margin-top:36px;min-height:44px;font-size:13px;letter-spacing:.04em;color:var(--olive)}
 .moments-discover>span{height:28px;width:1px;background:linear-gradient(transparent,currentColor)}
+.moments-intro-photo{position:relative;justify-self:end;width:min(100%,500px);aspect-ratio:4/5;padding:10px;margin:0;overflow:hidden;border:1px solid var(--line);background:#e9e0d0;box-shadow:0 20px 54px #3c2b2412}
+.moments-intro-photo>img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 
 /* Los cuatro momentos comparten la composición de la charla: fondo vivo y texto integrado. */
 .moments-films{scroll-margin-top:20px}
@@ -41,10 +44,11 @@
 @media(max-width:760px){
  .moments-page .site-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
  .moments-intro{display:block;width:calc(100% - 48px);padding-block:46px 42px}
- .moments-intro>.eyebrow{font-size:9px;margin-bottom:24px}
- .moments-intro h1{font-size:clamp(42px,11.5vw,62px);margin-bottom:24px}
+ .moments-intro-copy>.eyebrow{font-size:9px;margin-bottom:24px}
+ .moments-intro h1{font-size:clamp(31px,9.4vw,46px);margin-bottom:24px}
  .moments-intro-note{font-size:18px;line-height:1.65;max-width:32ch}
  .moments-discover{margin-top:22px}
+ .moments-intro-photo{width:min(82%,320px);margin:32px 0 0 auto;padding:8px}
  .moment-film-inner{padding:260px 24px calc(112px + env(safe-area-inset-bottom,0px))}
  .moment-media::after{background:linear-gradient(180deg,#17130d11,transparent 25%,#17130d55 48%,#17130df5)}
  .moment-copy>.eyebrow{font-size:9px;margin-bottom:20px;letter-spacing:.14em}
@@ -59,6 +63,28 @@
  .moments-intro{width:calc(100% - 40px)}
  .moment-film-inner{padding-inline:20px}
  .moment-copy h2{font-size:37px}
+}
+/* Escritorio: una película vertical completa, con espacio para leer a su lado.
+   La regla común cubre también los momentos que se añadan después. */
+@media(min-width:761px){
+ .moment-film:nth-child(even){background:#292d23}
+ .moment-film-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(48px,6vw,100px);width:min(calc(100% - 120px),1320px);min-height:100svh;margin-inline:auto;padding:64px 0}
+ .moment-film .moment-media{position:relative;inset:auto;justify-self:center;width:min(100%,clamp(260px,calc((100svh - 128px) * .5625),480px));height:auto;aspect-ratio:9/16;box-shadow:0 22px 60px #0003}
+ .moment-film .moment-video{object-fit:contain;object-position:50% 50%}
+ .moment-film .moment-media::after{display:none}
+ .moment-copy{width:100%;max-width:600px}
+ .moment-copy h2{font-size:clamp(48px,4.7vw,76px);line-height:1.08}
+ .moment-copy .moment-description{font-size:19px;line-height:1.8;max-width:34ch}
+ .moment-film:nth-child(even) .moment-media{grid-column:2;grid-row:1}
+ .moment-film:nth-child(even) .moment-copy{grid-column:1;grid-row:1}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .moment-film-inner{width:calc(100% - 64px);gap:40px}
+ .moment-copy h2{font-size:clamp(38px,4.4vw,48px)}
+ .moment-copy .moment-description{font-size:17px}
+}
+@media(min-width:761px) and (min-resolution:2dppx){
+ .moment-film .moment-media{max-width:360px}
 }
 @media print{
  .moment-film{break-inside:avoid}
