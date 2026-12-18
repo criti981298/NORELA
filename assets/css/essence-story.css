@@ -7,10 +7,10 @@
 .essence-page .purpose-copy>.purpose-lead{font-size:26px;line-height:1.45;color:var(--ink);margin-bottom:26px}
 .essence-page .purpose-signature{display:block;padding-top:25px;margin-top:28px;border-top:1px solid var(--line);font:22px/1.8 'Beth Ellen',cursive;color:var(--terracotta)}
 .essence-page .purpose-photo{position:relative;overflow:hidden;height:660px;background:var(--ink)}
-.essence-page .purpose-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.essence-page .purpose-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 70%}
 .essence-page .purpose-photo>figcaption{position:absolute;inset:auto 0 0;padding:80px 28px 28px;background:linear-gradient(transparent,#21180dcc);color:var(--paper);font-size:10px;line-height:1.6;letter-spacing:.15em;pointer-events:none}
 .essence-page .essence-horizon{position:relative;isolation:isolate;overflow:hidden;min-height:780px;padding-block:120px;background:var(--olive);color:var(--paper);display:grid;align-items:center}
-.essence-page .horizon-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-position:center 58%;object-fit:cover}
+.essence-page .horizon-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-position:center 10%;object-fit:cover}
 .essence-page .essence-horizon::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1c2519ed,#1c251977 75%),linear-gradient(0deg,#1b2018b3,transparent)}
 .essence-page .horizon-copy{position:relative}
 .essence-page .horizon-copy .eyebrow{font-size:11px;line-height:1.6;letter-spacing:.18em;color:#dfcfb5;margin-bottom:30px}
@@ -68,7 +68,7 @@
  .essence-page .horizon-copy>p{font-size:17px;line-height:1.8;max-width:440px}
  .essence-page .horizon-copy>.horizon-lead{font-size:23px;line-height:1.5;margin-bottom:26px}
  .essence-page .horizon-copy>.horizon-lead br{display:none}
- .essence-page .horizon-photo{object-position:62% center}
+ .essence-page .horizon-photo{object-position:42% center}
  .essence-page .essence-principles{width:calc(100% - 48px);padding-block:64px 58px}
  .essence-page .principles-intro{display:block}
  .essence-page .principles-intro h2{font-size:clamp(36px,10vw,44px);margin-bottom:20px}
