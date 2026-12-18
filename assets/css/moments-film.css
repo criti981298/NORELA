@@ -5,19 +5,23 @@
 .moments-page .site-menu .nav-visit{border-color:var(--line)}
 .moments-page .menu-toggle>span:not(.menu-label){background:var(--ink)}
 .moments-page .site-header a:focus-visible{outline-color:var(--terracotta)}
-/* Apertura de revista: titular, fotografía apaisada y una nota al margen. */
-.moments-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;padding-block:50px 64px}
-.moments-intro-copy{grid-column:1/-1;min-width:0}
-.moments-intro-copy>.eyebrow{color:var(--terracotta);font-size:10px;letter-spacing:.18em;margin:0 0 28px}
-.moments-intro h1{font-size:clamp(52px,6.3vw,90px);line-height:1.04;letter-spacing:-.04em;margin:0;font-weight:400}
+/* Una sola escena de bienvenida: fotografía, luz y tipografía sobre el ambiente. */
+.moments-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:30px;width:100%;max-width:none;min-height:clamp(680px,calc(100svh - 110px),1000px);padding:100px 40px 64px;background:#25271f;color:var(--paper);text-align:center}
+.moments-intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#16181114 0%,#22251d22 24%,#25271fb8 62%,#25271f 100%)}
+.moments-intro-copy{min-width:0;max-width:100%}
+.moments-intro-copy>.eyebrow{color:#e8d4b0;font-size:10px;letter-spacing:.2em;margin:0 0 28px}
+.moments-intro h1{font-size:clamp(34px,4vw,58px);line-height:1.12;letter-spacing:-.03em;margin:0;font-weight:400;text-shadow:0 2px 28px #15170f44}
 .moments-intro h1>span{display:block}
-.moments-intro h1 i{display:block;font-size:clamp(76px,10vw,144px);line-height:1.02;color:var(--olive);letter-spacing:-.045em;margin-top:10px}
-.moments-intro-photo{grid-column:1/9;grid-row:2;position:relative;width:100%;aspect-ratio:1.95;margin:0;overflow:hidden;background:#302720}
-.moments-intro-photo>img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.moments-intro-aside{grid-column:10/-1;grid-row:2;align-self:end;min-width:0;border-top:1px solid var(--line);padding-top:24px}
-.moments-intro-note{font-size:19px;line-height:1.75;max-width:27ch;margin:0;color:#6d6257}
-.moments-discover{display:inline-flex;align-items:center;gap:18px;margin-top:26px;min-height:44px;font-size:13px;letter-spacing:.04em;color:var(--olive)}
-.moments-discover>span{height:28px;width:1px;background:linear-gradient(transparent,currentColor)}
+.moments-intro h1 i{display:block;font-size:clamp(68px,8vw,118px);line-height:1.05;color:#f0dfbf;letter-spacing:-.04em;margin-top:12px}
+.moments-intro-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;margin:0;overflow:hidden;background:#302720}
+.moments-intro-photo>img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.moments-intro-aside{min-width:0;max-width:440px}
+.moments-intro-note{font-size:19px;line-height:1.75;margin:0;color:#eee6d7;text-wrap:pretty}
+.moments-discover{display:inline-flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px;min-height:44px;font-size:12px;letter-spacing:.08em;color:#f0dfbf}
+.moments-discover>span{position:relative;height:34px;width:1px;overflow:hidden;background:#f0dfbf38}
+.moments-discover>span::after{content:"";position:absolute;inset:-100% 0 100%;background:linear-gradient(transparent,#f0dfbf,transparent);animation:moments-discover-flow 2.4s ease-in-out infinite}
+@keyframes moments-discover-flow{to{translate:0 200%}}
+@media(prefers-reduced-motion:reduce){.moments-discover>span::after{inset:0;animation:none}}
 
 /* Los cuatro momentos comparten la composición de la charla: fondo vivo y texto integrado. */
 .moments-films{scroll-margin-top:20px}
@@ -38,24 +42,13 @@
 .moment-film--saxofon .moment-video{object-position:50% 34%}
 .moment-film--pareja .moment-video{object-position:50% 35%}
 .moments-page .chapter-invitation{background:var(--olive)}
-@media(max-width:1050px) and (min-width:761px){
- .moments-intro{gap:28px 18px;padding-top:42px}
- .moments-intro-photo{grid-column:1/8;aspect-ratio:1.4}
- .moments-intro-aside{grid-column:9/-1}
- .moments-intro-note{font-size:18px}
- .moment-copy h2{font-size:48px}
- .moment-copy .moment-description{font-size:18px}
-}
 @media(max-width:760px){
  .moments-page .site-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
- .moments-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;width:calc(100% - 48px);padding-block:38px 44px}
- .moments-intro-copy{grid-column:1;grid-row:1}
+ .moments-intro{width:100%;min-height:max(690px,calc(100svh - 86px));gap:26px;padding:260px 24px 42px}
  .moments-intro-copy>.eyebrow{font-size:9px;line-height:1.7;margin-bottom:22px;letter-spacing:.14em}
- .moments-intro h1{font-size:clamp(26px,7.6vw,34px);line-height:1.1;letter-spacing:-.025em}
- .moments-intro h1 i{font-size:clamp(48px,14.5vw,70px);line-height:.98;letter-spacing:-.04em;margin-top:12px;max-width:11ch}
- .moments-intro-photo{grid-column:1;grid-row:2;aspect-ratio:4/3}
- .moments-intro-photo>img{object-position:50% 60%}
- .moments-intro-aside{grid-column:1;grid-row:3;border-top:0;padding-top:0}
+ .moments-intro h1{font-size:clamp(25px,7vw,36px);line-height:1.12}
+ .moments-intro h1 i{font-size:clamp(52px,14.5vw,82px);line-height:1.02;margin-top:12px;max-width:12ch;margin-inline:auto}
+ .moments-intro-photo>img{object-position:50% 27%}
  .moments-intro-note{font-size:17px;line-height:1.7;max-width:34ch}
  .moments-discover{margin-top:16px}
  .moment-film-inner{padding:260px 24px calc(112px + env(safe-area-inset-bottom,0px))}
@@ -69,36 +62,31 @@
  .moment-film--pareja .moment-video{object-position:36% 32%}
 }
 @media(max-width:360px){
- .moments-intro{width:calc(100% - 40px);gap:22px}
+ .moments-intro{padding-inline:20px;gap:22px}
  .moment-film-inner{padding-inline:20px}
  .moment-copy h2{font-size:37px}
 }
-/* Cada momento es una página editorial: título amplio, película central y notas al margen.
-   La composición se hereda al agregar nuevos artículos, sin reglas por producto. */
+/* En computadora, el video ocupa media escena y se funde con el texto.
+   La alternancia también se aplica a los momentos que se agreguen después. */
 @media(min-width:761px){
- .moment-film{background:var(--paper);color:var(--ink)}
- .moment-film:nth-child(even){background:#eee7da}
- .moment-film-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px) minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start;gap:36px 48px;width:min(calc(100% - 120px),1400px);min-height:0;margin-inline:auto;padding:72px 0 88px}
- .moment-copy{display:contents}
- .moment-copy>.eyebrow{grid-column:1/-1;grid-row:1;margin:0;padding-top:18px;border-top:1px solid #bdb19b;font-size:10px;letter-spacing:.18em;color:var(--terracotta)}
- .moment-copy h2{grid-column:1/-1;grid-row:2;margin:0;max-width:none;text-align:center;font-size:clamp(64px,7.4vw,108px);line-height:1.01;color:var(--ink);letter-spacing:-.035em}
- .moment-copy h2 i{color:var(--olive)}
- .moment-film .moment-media{position:relative;inset:auto;grid-column:2;grid-row:3;justify-self:center;width:100%;max-width:420px;height:auto;aspect-ratio:9/16;box-shadow:none}
- .moment-film .moment-video{object-fit:contain;object-position:50% 50%}
- .moment-film .moment-media::after{display:none}
- .moment-copy .moment-description{grid-column:3;grid-row:3;align-self:center;justify-self:start;max-width:25ch;margin:0;padding-top:22px;border-top:1px solid #bdb19b;font-size:18px;line-height:1.85;color:#6d6257}
- .moment-wordmark{grid-column:1;grid-row:3;align-self:end;justify-self:end;margin:0 0 14px;font-size:22px;color:var(--ink);opacity:.65}
- .moment-film:nth-child(even) .moment-description{grid-column:1;justify-self:end}
- .moment-film:nth-child(even) .moment-wordmark{grid-column:3;justify-self:start}
+ .moment-film{--moment-ground:#28221c;background:var(--moment-ground)}
+ .moment-film:nth-child(even){--moment-ground:#2c3026}
+ .moment-film-inner{min-height:clamp(660px,100svh,1000px);align-items:center;padding:80px clamp(32px,5vw,110px)}
+ .moment-film .moment-media{inset:0 0 0 auto;width:50%;height:100%}
+ .moment-film .moment-media::after{background:linear-gradient(90deg,var(--moment-ground),transparent 38%),linear-gradient(180deg,#17130d22,transparent 30%,#17130d33)}
+ .moment-copy{width:44%;max-width:600px}
+ .moment-copy>.eyebrow{font-size:10px;letter-spacing:.19em;margin:0 0 32px;color:#d5c29f}
+ .moment-copy h2{font-size:clamp(40px,4.6vw,84px);line-height:1.08;letter-spacing:-.025em;margin:0 0 30px;text-wrap:balance}
+ .moment-copy h2 i{color:#e8d4b0}
+ .moment-copy .moment-description{font-size:clamp(17px,1.35vw,21px);line-height:1.8;max-width:32ch;color:#e2d9ca}
+ .moment-wordmark{margin-top:36px;font-size:22px;color:#e8d4b0;opacity:.55}
+ .moment-film:nth-child(even) .moment-media{inset:0 auto 0 0}
+ .moment-film:nth-child(even) .moment-media::after{background:linear-gradient(270deg,var(--moment-ground),transparent 38%),linear-gradient(180deg,#17130d22,transparent 30%,#17130d33)}
+ .moment-film:nth-child(even) .moment-copy{margin-left:auto}
 }
-@media(min-width:761px) and (max-width:1100px){
- .moment-film-inner{grid-template-columns:minmax(0,1fr) minmax(0,340px) minmax(0,1fr);width:calc(100% - 64px);gap:30px 28px;padding-block:56px 68px}
- .moment-copy h2{font-size:clamp(52px,6.8vw,76px)}
- .moment-copy .moment-description{font-size:16px;line-height:1.8;padding-top:18px}
- .moment-wordmark{font-size:19px}
-}
-@media(min-width:761px) and (min-resolution:2dppx){
- .moment-film .moment-media{max-width:360px}
+@media(min-width:761px) and (max-width:1050px){
+ .moment-copy h2{font-size:clamp(36px,4.5vw,48px)}
+ .moment-copy .moment-description{font-size:17px}
 }
 @media print{
  .moment-film{break-inside:avoid}
