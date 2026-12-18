@@ -63,6 +63,7 @@ parts = [f'''<!doctype html>
 <link rel="stylesheet" href="../assets/css/menu-3.css?v=20261204-menu3-final">
 <link rel="stylesheet" href="../assets/css/menu-specials.css?v=20261214-unico">
 <script defer src="../assets/js/main.js?v=20261208-film"></script>
+<script defer src="../assets/js/seasonal-config.js?v=20261202"></script><script defer src="../assets/js/seasonal.js?v=momentos-menu"></script>
 <link rel="stylesheet" href="../assets/css/menu-pdf.css?v=20261203-solo-carta"><script defer src="../assets/js/menu-pdf.js?v=20261214-unico"></script>
 <link rel="stylesheet" href="../assets/css/chapter-immersion.css?v=20261214-unico"><script defer src="../assets/js/home-motion.js?v=20261208-mobile"></script><script defer src="../assets/js/chapter-immersion.js?v=20261214-unico"></script>
 </head>

@@ -217,7 +217,7 @@ document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Da
 // Profundidad de los capítulos, accesos de visita y categorías activas.
 (() => {
   if (!document.body.classList.contains('chapter-page')) return;
-  const intro = document.querySelector('.chapter-intro');
+  const intro = document.querySelector('.chapter-intro, .moments-intro');
   const bar = document.querySelector('.mobile-visit-bar');
   const footer = document.querySelector('.footer');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');

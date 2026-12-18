@@ -69,3 +69,9 @@ Identidad aplicada a las cinco páginas con la paleta y el logo de `MARCA/`. Con
 El único interruptor está en `assets/js/seasonal-config.js`: cambia `enabled: true` a `enabled: false` para quitar tanto la nevada como la nieve acumulada en las cinco páginas. Guarda y recarga la página (publica el cambio si estás viendo el sitio en línea).
 
 La implementación está aislada en `assets/js/seasonal.js` y `assets/css/seasonal.css`; con el interruptor apagado no se carga ese CSS ni se agregan adornos. La nevada respeta la preferencia de movimiento reducido del sistema. No hay botón flotante de pausa.
+
+## Momentos en video
+
+`pages/galeria.html` presenta cuatro videos verticales alojados en el R2 público de Norela: `CenaRomantica.mp4`, `PlaticaChismesitoConCafe.mp4`, `Saxsofon2.mp4` y `ParejaDisfutando.mp4`. Las fuentes se asignan al acercarse a pantalla. Solo se reproduce el video visible; al salir o cambiar de pestaña se pausa. Todos permanecen silenciados y se pueden pausar manualmente. Con movimiento reducido, se muestran los fotogramas hasta elegir **Ver momento**.
+
+La presentación está en `assets/css/moments-film.css` y el control de reproducción en `assets/js/moments-film.js`. Los fotogramas de espera de `assets/img/momentos/` provienen de los mismos videos. La carta también carga el interruptor navideño existente; sus adornos se conservan al regenerarla con `python scripts/build-menu.py`.

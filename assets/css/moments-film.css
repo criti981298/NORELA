@@ -1,0 +1,70 @@
+/* Cuatro escenas reales. El formato vertical conserva a las personas en cuadro. */
+.moments-page .site-header{position:relative;background:var(--paper);color:var(--ink);--control-bg:transparent;--control-hover:#d9cdb74d;--control-active:#d9cdb759;--control-border:var(--line);--control-text:var(--ink)}
+.moments-page .nav{border-color:var(--line)}
+.moments-page .site-menu a[aria-current],.moments-page .site-menu a:hover{color:var(--terracotta)}
+.moments-page .site-menu .nav-visit{border-color:var(--line)}
+.moments-page .menu-toggle>span:not(.menu-label){background:var(--ink)}
+.moments-page .site-header a:focus-visible{outline-color:var(--terracotta)}
+.moments-intro{display:grid;grid-template-columns:1.4fr 1fr;gap:0 8%;align-items:end;padding-block:68px 62px}
+.moments-intro>.eyebrow{grid-column:1/-1;color:var(--terracotta);font-size:10px;letter-spacing:.18em;margin-bottom:30px}
+.moments-intro h1{font-size:clamp(52px,6.8vw,96px);line-height:1.05;letter-spacing:-.035em;margin:0}
+.moments-intro h1 i{color:var(--olive)}
+.moments-intro-note{font-size:21px;line-height:1.65;max-width:28ch;margin:0 0 4px;color:#6d6257}
+.moments-discover{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:18px;margin-top:36px;min-height:44px;font-size:13px;letter-spacing:.04em;color:var(--olive)}
+.moments-discover>span{height:28px;width:1px;background:linear-gradient(transparent,currentColor)}
+.moments-films{scroll-margin-top:20px}
+.moment-film{background:#eee7da;color:var(--ink)}
+.moment-film--charla{background:var(--olive);color:var(--paper)}
+.moment-film--saxofon{background:#302720;color:var(--paper)}
+.moment-film--pareja{background:var(--paper)}
+.moment-film-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:center;padding-block:64px}
+.moment-media{position:relative;justify-self:center;width:min(100%,46.125svh,430px);aspect-ratio:9/16;margin:0;overflow:hidden;isolation:isolate;background:#201b16}
+.moment-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.moment-film:nth-child(even) .moment-media{grid-column:2;grid-row:1}
+.moment-film:nth-child(even) .moment-copy{grid-column:1;grid-row:1;justify-self:center}
+.moment-copy{min-width:0;max-width:480px;padding-block:24px}
+.moment-copy>.eyebrow{font-size:10px;line-height:1.6;letter-spacing:.17em;color:var(--terracotta);margin-bottom:28px}
+.moment-copy h2{font-size:clamp(42px,4.6vw,68px);line-height:1.06;letter-spacing:-.025em;margin-bottom:26px;text-wrap:balance}
+.moment-copy h2 i{color:var(--olive)}
+.moment-copy .moment-description{font-size:19px;line-height:1.75;max-width:32ch;margin:0;color:#6d6257;text-wrap:pretty}
+.moment-film--charla .moment-copy>.eyebrow,.moment-film--saxofon .moment-copy>.eyebrow{color:#ede1ca}
+.moment-film--charla h2 i,.moment-film--saxofon h2 i{color:#e8d4b0}
+.moment-film--charla .moment-description,.moment-film--saxofon .moment-description{color:#f0e9dc}
+.moment-wordmark{display:block;margin-top:36px;font:24px/1.8 'Beth Ellen',cursive;opacity:.7}
+.moment-playback{position:absolute;z-index:4;right:18px;bottom:18px;min-height:44px;padding:10px 16px;border:1px solid #fff8;border-radius:2px;background:#211b16d9;color:#fffaf2;font:14px/1.5 var(--sans);cursor:pointer}
+.moment-playback[hidden]{display:none}
+.moment-playback:focus-visible{outline:2px solid #fffaf2;outline-offset:4px}
+.moments-page .chapter-invitation{background:var(--olive)}
+@media(max-width:1050px) and (min-width:761px){
+ .moments-intro{gap:0 6%}
+ .moments-intro-note{font-size:18px}
+ .moment-film-inner{gap:7%;padding-block:48px}
+ .moment-copy h2{font-size:44px}
+ .moment-copy .moment-description{font-size:17px}
+}
+@media(max-width:760px){
+ .moments-page .site-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
+ .moments-intro{display:block;width:calc(100% - 48px);padding-block:46px 42px}
+ .moments-intro>.eyebrow{font-size:9px;margin-bottom:24px}
+ .moments-intro h1{font-size:clamp(42px,11.5vw,62px);margin-bottom:24px}
+ .moments-intro-note{font-size:18px;line-height:1.65;max-width:32ch}
+ .moments-discover{margin-top:22px}
+ .moment-film-inner{display:flex;flex-direction:column;width:100%;gap:0;padding:0}
+ .moment-media{width:100%;aspect-ratio:9/16;max-width:none}
+ .moment-copy,.moment-film:nth-child(even) .moment-copy{align-self:stretch;max-width:none;padding:30px 24px 42px}
+ .moment-copy>.eyebrow{font-size:9px;margin-bottom:18px;letter-spacing:.14em}
+ .moment-copy h2{font-size:clamp(36px,10.4vw,48px);line-height:1.08;margin-bottom:20px;max-width:19ch}
+ .moment-copy .moment-description{font-size:17px;line-height:1.7;max-width:36ch}
+ .moment-wordmark{font-size:19px;margin-top:24px}
+ .moment-playback{right:18px;bottom:18px;font-size:14px}
+ .moments-page.has-visit-bar .moment-playback{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){
+ .moments-intro{width:calc(100% - 40px)}
+ .moment-copy{padding-inline:20px}
+ .moment-copy h2{font-size:35px}
+}
+@media print{
+ .moment-playback{display:none!important}
+ .moment-film-inner{break-inside:avoid}
+}
