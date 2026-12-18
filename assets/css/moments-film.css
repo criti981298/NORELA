@@ -12,35 +12,61 @@
 .moments-intro-note{font-size:21px;line-height:1.65;max-width:28ch;margin:0 0 4px;color:#6d6257}
 .moments-discover{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:18px;margin-top:36px;min-height:44px;font-size:13px;letter-spacing:.04em;color:var(--olive)}
 .moments-discover>span{height:28px;width:1px;background:linear-gradient(transparent,currentColor)}
+
+/* 01 · Media sección: una escena grande junto a la invitación. */
 .moments-films{scroll-margin-top:20px}
-.moment-film{background:#eee7da;color:var(--ink)}
-.moment-film--charla{background:var(--olive);color:var(--paper)}
-.moment-film--saxofon{background:#302720;color:var(--paper)}
-.moment-film--pareja{background:var(--paper)}
-.moment-film-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10%;align-items:center;padding-block:64px}
-.moment-media{position:relative;justify-self:center;width:min(100%,46.125svh,430px);aspect-ratio:9/16;margin:0;overflow:hidden;isolation:isolate;background:#201b16}
+.moment-film{position:relative;isolation:isolate;overflow:hidden;background:#eee7da;color:var(--ink)}
+.moment-film-inner{position:relative;width:100%;max-width:none;margin:0;padding:0}
+.moment-media{position:relative;width:100%;margin:0;overflow:hidden;isolation:isolate;background:#201b16}
 .moment-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.moment-film:nth-child(even) .moment-media{grid-column:2;grid-row:1}
-.moment-film:nth-child(even) .moment-copy{grid-column:1;grid-row:1;justify-self:center}
-.moment-copy{min-width:0;max-width:480px;padding-block:24px}
+.moment-copy{position:relative;z-index:3;min-width:0}
 .moment-copy>.eyebrow{font-size:10px;line-height:1.6;letter-spacing:.17em;color:var(--terracotta);margin-bottom:28px}
-.moment-copy h2{font-size:clamp(42px,4.6vw,68px);line-height:1.06;letter-spacing:-.025em;margin-bottom:26px;text-wrap:balance}
+.moment-copy h2{font-size:clamp(44px,4.8vw,72px);line-height:1.06;letter-spacing:-.025em;margin-bottom:26px;text-wrap:balance}
 .moment-copy h2 i{color:var(--olive)}
 .moment-copy .moment-description{font-size:19px;line-height:1.75;max-width:32ch;margin:0;color:#6d6257;text-wrap:pretty}
+.moment-wordmark{display:block;margin-top:32px;font:24px/1.8 'Beth Ellen',cursive;opacity:.7}
+.moment-film--cena .moment-film-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.moment-film--cena .moment-media{height:100svh;min-height:680px}
+.moment-film--cena .moment-video{object-position:50% 25%}
+.moment-film--cena .moment-copy{padding:clamp(32px,5vw,84px);max-width:700px}
+
+/* 02 · Fondo vivo: texto sobre la luz y la conversación. */
+.moment-film--charla{background:#201b16;color:var(--paper)}
+.moment-film--charla .moment-film-inner{min-height:100svh;display:flex;align-items:flex-end;padding:clamp(64px,7vw,110px) 7%}
+.moment-film--charla .moment-media{position:absolute;inset:0;height:100%}
+.moment-film--charla .moment-video{object-position:50% 45%}
+.moment-film--charla .moment-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#17130d11,transparent 28%,#17130d55 52%,#17130df0),linear-gradient(90deg,#17130d80,transparent 75%)}
+.moment-film--charla .moment-copy{max-width:680px}
 .moment-film--charla .moment-copy>.eyebrow,.moment-film--saxofon .moment-copy>.eyebrow{color:#ede1ca}
 .moment-film--charla h2 i,.moment-film--saxofon h2 i{color:#e8d4b0}
 .moment-film--charla .moment-description,.moment-film--saxofon .moment-description{color:#f0e9dc}
-.moment-wordmark{display:block;margin-top:36px;font:24px/1.8 'Beth Ellen',cursive;opacity:.7}
-.moment-playback{position:absolute;z-index:4;right:18px;bottom:18px;min-height:44px;padding:10px 16px;border:1px solid #fff8;border-radius:2px;background:#211b16d9;color:#fffaf2;font:14px/1.5 var(--sans);cursor:pointer}
-.moment-playback[hidden]{display:none}
-.moment-playback:focus-visible{outline:2px solid #fffaf2;outline-offset:4px}
+
+/* 03 · Cartel de una noche: tipografía protagonista y una gran película central. */
+.moment-film--saxofon{background:#28211c;color:var(--paper)}
+.moment-film--saxofon .moment-film-inner{display:flex;flex-direction:column;align-items:center;gap:40px;padding-top:76px}
+.moment-film--saxofon .moment-copy{max-width:1000px;padding-inline:36px;text-align:center}
+.moment-film--saxofon .moment-copy h2{font-size:clamp(56px,6.8vw,96px);max-width:16ch;margin-inline:auto}
+.moment-film--saxofon .moment-description{max-width:38ch;margin-inline:auto}
+.moment-film--saxofon .moment-wordmark{margin-top:22px}
+.moment-film--saxofon .moment-media{width:min(88vw,960px);aspect-ratio:3/4}
+.moment-film--saxofon .moment-video{object-position:50% 30%}
+
+/* 04 · Una ventana amplia, con un pie editorial que se asoma al momento. */
+.moment-film--pareja{background:var(--paper)}
+.moment-film--pareja .moment-film-inner{padding-bottom:64px}
+.moment-film--pareja .moment-media{height:90svh;min-height:700px}
+.moment-film--pareja .moment-video{object-position:50% 35%}
+.moment-film--pareja .moment-copy{width:min(620px,86%);margin:-104px 7% 0 auto;padding:40px 44px;background:var(--paper);box-shadow:0 18px 50px #30272012}
+.moment-film--pareja .moment-copy h2{font-size:clamp(44px,4.3vw,62px)}
+.moment-film--pareja .moment-wordmark{margin-top:24px}
 .moments-page .chapter-invitation{background:var(--olive)}
+
 @media(max-width:1050px) and (min-width:761px){
  .moments-intro{gap:0 6%}
  .moments-intro-note{font-size:18px}
- .moment-film-inner{gap:7%;padding-block:48px}
- .moment-copy h2{font-size:44px}
- .moment-copy .moment-description{font-size:17px}
+ .moment-copy h2{font-size:48px}
+ .moment-copy .moment-description{font-size:18px}
+ .moment-film--cena .moment-copy{padding:40px 32px}
 }
 @media(max-width:760px){
  .moments-page .site-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
@@ -49,22 +75,38 @@
  .moments-intro h1{font-size:clamp(42px,11.5vw,62px);margin-bottom:24px}
  .moments-intro-note{font-size:18px;line-height:1.65;max-width:32ch}
  .moments-discover{margin-top:22px}
- .moment-film-inner{display:flex;flex-direction:column;width:100%;gap:0;padding:0}
- .moment-media{width:100%;aspect-ratio:9/16;max-width:none}
- .moment-copy,.moment-film:nth-child(even) .moment-copy{align-self:stretch;max-width:none;padding:30px 24px 42px}
- .moment-copy>.eyebrow{font-size:9px;margin-bottom:18px;letter-spacing:.14em}
- .moment-copy h2{font-size:clamp(36px,10.4vw,48px);line-height:1.08;margin-bottom:20px;max-width:19ch}
+ .moment-copy>.eyebrow{font-size:9px;margin-bottom:20px;letter-spacing:.14em}
+ .moment-copy h2{font-size:clamp(38px,11.5vw,52px);line-height:1.07;margin-bottom:22px;max-width:19ch}
  .moment-copy .moment-description{font-size:17px;line-height:1.7;max-width:36ch}
  .moment-wordmark{font-size:19px;margin-top:24px}
- .moment-playback{right:18px;bottom:18px;font-size:14px}
- .moments-page.has-visit-bar .moment-playback{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .moment-film--cena .moment-film-inner{display:block}
+ .moment-film--cena .moment-media{height:100svh;min-height:600px}
+ .moment-film--cena .moment-video{object-position:50% 35%}
+ .moment-film--cena .moment-copy{padding:34px 24px 44px}
+ .moment-film--charla .moment-film-inner{min-height:100svh;padding:260px 24px calc(112px + env(safe-area-inset-bottom,0px))}
+ .moment-film--charla .moment-video{object-position:50% 50%}
+ .moment-film--charla .moment-media::after{background:linear-gradient(180deg,#17130d11,transparent 25%,#17130d55 48%,#17130df5)}
+ .moment-film--saxofon .moment-film-inner{gap:30px;padding-top:52px}
+ .moment-film--saxofon .moment-copy{padding-inline:24px}
+ .moment-film--saxofon .moment-copy h2{font-size:clamp(44px,12.5vw,58px);max-width:16ch}
+ .moment-film--saxofon .moment-media{width:100%;height:110svh;min-height:660px;aspect-ratio:auto}
+ .moment-film--saxofon .moment-video{object-position:50% 35%}
+ .moment-film--pareja .moment-film-inner{padding-bottom:44px}
+ .moment-film--pareja .moment-media{height:100svh;min-height:640px}
+ .moment-film--pareja .moment-video{object-position:36% 32%}
+ .moment-film--pareja .moment-copy{width:calc(100% - 40px);margin:-64px 20px 0;padding:28px 24px}
+ .moment-film--pareja .moment-copy h2{font-size:clamp(38px,11.5vw,52px)}
 }
 @media(max-width:360px){
  .moments-intro{width:calc(100% - 40px)}
- .moment-copy{padding-inline:20px}
- .moment-copy h2{font-size:35px}
+ .moment-film--cena .moment-copy,.moment-film--charla .moment-film-inner,.moment-film--saxofon .moment-copy{padding-inline:20px}
+ .moment-film--pareja .moment-copy{width:calc(100% - 32px);margin-inline:16px;padding-inline:20px}
+ .moment-copy h2{font-size:37px}
+ .moment-film--pareja .moment-copy h2{font-size:36px}
 }
 @media print{
- .moment-playback{display:none!important}
- .moment-film-inner{break-inside:avoid}
+ .moment-film{break-inside:avoid}
+ .moment-film--charla .moment-media{position:relative;height:600px}
+ .moment-film--charla .moment-film-inner{display:block;padding:0}
+ .moment-film--charla .moment-copy{padding:32px}
 }

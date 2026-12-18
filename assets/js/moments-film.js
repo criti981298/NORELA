@@ -5,9 +5,7 @@
   const videos = [...document.querySelectorAll('[data-moment-video]')];
   if (!videos.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const ratios = new Map(videos.map(video => [video, 0]));
-  const pausedByUser = new WeakSet();
-  const allowedByUser = new WeakSet();
+  const visible = new Map(videos.map(video => [video, { pixels: 0, height: 0 }]));
   const pending = new WeakSet();
   let current = null;
   let frame = 0;
@@ -24,38 +22,31 @@
     video.preload = 'metadata';
     video.load();
   };
-  const control = video => {
-    const button = video.parentElement.querySelector('.moment-playback');
-    button.hidden = (ratios.get(video) || 0) === 0;
-    button.textContent = video.paused ? 'Ver momento' : 'Pausar';
-    button.setAttribute('aria-label', `${video.paused ? 'Reproducir' : 'Pausar'} video: ${video.getAttribute('aria-label')}`);
-  };
   const play = video => {
     if (!video.paused || pending.has(video)) return;
     load(video);
     silence(video);
     pending.add(video);
     video.play().then(() => {
-      if (current !== video || document.hidden || pausedByUser.has(video)) video.pause();
-      control(video);
+      if (current !== video || document.hidden || reduced.matches) video.pause();
     }).catch(() => {
-      // Si el dispositivo exige un gesto, el mismo control permite iniciar el momento.
-      control(video);
+      // Si el dispositivo restringe la reproducción automática, se conserva el fotograma.
     }).finally(() => pending.delete(video));
   };
   const sync = () => {
     frame = 0;
-    const candidates = document.hidden ? [] : videos.filter(video =>
-      (ratios.get(video) || 0) >= .45 && !pausedByUser.has(video) &&
-      (!reduced.matches || allowedByUser.has(video)));
+    const candidates = document.hidden || reduced.matches ? [] : videos.filter(video => {
+      const { pixels, height } = visible.get(video);
+      // Las escenas grandes se valoran respecto a la pantalla, no a su altura completa.
+      return pixels > 0 && pixels >= Math.min(height, innerHeight) * .45;
+    });
     candidates.sort((a, b) => {
       const distance = video => Math.abs(video.getBoundingClientRect().top + video.clientHeight / 2 - innerHeight / 2);
       return distance(a) - distance(b);
     });
     current = candidates[0] || null;
     videos.forEach(video => {
-      if (video !== current) { video.pause(); control(video); }
-      else if (reduced.matches || pausedByUser.has(video)) control(video);
+      if (video !== current) video.pause();
     });
     if (current) play(current);
   };
@@ -64,21 +55,6 @@
   videos.forEach(video => {
     silence(video);
     video.addEventListener('volumechange', () => silence(video));
-    video.addEventListener('play', () => control(video));
-    video.addEventListener('pause', () => control(video));
-    video.parentElement.querySelector('.moment-playback').addEventListener('click', () => {
-      if (!video.paused) {
-        pausedByUser.add(video);
-        if (current === video) current = null;
-        video.pause();
-      } else {
-        pausedByUser.delete(video);
-        allowedByUser.add(video);
-        current = video;
-        videos.forEach(other => { if (other !== video) other.pause(); });
-        play(video);
-      }
-    });
   });
   if ('IntersectionObserver' in window) {
     const preload = new IntersectionObserver(entries => {
@@ -89,15 +65,21 @@
       });
     }, { rootMargin: '280px 0px' });
     const visibility = new IntersectionObserver(entries => {
-      entries.forEach(({ target, intersectionRatio }) => ratios.set(target, intersectionRatio));
+      entries.forEach(entry => visible.set(entry.target, {
+        pixels: entry.intersectionRect.height,
+        height: entry.boundingClientRect.height,
+      }));
       queue();
-    }, { threshold: [0, .01, .2, .45, .65, .85, 1] });
+    }, { threshold: Array.from({ length: 21 }, (_, index) => index / 20) });
     videos.forEach(video => { preload.observe(video); visibility.observe(video); });
   } else {
     const measure = () => {
       videos.forEach(video => {
         const rect = video.getBoundingClientRect();
-        ratios.set(video, Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0)) / rect.height);
+        visible.set(video, {
+          pixels: Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0)),
+          height: rect.height,
+        });
       });
       queue();
     };

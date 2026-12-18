@@ -72,6 +72,6 @@ La implementación está aislada en `assets/js/seasonal.js` y `assets/css/season
 
 ## Momentos en video
 
-`pages/galeria.html` presenta cuatro videos verticales alojados en el R2 público de Norela: `CenaRomantica.mp4`, `PlaticaChismesitoConCafe.mp4`, `Saxsofon2.mp4` y `ParejaDisfutando.mp4`. Las fuentes se asignan al acercarse a pantalla. Solo se reproduce el video visible; al salir o cambiar de pestaña se pausa. Todos permanecen silenciados y se pueden pausar manualmente. Con movimiento reducido, se muestran los fotogramas hasta elegir **Ver momento**.
+`pages/galeria.html` presenta cuatro videos verticales alojados en el R2 público de Norela: `CenaRomantica.mp4`, `PlaticaChismesitoConCafe.mp4`, `Saxsofon2.mp4` y `ParejaDisfutando.mp4`. Las fuentes se asignan al acercarse a pantalla. Solo se reproduce el video visible; al salir o cambiar de pestaña se pausa. Todos permanecen silenciados, sin botones de reproducción o pausa. Con movimiento reducido, se muestran los fotogramas estáticos. La cena ocupa media sección, la charla se presenta como fondo, el saxofón como un gran cartel central y la pareja como una ventana con un pie editorial superpuesto.
 
 La presentación está en `assets/css/moments-film.css` y el control de reproducción en `assets/js/moments-film.js`. Los fotogramas de espera de `assets/img/momentos/` provienen de los mismos videos. La carta también carga el interruptor navideño existente; sus adornos se conservan al regenerarla con `python scripts/build-menu.py`.
