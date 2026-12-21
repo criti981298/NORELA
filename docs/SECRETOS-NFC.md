@@ -29,7 +29,7 @@ Necesitas una cuenta de Cloudflare con Pages, D1 y Access, y una cuenta de Twili
 2. Ejecuta `npx wrangler login` en tu terminal para conectar tu cuenta de Cloudflare.
 3. Crea la base con `npx wrangler d1 create norela-secretos`. Sustituye **solo** el UUID de ejemplo `database_id` en `wrangler.jsonc` por el UUID real. Conserva `binding: DB`.
 4. Aplica el esquema con `npm run db:remote`. Este comando modifica la base remota seleccionada; verifica que el UUID corresponde al entorno correcto. Para una base local aislada usa `npm run db:local`.
-5. En Pages configura compilación `npm run build:cloudflare` y salida `dist`. `.node-version` selecciona Node 24 y el comando ejecuta `npm ci --include=dev` antes de compilar. Vincula la D1 anterior como `DB` en producción. Si mantienes previews, usa una base distinta y un origen de prueba propio.
+5. En Pages configura compilación `npm ci && npm run build` y salida `dist`. `.node-version` y `package.json` seleccionan Node 24; `.npmrc` asegura la instalación de esbuild y Wrangler incluso bajo `NODE_ENV=production`. Vincula la D1 anterior como `DB` en producción. Si mantienes previews, usa una base distinta y un origen de prueba propio.
 6. En Pages configura las variables y secretos de la tabla siguiente. No copies credenciales en HTML, JavaScript público, un repositorio o un chat.
 7. Configura Access y el primer administrador como se explica abajo. Ejecuta las verificaciones y despliega mediante la integración Git de Pages o `npx wrangler pages deploy dist --project-name norela-am7` desde la cuenta correcta. Si el proyecto Pages tiene otro nombre, usa ese nombre y ajusta `wrangler.jsonc`.
 
@@ -55,7 +55,7 @@ Para desarrollo, copia `.dev.vars.example` a `.dev.vars`, completa tus variables
 
 ### Si la publicación muestra «Could not resolve jose» o «libphonenumber-js/max»
 
-Si aparece `No build command specified. Skipping build step`, Pages está intentando compilar Functions sin ejecutar la instalación y preparación del proyecto. En Cloudflare abre **Workers & Pages → norela-am7 → Settings → Builds & deployments → Build configurations**, establece **Build command** en `npm run build:cloudflare`, conserva **Build output directory** en `dist` y la raíz del repositorio sin subcarpeta. Guarda y reintenta el despliegue. El comando se configura en Pages; añadir un script a `package.json` no hace que un campo de compilación vacío lo ejecute automáticamente. Conserva las importaciones de autenticación y normalización telefónica: sus dependencias deben instalarse, no excluirse del bundle.
+Si aparece `No build command specified. Skipping build step`, Pages está intentando compilar Functions sin ejecutar la instalación y preparación del proyecto. En Cloudflare abre **Workers & Pages → norela-am7 → Settings → Builds & deployments → Build configurations**, establece **Build command** en `npm ci && npm run build`, conserva **Build output directory** en `dist` y la raíz del repositorio sin subcarpeta. Guarda y reintenta el despliegue. El comando se configura en Pages; añadir un script a `package.json` no hace que un campo de compilación vacío lo ejecute automáticamente. Conserva las importaciones de autenticación y normalización telefónica: sus dependencias deben instalarse, no excluirse del bundle. `jose` y `libphonenumber-js` deben estar en `dependencies` y sus versiones deben coincidir con `package-lock.json`.
 
 ## Acceso del equipo
 
@@ -129,7 +129,19 @@ El servicio recibe `POST https://nfc-verifier/verify` con `{stickerId,url}` desd
 
 ## Pruebas y comprobaciones de salida
 
-Ejecuta `npm test`, `npm run check` y `npm run build`. Las pruebas utilizan SQLite real con las mismas migraciones y triggers: una identidad entre sesiones, límites concurrentes, presupuesto, origen, permisos, modificación de descuentos, QR vencidos/rotados, canje simultáneo, pausa, proximidad, colección y fallos cerrados de autenticación dinámica. El proveedor de SMS se sustituye solo dentro de las pruebas automatizadas.
+Para comprobar instalación, pruebas y compilación completa con Node 24, ejecuta desde la raíz del proyecto:
+
+```sh
+npm ci
+npm test
+npm run check
+npm run build
+npx wrangler pages functions build functions --outdir=.wrangler/functions-check
+```
+
+La verificación se realizó también en una copia aislada que no tenía `node_modules`, usando Node 24.21.0 y `NODE_ENV=production`: los cinco comandos terminaron correctamente y pasaron las 22 pruebas. El Worker generado incluye `jose` y `libphonenumber-js`, sin importaciones externas pendientes. `.npmrc` conserva las herramientas de compilación en ese entorno; las versiones de las dependencias se mantienen fijadas y sincronizadas con el lockfile.
+
+Las pruebas utilizan SQLite real con las mismas migraciones y triggers: una identidad entre sesiones, límites concurrentes, presupuesto, origen, permisos, modificación de descuentos, QR vencidos/rotados, canje simultáneo, pausa, proximidad, colección y fallos cerrados de autenticación dinámica. El proveedor de SMS se sustituye solo dentro de las pruebas automatizadas.
 
 Se comprobó además el recorrido en Chromium con viewports móviles y de escritorio: carta, OTP de prueba, persistencia, QR, canje, recuperación y edición del panel. Se compilaron Functions y se aplicaron las migraciones con Wrangler/D1 local. No se enviaron SMS reales ni se probaron etiquetas físicas o Cloudflare Access contra una cuenta de producción. Antes de repartir stickers, comprueba con tus cuentas reales: inicio de sesión del personal, entrega de SMS, lectura NFC en Android/iPhone, permisos de ubicación/cámara, QR en caja y respuesta de un NFC revocado.
 
