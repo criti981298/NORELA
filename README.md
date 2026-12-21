@@ -1,7 +1,7 @@
 # NORELA — Sitio web de cafetería
 
 ## Arquitectura
-Sitio estático **multipágina** con **HTML + CSS + JavaScript puro**, sin Node, frameworks, bundler ni compilación. Se diseñó para preservar el método de trabajo con repositorios GitHub y Cloudflare Pages usado en los sitios anteriores. Es una **base nueva**, no una copia exacta de un repositorio previo que no estaba adjunto.
+Sitio público **multipágina** con **HTML + CSS + JavaScript puro**. La navegación pública sigue siendo estática. **Los secretos de Norela** agrega un módulo independiente con Cloudflare Pages Functions, D1 y una compilación de sus dos entradas JavaScript. No aparece en la navegación, el footer ni un sitemap.
 
 ```text
 NORELA/
@@ -49,7 +49,7 @@ Esta función necesita servir la página por HTTP/HTTPS (usa el servidor local i
 1. Crea un repositorio GitHub, por ejemplo `norela`, y sube **el contenido de esta carpeta** a la raíz del repositorio.
 2. Cloudflare > Workers & Pages > Crear > Pages > Conectar con Git.
 3. Selecciona el repositorio y rama `main`.
-4. **Framework preset:** Ninguno. **Comando de compilación:** dejar vacío. **Directorio de salida:** `/` (raíz del repositorio; en interfaces que no acepten `/`, usa `.`).
+4. **Framework preset:** Ninguno. **Comando de compilación:** `npm run build`. **Directorio de salida:** `dist`. Usa Node 24 y `npm ci`. El servidor, las migraciones, las pruebas y los archivos de configuración no se copian al contenido público.
 5. Despliega. Cloudflare entregará `index.html` como página principal y las rutas `pages/*.html`.
 6. El dominio personalizado y la integración de formularios se configuran en etapas posteriores.
 
@@ -77,3 +77,11 @@ La implementación está aislada en `assets/js/seasonal.js` y `assets/css/season
 El bucle de cena se regenera con `python scripts/prepare-cena-loop.py` (requiere FFmpeg).
 
 La presentación está en `assets/css/moments-film.css` y el control de reproducción en `assets/js/moments-film.js`. Los fotogramas de espera de `assets/img/momentos/` provienen de los mismos videos. La carta también carga el interruptor navideño existente; sus adornos se conservan al regenerarla con `python scripts/build-menu.py`.
+
+## Los secretos de Norela
+
+La experiencia NFC se sirve exclusivamente en `/secreto/{identificador}`; el equipo trabaja en `/privado/secretos`. No hay campañas, premios ni descuentos de ejemplo en producción. La base inicia con las promociones pausadas y los accesos del equipo se rechazan hasta configurar autenticación.
+
+Consulta [la guía de instalación, seguridad y operación](docs/SECRETOS-NFC.md) para crear la base D1, aplicar las migraciones, conectar Twilio Verify y Cloudflare Access, configurar las credenciales privadas y programar los stickers. La implementación está en `server/`, `functions/`, `migrations/`, `assets/css/secretos.css` y `assets/js/secretos*.js`.
+
+Validación local: `npm ci`, `npm test`, `npm run check`, `npm run build`. Para iniciar Functions: configura `.dev.vars` desde `.dev.vars.example`, ejecuta `npm run db:local` y después `npm run dev`. El servidor HTTP estático habitual permite revisar el sitio público, pero no reemplaza el backend de los secretos.

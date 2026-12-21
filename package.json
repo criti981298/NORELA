@@ -1,0 +1,23 @@
+{
+  "name": "norela-secretos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-secret.mjs",
+    "dev": "npm run build && wrangler pages dev dist",
+    "test": "node --test tests/secretos.test.mjs",
+    "db:local": "wrangler d1 migrations apply norela-secretos --local",
+    "db:remote": "wrangler d1 migrations apply norela-secretos --remote",
+    "check": "node --check server/app.js && node --check server/service.js && node --check assets/js/secretos.js && node --check assets/js/secretos-admin.js"
+  },
+  "dependencies": {
+    "@zxing/browser": "0.2.1",
+    "jose": "6.3.1",
+    "libphonenumber-js": "1.13.19",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.176.1"
+  }
+}

@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /secreto
+Disallow: /privado/secretos
+Disallow: /api/secretos/

@@ -1,0 +1,1 @@
+ALTER TABLE campaigns ADD COLUMN messages TEXT NOT NULL DEFAULT '{}';
