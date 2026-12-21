@@ -27,7 +27,7 @@ Necesitas una cuenta de Cloudflare con Pages, D1 y Access, y una cuenta de Twili
 
 1. Instala Node 24 y ejecuta `npm ci`. Las versiones exactas están en `package.json` y `package-lock.json`: Wrangler, esbuild, jose, libphonenumber-js, qrcode y ZXing Browser. Se sirven desde el propio sitio; no se carga JavaScript de CDN en el recorrido.
 2. Ejecuta `npx wrangler login` en tu terminal para conectar tu cuenta de Cloudflare.
-3. Crea la base con `npx wrangler d1 create norela-secretos`. Sustituye **solo** el UUID de ejemplo `database_id` en `wrangler.jsonc` por el UUID real. Conserva `binding: DB`.
+3. Utiliza la base D1 existente **`norela`**, con UUID **`3945d548-75d4-450c-810b-da37f68a5e0e`**. `wrangler.jsonc` ya la referencia mediante el binding **`DB`** y la carpeta `migrations`. No es necesario crear otra base.
 4. Aplica el esquema con `npm run db:remote`. Este comando modifica la base remota seleccionada; verifica que el UUID corresponde al entorno correcto. Para una base local aislada usa `npm run db:local`.
 5. En Pages configura compilación `npm ci && npm run build` y salida `dist`. `.node-version` y `package.json` seleccionan Node 24; `.npmrc` asegura la instalación de esbuild y Wrangler incluso bajo `NODE_ENV=production`. Vincula la D1 anterior como `DB` en producción. Si mantienes previews, usa una base distinta y un origen de prueba propio.
 6. En Pages configura las variables y secretos de la tabla siguiente. No copies credenciales en HTML, JavaScript público, un repositorio o un chat.

@@ -4,8 +4,8 @@
   "compatibility_date": "2026-12-01",
   "d1_databases": [{
     "binding": "DB",
-    "database_name": "norela-secretos",
-    "database_id": "00000000-0000-0000-0000-000000000000",
+    "database_name": "norela",
+    "database_id": "3945d548-75d4-450c-810b-da37f68a5e0e",
     "migrations_dir": "migrations"
   }]
 }

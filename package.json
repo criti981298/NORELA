@@ -10,8 +10,8 @@
     "build:cloudflare": "npm ci --include=dev && npm run build",
     "dev": "npm run build && wrangler pages dev dist",
     "test": "node --test tests/secretos.test.mjs",
-    "db:local": "wrangler d1 migrations apply norela-secretos --local",
-    "db:remote": "wrangler d1 migrations apply norela-secretos --remote",
+    "db:local": "wrangler d1 migrations apply norela --local",
+    "db:remote": "wrangler d1 migrations apply norela --remote",
     "check": "node --check server/app.js && node --check server/service.js && node --check server/auth.js && node --check assets/js/secretos.js && node --check assets/js/secretos-admin.js && node --check scripts/build-secret.mjs"
   },
   "dependencies": {
