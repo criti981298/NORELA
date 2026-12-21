@@ -49,7 +49,7 @@ Esta función necesita servir la página por HTTP/HTTPS (usa el servidor local i
 1. Crea un repositorio GitHub, por ejemplo `norela`, y sube **el contenido de esta carpeta** a la raíz del repositorio.
 2. Cloudflare > Workers & Pages > Crear > Pages > Conectar con Git.
 3. Selecciona el repositorio y rama `main`.
-4. **Framework preset:** Ninguno. **Comando de compilación:** `npm run build`. **Directorio de salida:** `dist`. Usa Node 24 y `npm ci`. El servidor, las migraciones, las pruebas y los archivos de configuración no se copian al contenido público.
+4. **Framework preset:** Ninguno. **Comando de compilación:** `npm run build:cloudflare`. **Directorio de salida:** `dist`. La versión de Node se fija en `.node-version` y el comando instala las dependencias antes de compilar. El servidor, las migraciones, las pruebas y los archivos de configuración no se copian al contenido público.
 5. Despliega. Cloudflare entregará `index.html` como página principal y las rutas `pages/*.html`.
 6. El dominio personalizado y la integración de formularios se configuran en etapas posteriores.
 

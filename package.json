@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-secret.mjs",
+    "build:cloudflare": "npm ci --include=dev && npm run build",
     "dev": "npm run build && wrangler pages dev dist",
     "test": "node --test tests/secretos.test.mjs",
     "db:local": "wrangler d1 migrations apply norela-secretos --local",

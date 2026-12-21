@@ -29,7 +29,7 @@ Necesitas una cuenta de Cloudflare con Pages, D1 y Access, y una cuenta de Twili
 2. Ejecuta `npx wrangler login` en tu terminal para conectar tu cuenta de Cloudflare.
 3. Crea la base con `npx wrangler d1 create norela-secretos`. Sustituye **solo** el UUID de ejemplo `database_id` en `wrangler.jsonc` por el UUID real. Conserva `binding: DB`.
 4. Aplica el esquema con `npm run db:remote`. Este comando modifica la base remota seleccionada; verifica que el UUID corresponde al entorno correcto. Para una base local aislada usa `npm run db:local`.
-5. En Pages configura compilación `npm run build`, salida `dist` y Node 24. Vincula la D1 anterior como `DB` en producción. Si mantienes previews, usa una base distinta y un origen de prueba propio.
+5. En Pages configura compilación `npm run build:cloudflare` y salida `dist`. `.node-version` selecciona Node 24 y el comando ejecuta `npm ci --include=dev` antes de compilar. Vincula la D1 anterior como `DB` en producción. Si mantienes previews, usa una base distinta y un origen de prueba propio.
 6. En Pages configura las variables y secretos de la tabla siguiente. No copies credenciales en HTML, JavaScript público, un repositorio o un chat.
 7. Configura Access y el primer administrador como se explica abajo. Ejecuta las verificaciones y despliega mediante la integración Git de Pages o `npx wrangler pages deploy dist --project-name norela-am7` desde la cuenta correcta. Si el proyecto Pages tiene otro nombre, usa ese nombre y ajusta `wrangler.jsonc`.
 
@@ -50,6 +50,12 @@ Necesitas una cuenta de Cloudflare con Pages, D1 y Access, y una cuenta de Twili
 `IDENTITY_PEPPER` debe permanecer estable. Cambiarlo sin una migración de identidades impide reconocer teléfonos anteriores y hace inútiles las sesiones existentes. Consérvalo fuera del repositorio junto con una política de respaldo. No hay interruptor de OTP ficticio ni contraseña administrativa por defecto.
 
 Para desarrollo, copia `.dev.vars.example` a `.dev.vars`, completa tus variables de prueba y utiliza `npm run db:local` y `npm run dev`. `.dev.vars` y el estado de Wrangler están ignorados por Git. Twilio sigue siendo un proveedor real en desarrollo; usa su cuenta de pruebas autorizada y números habilitados. Los dobles de prueba existen solo en `tests/`.
+
+## Publicación: instalación de dependencias
+
+### Si la publicación muestra «Could not resolve jose» o «libphonenumber-js/max»
+
+Si aparece `No build command specified. Skipping build step`, Pages está intentando compilar Functions sin ejecutar la instalación y preparación del proyecto. En Cloudflare abre **Workers & Pages → norela-am7 → Settings → Builds & deployments → Build configurations**, establece **Build command** en `npm run build:cloudflare`, conserva **Build output directory** en `dist` y la raíz del repositorio sin subcarpeta. Guarda y reintenta el despliegue. El comando se configura en Pages; añadir un script a `package.json` no hace que un campo de compilación vacío lo ejecute automáticamente. Conserva las importaciones de autenticación y normalización telefónica: sus dependencias deben instalarse, no excluirse del bundle.
 
 ## Acceso del equipo
 
