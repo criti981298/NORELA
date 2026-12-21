@@ -50,8 +50,11 @@ export function setCookie(response, request, name, value, age) {
 export async function customer(request, env, required = true) {
   const token = cookie(request, 'norela_session');
   const session = /^[a-f0-9]{64}$/.test(token) ? await first(env.DB, 'SELECT customer_id,id FROM sessions WHERE id=? AND expires_at>?', await key(env, 'session', token), now()) : null;
-  if (!session && required) fail(401, 'identity', 'Verifica tu número para recuperar tus secretos.');
-  return session?.customer_id || null;
+  if(session) return session.customer_id;
+  const device=cookie(request,'norela_device');
+  const visitor=/^[a-f0-9]{64}$/.test(device)?await first(env.DB,'SELECT id FROM customers WHERE phone_key=?','browser:'+await key(env,'visitor',device)):null;
+  if(!visitor&&required) fail(401,'identity','Abre de nuevo el sello en este navegador para guardar tu carta.');
+  return visitor?.id||null;
 }
 export async function audit(env, actor, action, target = null, detail = {}) { await run(env.DB, 'INSERT INTO audit(actor,action,target,detail) VALUES(?,?,?,?)', actor, action, target, JSON.stringify(detail)); }
 export async function limit(env, scope, identity, max, seconds) {

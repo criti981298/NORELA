@@ -1,6 +1,7 @@
 import { fail, Problem, now, random, first, rows, run, body, json, privateResponse, originOf, mutation, customer, cookie, key, setCookie, limit, ipKey } from './core.js';
-import { staff, sendCode, checkCode } from './auth.js';
-import { stickerByToken, openGrant, granted, discover, stamp, claim, wallet, issueQR, ownedCoupon, couponView, previewQR, redeem } from './service.js';
+import { staff } from './auth.js';
+import { startVisitor } from './visitors.js';
+import { stickerByToken, openGrant, discover, stamp, claim, wallet, issueQR, ownedCoupon, couponView, previewQR, redeem } from './service.js';
 import { save, dashboard, couponSearch, adminAction } from './admin.js';
 import { experience, administration } from './templates.js';
 const html = (value,status=200)=>new Response(value,{status,headers:{'Content-Type':'text/html; charset=utf-8'}});
@@ -34,7 +35,7 @@ export async function handle(request, bindings, fallback=()=>new Response('Not f
       const action=path.slice('/api/secretos/admin/'.length),employee=await staff(request,env,!['preview','redeem'].includes(action));
       if(request.method==='GET'&&action==='dashboard') result=await dashboard(env);
       else if(request.method==='GET'&&action==='coupons') result=await couponSearch(env,url.searchParams.get('folio'));
-      else if(request.method==='GET'&&action==='scans') result=await rows(env.DB,'SELECT created_at,customer_id IS NOT NULL AS verified FROM scans WHERE sticker_id=? ORDER BY created_at DESC LIMIT 100',url.searchParams.get('sticker'));
+      else if(request.method==='GET'&&action==='scans') result=await rows(env.DB,'SELECT created_at,customer_id IS NOT NULL AS has_customer FROM scans WHERE sticker_id=? ORDER BY created_at DESC LIMIT 100',url.searchParams.get('sticker'));
       else if(request.method==='POST') {
         const input=await body(request);
         if(['campaigns','rewards','stickers'].includes(action)) result=await save(env,action,input,employee);
@@ -43,17 +44,13 @@ export async function handle(request, bindings, fallback=()=>new Response('Not f
         else if(action==='redeem') result=await redeem(env,input,employee);
       }
     } else if(request.method==='GET'&&path==='/api/secretos/wallet') {
-      const id=await customer(request,env,false);result=id?await wallet(env,id):{verified:false,coupons:[],stamps:[],collections:[]};
+      const id=await customer(request,env,false);result=id?await wallet(env,id):{identified:false,coupons:[],stamps:[],collections:[]};
     } else if(request.method==='GET'&&/^\/api\/secretos\/coupon\/[a-f0-9]{32}$/.test(path)) result={coupon:couponView(await ownedCoupon(env,path.split('/').at(-1),await customer(request,env)))};
     else if(request.method==='POST') {
       const input=await body(request),action=path.slice('/api/secretos/'.length);
       if(action==='discover') result=await discover(request,env,input,await customer(request,env,false));
-      else if(action==='auth/send') {
-        if(input.token) await granted(request,env,input.token);
-        else if(!/^[a-f0-9]{32}$/.test(input.coupon_id||'')||!await first(env.DB,'SELECT id FROM coupons WHERE id=?',input.coupon_id)) fail(404,'secret_closed','Abre un sello válido de Norela para continuar.');
-        return privateResponse(await sendCode(request,env,input));
-      } else if(action==='auth/check') return privateResponse(await checkCode(request,env,input));
-      else if(action==='auth/logout') { await run(env.DB,'DELETE FROM sessions WHERE id=?',await key(env,'session',cookie(request,'norela_session')));return privateResponse(setCookie(json({signed_out:true}),request,'norela_session','',0)); }
+      else if(action==='visitor') return privateResponse(await startVisitor(request,env,input));
+      else if(action==='auth/logout') { await run(env.DB,'DELETE FROM sessions WHERE id=?',await key(env,'session',cookie(request,'norela_session')));const response=setCookie(json({signed_out:true}),request,'norela_session','',0);return privateResponse(setCookie(response,request,'norela_device','',0)); }
       else if(action==='claim'||action==='collection') result=await claim(request,env,input,await customer(request,env),action==='collection');
       else if(action==='stamp') result=await stamp(request,env,input,await customer(request,env));
       else if(action==='qr') result=await issueQR(env,input.coupon_id,await customer(request,env));

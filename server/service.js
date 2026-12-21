@@ -46,7 +46,7 @@ export async function discover(request, env, input, customerId) {
   await run(env.DB, 'INSERT INTO scans(id,sticker_id,customer_id,device_key) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM scans WHERE sticker_id=? AND device_key=? AND created_at>?)', random(16), sticker.id, customerId, device, sticker.id, device, now()-1800);
   const usage = await first(env.DB, 'SELECT (SELECT count(*) FROM coupons WHERE campaign_id=?) campaign,(SELECT count(*) FROM coupons WHERE sticker_id=?) sticker', campaign.id, sticker.id);
   const available=await eligibleRewards(env,campaign,sticker);
-  return { campaign_id:campaign.id, name: campaign.name, messages:parsed(campaign.messages), location: sticker.location, proximity: !!sticker.proximity, radius: sticker.proximity ? sticker.radius_m : null, exhausted: usage.campaign>=campaign.max_awards || usage.sticker>=sticker.max_awards || !available.length, golden: !!sticker.golden_reward_id, verified: !!customerId };
+  return { campaign_id:campaign.id, name: campaign.name, messages:parsed(campaign.messages), location: sticker.location, proximity: !!sticker.proximity, radius: sticker.proximity ? sticker.radius_m : null, exhausted: usage.campaign>=campaign.max_awards || usage.sticker>=sticker.max_awards || !available.length, golden: !!sticker.golden_reward_id, identified: !!customerId };
 }
 export async function stamp(request, env, input, customerId) {
   const sticker = await granted(request, env, input.token); await campaignReady(env, sticker); proximity(sticker, input.location);
@@ -63,7 +63,7 @@ export async function ownedCoupon(env, id, customerId) {
   return coupon;
 }
 export async function wallet(env, customerId) {
-  return { verified:true, coupons:(await rows(env.DB, 'SELECT * FROM coupons WHERE customer_id=? ORDER BY issued_at DESC LIMIT 100', customerId)).map(couponView),
+  return { identified:true, coupons:(await rows(env.DB, 'SELECT * FROM coupons WHERE customer_id=? ORDER BY issued_at DESC LIMIT 100', customerId)).map(couponView),
     stamps:await rows(env.DB, 'SELECT s.campaign_id,s.sticker_id,s.created_at,t.name,t.location,t.stamp FROM stamps s JOIN stickers t ON t.id=s.sticker_id WHERE s.customer_id=? ORDER BY s.created_at', customerId),
     collections:await rows(env.DB, 'SELECT id,name,collection_stickers,max_per_customer FROM campaigns WHERE collection_reward_id IS NOT NULL AND EXISTS(SELECT 1 FROM stamps WHERE customer_id=? AND campaign_id=campaigns.id)', customerId) };
 }
@@ -109,6 +109,8 @@ export async function claim(request, env, input, customerId, collection = false)
   const rewards=await eligibleRewards(env,campaign,sticker,collection);
   if (!rewards.length) fail(409,'exhausted','Llegaste a un lugar especial. Este secreto ya fue descubierto, pero todavía quedan otros escondidos esperando por ti.');
   const reward = choose(rewards), snapshot = rewardSnapshot(reward), id = random(16);
+  snapshot.recipient_name=text(input.name||'',80,false);
+  if(/[\u0000-\u001f\u007f]/.test(snapshot.recipient_name)) fail(400,'name','Escribe tu nombre en una sola línea.');
   const expires = Math.min(now()+reward.validity_hours*3600,campaign.ends_at);
   if (expires<=now()) fail(409,'expired','Este secreto acaba de cerrar.');
   try {

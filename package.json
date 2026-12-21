@@ -12,12 +12,11 @@
     "test": "node --test tests/secretos.test.mjs",
     "db:local": "wrangler d1 migrations apply norela --local",
     "db:remote": "wrangler d1 migrations apply norela --remote",
-    "check": "node --check server/app.js && node --check server/service.js && node --check server/auth.js && node --check assets/js/secretos.js && node --check assets/js/secretos-admin.js && node --check scripts/build-secret.mjs"
+    "check": "node --check server/app.js && node --check server/service.js && node --check server/auth.js && node --check server/visitors.js && node --check assets/js/secretos.js && node --check assets/js/secretos-admin.js && node --check scripts/build-secret.mjs"
   },
   "dependencies": {
     "@zxing/browser": "0.2.1",
     "jose": "6.3.1",
-    "libphonenumber-js": "1.13.19",
     "qrcode": "1.5.4"
   },
   "devDependencies": {

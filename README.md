@@ -80,8 +80,8 @@ La presentación está en `assets/css/moments-film.css` y el control de reproduc
 
 ## Los secretos de Norela
 
-La experiencia NFC se sirve exclusivamente en `/secreto/{identificador}`; el equipo trabaja en `/privado/secretos`. No hay campañas, premios ni descuentos de ejemplo en producción. La base inicia con las promociones pausadas y los accesos del equipo se rechazan hasta configurar autenticación.
+El cliente toca el sobre y recibe su código de promoción, con nombre opcional y sin SMS ni correo. El perfil se conserva en ese navegador; otro dispositivo o el borrado de cookies puede permitir participar de nuevo, sujeto a los cupos globales. La experiencia NFC se sirve exclusivamente en `/secreto/{identificador}`; el equipo trabaja en `/privado/secretos`. No hay campañas, premios ni descuentos de ejemplo en producción. La base inicia con las promociones pausadas y los accesos del equipo se rechazan hasta configurar autenticación.
 
-Consulta [la guía de instalación, seguridad y operación](docs/SECRETOS-NFC.md) para crear la base D1, aplicar las migraciones, conectar Twilio Verify y Cloudflare Access, configurar las credenciales privadas y programar los stickers. La implementación está en `server/`, `functions/`, `migrations/`, `assets/css/secretos.css` y `assets/js/secretos*.js`.
+Consulta [la guía de instalación, seguridad y operación](docs/SECRETOS-NFC.md) para crear la base D1, aplicar las migraciones, configurar el acceso del equipo mediante Cloudflare Access, configurar las credenciales privadas y programar los stickers. La implementación está en `server/`, `functions/`, `migrations/`, `assets/css/secretos.css` y `assets/js/secretos*.js`.
 
 Validación local: `npm ci`, `npm test`, `npm run check`, `npm run build`. Para iniciar Functions: configura `.dev.vars` desde `.dev.vars.example`, ejecuta `npm run db:local` y después `npm run dev`. El servidor HTTP estático habitual permite revisar el sitio público, pero no reemplaza el backend de los secretos.

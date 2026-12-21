@@ -2,11 +2,7 @@
 APP_ORIGIN="http://localhost:8788"
 # Generar una sola vez: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 IDENTITY_PEPPER=""
-TWILIO_ACCOUNT_SID=""
-TWILIO_AUTH_TOKEN=""
-TWILIO_VERIFY_SERVICE_SID=""
 ACCESS_TEAM_DOMAIN=""
 ACCESS_AUD=""
 # Correos separados por coma. Solo adquieren permisos con un JWT válido de Access.
 BOOTSTRAP_ADMINS=""
-PHONE_COUNTRIES="52"
